@@ -1,0 +1,797 @@
+{
+ "date": "2026-11-29",
+ "published_at": "2026-11-29T13:02:00.345Z",
+ "title": "Daily Security Intelligence Briefing — November 29, 2026",
+ "threat_level": "HIGH",
+ "summary": "Active exploitation of an NGINX HTTP/2 memory corruption flaw (CVE-2026-123007) is cascading across enterprise appliances from Cisco, Fortinet, and Palo Alto Networks (#infosec), while a US Air Force Cloud One intrusion and trojanized Windows utility installers highlight persistent cloud and supply chain risks (SecurityWeek, BleepingComputer).",
+ "tier1": [
+  {
+   "title": "1. NGINX HTTP/2 Memory Corruption Flaw Actively Exploited Across Enterprise Appliances",
+   "url": "https://infosec.exchange/@errorbudget/117699266686241354",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "#infosec"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Network Infrastructure / CVE-2026-123007 (Actively Exploited, CVSS 9.2)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Singapore's Cyber Security Agency (CSA) confirmed active exploitation of CVE-2026-123007, a critical HTTP/2 memory corruption flaw in NGINX. Because NGINX is embedded across major enterprise security appliances, the vulnerability impacts product portfolios from Fortinet (FortiOS, FortiGate, FortiWeb), Palo Alto Networks (PAN-OS), and Cisco (IOS XE, ASA, FTD, ISE). The flaw carries an EPSS score of 46%, representing a broad, multi-vendor exposure across enterprise perimeters."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Upgrade NGINX to 1.30.7 or 1.31.9+, apply corresponding vendor patches (such as PAN-OS 12.2.4-h3, 12.1.10-h6, or 12.1.7-h15), or disable HTTP/2 support immediately where patching is delayed."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
+   "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Government Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors breached the U.S. Air Force's Cloud One computing environment this week. While critical operational components were reportedly not impacted, the intrusion is currently under investigation by the White House's National Security Council and Homeland Security Council."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Cloud One serves as a primary modernization platform for military IT agility.; White House NSC and HSC are leading the federal incident response."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The incident is under investigation with the White House’s National Security Council and Homeland Security Council."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "2. Q-Dir and DesktopOK Windows Utilities Compromised to Push Python RAT",
+   "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Official distribution and update channels on the SoftwareOK site for the Q-Dir (versions 12.83–12.85) and DesktopOK (versions 12.82/12.85) Windows utilities were compromised to deliver trojanized installers. According to AhnLab, the poisoned installers execute the legitimate application while covertly pulling 7zr.exe and a bundled Python runtime to deploy a remote access trojan."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Persistence is established via a fake Microsoft Edge scheduled task.; The malware communicates with command-and-control infrastructure at 8.210.69.51:9876."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "3. College Board Confirms Data Breach After Unauthorized Password Changes",
+   "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Data Breaches"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "College Board confirmed a Thanksgiving data breach after threat actors used AI-powered tools to discover a vulnerability in its professional-account signup page. Attackers accessed account registration and financial aid systems, exposed names and emails, and triggered unexpected password resets for users."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "CSS Profile financial aid submissions have been paused while a parallel third-party financial aid vendor breach is investigated.; Attackers leveraged automated AI tooling to identify the initial signup flaw."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "4. Erlang OTP Patches Critical TLS Flaw Allowing Server Impersonation (CVE-2026-124286)",
+   "url": "https://infosec.exchange/@beyondmachines1/117699384546287765",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Cryptography Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Erlang/OTP maintainers patched CVE-2026-124286, a critical vulnerability in the SSL application module that permits attackers to impersonate TLS 1.2 servers. The flaw allows man-in-the-middle attackers to intercept and alter encrypted traffic even when server identity verification is enforced."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Affects applications relying on the Erlang/OTP SSL implementation for TLS 1.2 connections.; Bypasses enabled server identity verification checks during the handshake."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The flaw enables man-in-the-middle attackers to intercept and modify encrypted traffic even when server identity verification is enabled."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "5. VMware vCenter Directory Service Unauthenticated LDAP Auth Bypass (CVE-2026-123903)",
+   "url": "https://infosec.exchange/@errorbudget/117697645657067931",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Virtualization & Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A second unauthenticated authentication bypass (CVE-2026-123903) has been disclosed in the VMware vCenter Directory Service (vmdir), exploitable over LDAP. While in-the-wild exploitation has not yet been observed, a public proof-of-concept is available and no configuration workaround exists."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Public PoC code is circulating for the unauthenticated LDAP vector.; No workaround exists; administrators must apply patched vCenter builds."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "vCenter CVE-2026-123903: a second unauthenticated auth bypass in the Directory Service, this time over LDAP. Not exploited yet, public PoC exists, no workaround."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "6. OSGeo GeoServer Critical Flaws Added to CISA KEV with Urgent Remediation Guidance",
+   "url": "https://infosec.exchange/@errorbudget/117698977622855073",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added two OSGeo GeoServer vulnerabilities—CVE-2026-120705 (critical XML injection leading to RCE) and CVE-2026-129243 (service security bypass)—to the Known Exploited Vulnerabilities catalog with a November 30 federal patch deadline. GeoServer maintainers warn that defenders must audit stored WFS queries even after patching."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Inspect wfs/query and workspaces/*/wfs/query in the GeoServer data directory for unauthorized stored queries.; Both flaws are under active exploitation in the wild."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "GeoServer check: list wfs/query and workspaces/*/wfs/query in the data directory. The vendor says any stored query you did not create should be investigated, even on patched servers."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "7. Cacti 1.2.31 Unpatched Zero-Day Allows Takeover via Guest Account",
+   "url": "https://infosec.exchange/@lelabtechnique/117695690940583799",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Monitoring & Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A public exploit released on November 26 enables unauthenticated remote takeover of Cacti 1.2.31 in four HTTP requests when the guest account is enabled. No vendor patch is currently available for this zero-day vulnerability."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Exploitation requires only four HTTP requests without a password if guest access is active.; Administrators must immediately disable the guest account and restrict network access to Cacti instances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Un exploit publié le 26 novembre prend la main sur Cacti 1.2.31 en quatre requêtes HTTP, sans mot de passe, si le compte invité est activé."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "8. Firefox Use-After-Free (CVE-2026-92027) Bypasses Tor SOCKS Proxy to Leak Real IP",
+   "url": "https://mastodon.social/@stormycloud/117697257308807123",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Browser & Endpoint Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A technical write-up by Calif details how a Firefox use-after-free vulnerability (CVE-2026-92027) can be chained to force a privileged about:devtools-toolbox page to open a direct TCP socket. In Tor Browser 15.0.22 on Linux x86-64, this socket bypasses the Tor SOCKS proxy and exposes the user's real public IP address to an attacker's listener upon a single click."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "The vulnerability operates at the browser layer rather than via a Tor relay failure.; Patched in Tor Browser 15.0.23."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "That socket doesn't use Tor's SOCKS proxy, so the attacker's listener sees the public source IP. One click needed, Linux x86-64 PoC, tested on Tor Browser 15.0.22."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "9. Active Exploitation Wave: Drupal Core, Optimizely, MONAI Label, and FortiMail on CISA KEV",
+   "url": "https://infosec.exchange/@ruinmyweekend/117696811795787878",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Multiple high-severity flaws have seen rapid exploitation or EPSS surges on CISA's KEV catalog, including Drupal Core RCE (CVE-2026-132165, CVSS 9.8 and CVE-2026-136716), Project MONAI Label path traversal (CVE-2026-133968, CVSS 9.8, EPSS +60pp to 63%), Idunno AntiCsrf deserialization (CVE-2026-131914, CVSS 9.3), Optimizely Web Experimentation (CVE-2026-132224), and Fortinet FortiMail (CVE-2026-104286)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Drupal Core was exploited within 24 hours of patch release.; Project MONAI Label CVE-2026-133968 jumped 60 percentage points in EPSS score to 63%."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Patch today: CVE-2026-133968: Project MONAI MONAI Label Path Traversal Vulnerability CISA KEV (forensic triage) · EPSS 63% (+60pp) · CVSS 9.8"
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "10. Google Brotli Out-of-Bounds Write Requires Rebuilding Bundled Container Images (CVE-2026-111497)",
+   "url": "https://infosec.exchange/@xploitdigest/117694663244212069",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Container Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CVE-2026-111497 (CVSS 9.2) in Google Brotli versions 1.0.3 through 1.2.0 allows unauthenticated attackers to trigger an out-of-bounds write in the decoder via a crafted compressed stream, leading to memory corruption, data leaks, or potential code execution. Listed in CISA KEV, the flaw impacts downstream runtimes that bundle Brotli, including Node.js."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade Brotli to fixed versions 1.0.10, 1.1.1, or 1.2.1.; Rebuild container images and update bundled runtimes like Node.js to eliminate transitive exposure."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The awkward part is everything that bundles it, Node.js included, so rebuild your images too."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "11. Java4Shell (CVE-2026-114938) Base64 RCE Scoped to x86-64 Hosts with AVX-512 VBMI",
+   "url": "https://infosec.exchange/@errorbudget/117695441003114836",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Runtime & Host Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Triage guidance for the OpenJDK 'Java4Shell' Base64 remote code execution flaw (CVE-2026-114938) notes that exploitation only affects x86-64 hosts supporting AVX-512 VBMI instructions, leaving ARM64 systems unaffected. Defenders must inspect CPU flags and account for JREs bundled inside container images and virtual appliances."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Check /proc/cpuinfo for AVX-512 VBMI flags to determine immediate host exploitability.; Audit embedded JREs within third-party containers and appliances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Java4Shell (CVE-2026-114938) only hits x86-64 hosts with AVX-512 VBMI. ARM64 is not affected. Check the CPU flags in /proc/cpuinfo, and don't forget JREs bundled inside container images and appliances."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "12. Etherpad Pre-Authentication Path Traversal Exposes Secrets (CVE-2026-114516)",
+   "url": "https://infosec.exchange/@suriq/117697971293911964",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A critical pre-authentication path traversal vulnerability (CVE-2026-114516, CVSS 9.8) in Etherpad versions 1.8.14 through 3.3.2 allows remote attackers to read arbitrary files accessible to the Etherpad process, including configuration secrets and admin credentials. A proof of concept is included in the public GitHub advisory."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade immediately to Etherpad version 3.3.3.; Rotate administrative credentials and secrets stored on exposed instances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-114516: Etherpad has a pre-authentication path traversal, rated CVSS 9.8, that lets a remote attacker read any file the Etherpad process can access, including secrets that can expose admin credentials."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "13. Critical Unauthenticated Flaws in trust-manager-fips on Windows and OpenSSH on Alpine",
+   "url": "https://infosec.exchange/@offseq/117697848083543535",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Infrastructure & OS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CVE-2026-56857 (CVSS 9.8) in trust-manager-fips on Windows allows remote, unauthenticated compromise, requiring upgrades to 0.23.0-r3, 1.18.2-r8, or 2.42.1-r7. Separately, administrators running OpenSSH on Alpine Linux are advised to check 'sshd -T' for passwordauthentication settings to mitigate the 'SSHole' password bypass (CVE-2026-123158)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch trust-manager-fips on Windows to 0.23.0-r3, 1.18.2-r8, or 2.42.1-r7.; Disable password authentication or patch and restart sshd on Alpine Linux hosts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CRITICAL vuln (CVSS 9.8) in trust-manager-fips on Windows (CVE-2026-56857). Remote, unauthenticated compromise possible."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "14. pCloud Pass Password Manager Confirms Cyberattack and Suspicious Login Activity",
+   "url": "https://infosec.exchange/@cloud/117695859994399766",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Password manager pCloud Pass confirmed a security incident that exposed a small number of user email addresses and generated unauthorized login attempts. Users reported seeing an unknown device named 'pd' authenticating from pCloud's own Luxembourg IP addresses despite 2FA being active, though the vendor states encrypted vaults remain intact."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Vault data remains encrypted client-side and core pCloud storage is unaffected per the vendor.; Users should remain alert for targeted phishing attempting to harvest Master Passwords."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Users reported a device 'pd' signing in from pCloud's own Luxembourg IPs despite 2FA. Vault data stays encrypted per vendor; storage service unaffected."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "15. Public Exploits Released for Unpatched D-Link and Tenda Router Command Injection Flaws",
+   "url": "https://infosec.exchange/@offseq/117698555841581632",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "IoT & Edge Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Multiple critical OS command injection and authentication bypass vulnerabilities with public exploit code have been disclosed for SOHO routers, including D-Link DIR-629 (CVE-2026-138201 via NTP service), D-Link R15 (CVE-2026-138165 via Upload Handler), D-Link DIR-620S (CVE-2026-138102), and Tenda AC10U (CVE-2026-138090 RCE and CVE-2026-138091 unauthenticated Telnet access)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Vendor patches are pending across all listed D-Link and Tenda router models.; Disable remote management and Telnet immediately, and isolate affected devices from untrusted networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-138201: D-Link DIR-629 (1.03.B01_CN) has a CRITICAL OS command injection vulnerability via NTP Time Service. Public exploit code available; patch pending."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "16. Blue Team Verification & Log Hunting: IBM Aspera Faspex 5, WordPress Core, Puppet, and UnrealIRCd",
+   "url": "https://infosec.exchange/@errorbudget/117696857945906867",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Detection & Blue Team Operations"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Actionable verification checks were published for recent high-risk flaws: verify IBM Aspera Faspex 5 authorization bypass fixes (CVE-2026-123218) via 'faspexctl version' for 5.0.19 Fix Pack 1; hunt web logs for anomalous POST/200 requests to '/wp-content/upgrade/' tied to WordPress Core upgrade-window RCE (CVE-2026-119977); audit Puppet Server 'autosign.conf' for broad globs (CVE-2026-115731); and check UnrealIRCd 'labeled-response' module status (CVE-2026-114713)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "WordPress never legitimately receives external web requests to /wp-content/upgrade/ during normal operation.; Restrict TCP 8140 on Puppet Servers if autosign is enabled or uses wildcard globs."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "WordPress core: check whether any request ever hit a path under /wp-content/upgrade/ in your web logs. Normal operation never produces those, so any hit, especially a POST or a 200, near a core update deserves investigation."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "17. Wireshark 4.6.10 and YARA-X 1.25.0 Released; HyperLoader WHvP Shellcode Runner Published",
+   "url": "https://isc.sans.edu/diary/rss/33540",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Tooling & Red Team"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "SANS ISC announced the release of Wireshark 4.6.10, which resolves 39 vulnerabilities and 14 bugs, alongside YARA-X 1.24.0 and 1.25.0 featuring 8 improvements and 15 bugfixes. On the offensive side, researchers released HyperLoader, an open-source tool that executes position-independent shellcode inside an isolated virtual CPU using the Windows Hypervisor Platform API (WHvP)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update Wireshark instances to 4.6.10 to remediate 39 parser and dissector vulnerabilities.; HyperLoader demonstrates using Windows Hypervisor Platform APIs to isolate shellcode execution from standard user-mode hooks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "HyperLoader executes position independent shellcode inside an isolated virtual CPU created with the Windows Hypervisor Platform API (WHvP)."
+    },
+    {
+     "label": "Source",
+     "value": "SANS Internet Storm Center, InfoCON: green"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "UK Department for Work and Pensions — UK Ministry of Labour confirms cyberattack took online systems offline. (#infosec)",
+   "url": "https://mastodon.world/@G4Media/117695684363242744"
+  },
+  {
+   "text": "European Broadcasting Union (EBU) — EBU Workspace breach exposed staff and member contact details. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117694901862184305"
+  },
+  {
+   "text": "Japan Ministry of Education — Government procurement system breach exposed 163,953 business records. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117694430034669627"
+  },
+  {
+   "text": "Renfe Viajeros Data Breach — Spanish rail operator notifies passengers of September data exposure. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117694665948075575"
+  },
+  {
+   "text": "bébé9 Data Leak — Threat actor offers 1.2 million emails and birth lists. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117698760352640052"
+  },
+  {
+   "text": "European GNSS Jamming — Nearly 200 European flights experienced suspected Russian GPS jamming. (#infosec)",
+   "url": "https://infosec.exchange/@cloud/117696341712396119"
+  },
+  {
+   "text": "SANS Holiday Hack Challenge 2026 — Annual SANS Holiday Hack Challenge 'The Pyramid on the Ice' opens. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33544"
+  },
+  {
+   "text": "YARA-X 1.24.0 & 1.25.0 — YARA-X updates bring eight improvements and fifteen bug fixes. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33542"
+  },
+  {
+   "text": "HyperLoader WHvP Tool — Open-source tool runs shellcode in isolated WHvP virtual CPU. (#infosec)",
+   "url": "https://infosec.exchange/@r1cksec/117699099552616819"
+  },
+  {
+   "text": "Perl Imager DoS (CVE-2026-93019) — Malformed TGA color map triggers DoS in Perl Imager. (#cve)",
+   "url": "https://mastodon.social/@hugovalters/117698042330706831"
+  },
+  {
+   "text": "Openwave Webtop Media Transcoder — Log hunting guidance for CVE-2026-111793 file type bypass flaw. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117694732325063447"
+  },
+  {
+   "text": "Jenkins CVE-2017-1000353 Check — Reminder on legacy Jenkins KEV flaw with 99.7% EPSS. (#infosec)",
+   "url": "https://infosec.exchange/@exploitedthisweek/117699408910749651"
+  },
+  {
+   "text": "EPSS Score Surges — Node.js CVE-2024-27983 and pfSense CVE-2014-4688 double in EPSS. (#cve)",
+   "url": "https://infosec.exchange/@overflo_ws/117695179552444943"
+  },
+  {
+   "text": "Fusionist Bridge Token Minting — Commentary on exploit minting quintillions of ACE crypto tokens. (#infosec)",
+   "url": "https://infosec.exchange/@theperimetersite/117695329314345903"
+  },
+  {
+   "text": "SAP Source Code Tampering Commentary — Commentary on confusing encryption with security in SAP reports. (#infosec)",
+   "url": "https://infosec.exchange/@theperimetersite/117698750852819716"
+  },
+  {
+   "text": "Autonomous AI Attacks & TTPs — Discussion of Eyal Sela's talk on autonomous AI improvising attacks. (#infosec)",
+   "url": "https://mefi.social/@MissConstrue/117696172353965296"
+  },
+  {
+   "text": "AI Governance Frameworks — Opinion on structuring practical one-page enterprise AI governance policies. (#infosec)",
+   "url": "https://infosec.exchange/@adrianhollister/117699001497239484"
+  },
+  {
+   "text": "NCSC Zero Trust Principles — Summary of NCSC's eight design principles for zero trust. (#infosec)",
+   "url": "https://infosec.exchange/@adrianhollister/117694874366528356"
+  },
+  {
+   "text": "Indonesian Passport Leak Denial — Indonesian ministry denies Hyflock ransomware gang's passport leak claim. (#infosec)",
+   "url": "https://infosec.exchange/@AmmarSpaces/117696255030654878"
+  },
+  {
+   "text": "Thomas More University Ransomware Claim — Qilin ransomware group makes unverified claim against Thomas More University. (#infosec)",
+   "url": "https://infosec.exchange/@Matchbook3469/117696423481374206"
+  },
+  {
+   "text": "Elektro-Ruppen Ransomware Claim — Bravox threat actor makes unverified claim against Elektro-Ruppen. (#infosec)",
+   "url": "https://infosec.exchange/@Matchbook3469/117694897453200335"
+  },
+  {
+   "text": "Help Net Security Week in Review — Weekly recap covering Entra Connect Health and GL.iNet cloud. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/11/29/week-in-review-exploited-microsoft-entra-connect-health-flaw-gl-inet-cloud-compromised/"
+  },
+  {
+   "text": "Le Lab Technique Weekly Recap — French weekly recap of Drupal, Mitel, and CISA KEV additions. (#infosec)",
+   "url": "https://infosec.exchange/@lelabtechnique/117695396041787067"
+  },
+  {
+   "text": "APJOne Daily Briefing — Daily roundup covering College Board, SoftwareOK, and Hugging Face. (#infosec)",
+   "url": "https://infosec.exchange/@apjone/117698450809783377"
+  },
+  {
+   "text": "A.K Threat Hub Daily Report — Aggregator post listing alleged historical and current data breach claims. (#cve)",
+   "url": "https://infosec.exchange/@privacyis1st/117698342898619068"
+  },
+  {
+   "text": "CISA KEV Weekly Summary — Recap of ten vulnerabilities added to CISA KEV on Wednesday. (#infosec)",
+   "url": "https://infosec.exchange/@Matchbook3469/117696423403890275"
+  },
+  {
+   "text": "CISA KEV 7-Day Tracker — Summary of 18 vulnerabilities added to CISA KEV this week. (#cve)",
+   "url": "https://infosec.exchange/@exploitedthisweek/117698222483818375"
+  },
+  {
+   "text": "Upcoming CISA KEV Deadlines — Federal patch deadlines due for GeoServer, Drupal, Juniper, and Xen. (#infosec)",
+   "url": "https://infosec.exchange/@exploitedthisweek/117695634337063456"
+  },
+  {
+   "text": "GeoServer KEV Addition Alert — Alert noting CVE-2026-120705 XML injection addition to CISA KEV. (#infosec)",
+   "url": "https://infosec.exchange/@axnews/117695458659632339"
+  },
+  {
+   "text": "Fortinet NGINX Patch Guide — Remediation tracker for CVE-2026-123007 across Fortinet product lines. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117697224651783525"
+  },
+  {
+   "text": "Palo Alto PAN-OS NGINX Guide — Remediation tracker for NGINX CVEs across Palo Alto PAN-OS. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117697165664453140"
+  },
+  {
+   "text": "Cisco NGINX Advisory Tracker — Remediation tracker for CVE-2026-123007 across Cisco networking products. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117697106676204556"
+  },
+  {
+   "text": "Optimizely KEV Patch Alert — Patch reminder for Optimizely Web Experimentation CVE-2026-132224. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117697047672907526"
+  },
+  {
+   "text": "Drupal Core KEV Patch Alert — Patch reminder for Drupal Core RCE CVE-2026-132165. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117696988634850009"
+  },
+  {
+   "text": "Idunno AntiCsrf KEV Patch Alert — Patch reminder for Idunno AntiCsrf deserialization flaw CVE-2026-131914. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117696929715684551"
+  },
+  {
+   "text": "FortiMail KEV EPSS Surge — Fortinet FortiMail CVE-2026-104286 sees 11-point EPSS increase. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117696870758560982"
+  },
+  {
+   "text": "D-Link R15 Command Injection — Public exploit for unpatched CVE-2026-138165 in D-Link R15. (#cve)",
+   "url": "https://infosec.exchange/@offseq/117698201943791245"
+  },
+  {
+   "text": "D-Link DIR-620S Command Injection — Unpatched OS command injection CVE-2026-138102 in D-Link DIR-620S. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117697494165564527"
+  },
+  {
+   "text": "Tenda AC10U Command Injection — Public exploit for CVE-2026-138090 RCE in Tenda AC10U. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117697140242074129"
+  },
+  {
+   "text": "Tenda AC10U Unauthenticated Telnet — Public exploit for CVE-2026-138091 missing Telnet authentication in Tenda. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117696786585261004"
+  },
+  {
+   "text": "OpenSSH Alpine SSHole Check — Check sshd passwordauthentication configuration to mitigate CVE-2026-123158. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117697158313426009"
+  },
+  {
+   "text": "IBM Aspera Faspex 5 Check — CLI version verification guide for CVE-2026-123218 authorization bypass. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117697562725397425"
+  },
+  {
+   "text": "Puppet Server Exposure Check — Audit autosign.conf to reduce CVE-2026-115731 deserialization RCE risk. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117696147736966722"
+  },
+  {
+   "text": "UnrealIRCd Module Status Check — CLI verification command for CVE-2026-114713 command injection patch. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117695170764509145"
+  },
+  {
+   "text": "DefaultFuction PHP Project SQLi — Unpatched SQL injection CVE-2026-138084 in PHP inventory project. (#infosec)",
+   "url": "https://infosec.exchange/@suriq/117696083909456090"
+  },
+  {
+   "text": "CVE-2026-136706 SQL Injection — Automated alert for unauthenticated network SQL injection CVE-2026-136706. (#infosec)",
+   "url": "https://infosec.exchange/@axnews/117698369008606707"
+  },
+  {
+   "text": "CVE-2026-99362 Linux Alert — Daily CVE digest noting critical Linux vulnerability CVE-2026-99362. (#infosec)",
+   "url": "https://infosec.exchange/@axnews/117698604862236109"
+  },
+  {
+   "text": "Red Hat Fast Datapath CVE-2026-137974 — CVE alert for Red Hat Fast Datapath for RHEL 10. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117694739902717178"
+  },
+  {
+   "text": "Kestra CVE-2026-138119 — Vulnerability alert published for Kestra workflow orchestration platform. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695939556256641"
+  },
+  {
+   "text": "GPAC CVE-2026-138294 — Vulnerability alert published for GPAC multimedia framework. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695947433936547"
+  },
+  {
+   "text": "OpenAirInterface CVE-2026-138050 — Vulnerability alert for OpenAirInterface 5G core network UDR component. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695943502408513"
+  },
+  {
+   "text": "TencentCloud Octop CVEs — Vulnerability alerts CVE-2026-138079 and CVE-2026-138080 for TencentCloud Octop. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117696862422932796"
+  },
+  {
+   "text": "magic-api CVE-2026-138103 & CVE-2026-138105 — Vulnerability alerts published for ssssssss-team magic-api project. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117698054788016773"
+  },
+  {
+   "text": "Gammu CVE Alerts — Multiple vulnerability alerts (CVE-2026-138160 to 138163) for Gammu utility. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695943494840203"
+  },
+  {
+   "text": "HyperSpy CVE-2026-138117 & CVE-2026-138118 — Vulnerability alerts published for HyperSpy data analysis toolbox. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695939556170557"
+  },
+  {
+   "text": "Shopizer CVE-2026-138075 — Vulnerability alert published for Shopizer e-commerce software. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695947448985055"
+  },
+  {
+   "text": "SonicJS CVE-2026-138056 — Vulnerability alert published for SonicJS headless CMS. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695943500661466"
+  },
+  {
+   "text": "EvalAI CVE-2026-138055 — Vulnerability alert published for Cloud-CV EvalAI platform. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117695943500305020"
+  },
+  {
+   "text": "LibreWolf Browser Overview — Review of privacy-focused Firefox fork LibreWolf and its trade-offs. (#infosec)",
+   "url": "https://infosec.exchange/@vsx/117698495867012198"
+  },
+  {
+   "text": "LlamaIndex OCRia-nano-1 — LlamaIndex releases 8.1M-parameter CPU-based OCR document parser model. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/"
+  },
+  {
+   "text": "Code-Driven AI Illustrations — Simon Willison explores using frontier LLMs for code-driven illustrations. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+  },
+  {
+   "text": "Hermes Agent v0.23.5 Canary — Release notes for Hermes Agent canary build v0.23.5. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T064533Z-v0.23.5"
+  },
+  {
+   "text": "RDP Honeypot IOCs (4,047 Scans) — Daily RDP honeypot telemetry highlighting top scanning IPs and ASNs. (#infosec)",
+   "url": "https://infosec.exchange/@rdpsnitch/117696854368254550"
+  },
+  {
+   "text": "CyberHost Malware Blocklist Update — 165 new malicious domains added to CyberHost DNS blocklist. (#infosec)",
+   "url": "https://infosec.exchange/@cyberhost_blocklist/117698935824743445"
+  },
+  {
+   "text": "Nmap Tarpit & CrowdSec Honeypot — Practitioner shares decoy service tarpit integrated with CrowdSec. (#infosec)",
+   "url": "https://social.treehouse.systems/@mj/117694859872815381"
+  },
+  {
+   "text": "HookProbe Edge Security GeoServer Post — Promotional post on detecting GeoServer CVE-2026-120705 with HookProbe. (#infosec)",
+   "url": "https://infosec.exchange/@hookprobe/117698446600030995"
+  },
+  {
+   "text": "Ghostly Solutions Introduction — Founder introduces UAE-based browser phishing prevention tool GhostGuard. (#infosec)",
+   "url": "https://infosec.exchange/@Vlad_savchuk/117698602549421695"
+  },
+  {
+   "text": "Tailscale Coordination Server Discussion — Social media comment on self-hosting a Tailscale coordination server. (#infosec)",
+   "url": "https://sunny.garden/@hanscees/117699455417985504"
+  },
+  {
+   "text": "FCC Password Length Limit — FCC portal criticized for capping user passwords at 15 characters. (#infosec)",
+   "url": "https://infosec.exchange/@dumbpasswordrules/117699365983797756"
+  },
+  {
+   "text": "UK Post Office Password Paste Block — UK Post Office site criticized for blocking password copy-pasting. (#infosec)",
+   "url": "https://infosec.exchange/@dumbpasswordrules/117696280148530021"
+  },
+  {
+   "text": "OWASP Heilbronn Entra ID Talk — Upcoming meetup featuring ERNW research on Microsoft Entra token theft. (#infosec)",
+   "url": "https://infosec.exchange/@owasp_heilbronn/117694465157317944"
+  },
+  {
+   "text": "BSides Tirol CFP Reminder — Final day reminder to submit talk proposals for BSides Tirol. (#infosec)",
+   "url": "https://infosec.exchange/@cfp_time/117698946904850514"
+  },
+  {
+   "text": "FrostCon 3 Registration — Free tickets announced for Charlotte InfoSec community conference FrostCon 3. (#infosec)",
+   "url": "https://infosec.exchange/@BSidesCLT/117698009096875835"
+  },
+  {
+   "text": "MinuteCon 2027 Ticket Promo — Promotional discount code announced for MinuteCon 2027 in Boston. (#infosec)",
+   "url": "https://mastodon.social/@minutecon/117696124209057913"
+  },
+  {
+   "text": "DefenceLevel Index Daily Score — Automated daily threat index rating current risk at DEFCON 3. (#infosec)",
+   "url": "https://infosec.exchange/@defencelevel/117698435910706248"
+  },
+  {
+   "text": "habsmarthome.de Security Dashboard — German IT security dashboard aggregating CVEs, KEV, and BSI alerts. (#cve)",
+   "url": "https://mastodon.social/@habsmarthome_NZFGERZR/117698727915741130"
+  },
+  {
+   "text": "ScanMalware Localization Update — ScanMalware web scanner adds Russian and Turkish language support. (#infosec)",
+   "url": "https://infosec.exchange/@scanmalware/117699379385902879"
+  },
+  {
+   "text": "Google Autonomous Hacking Report Commentary — Brief social commentary linking to article on autonomous AI threats. (#infosec)",
+   "url": "https://mastodon.social/@inkican/117695368318144787"
+  },
+  {
+   "text": "NYT Photoshop 2027 AI Policy — Link share on New York Times restricting Photoshop 2027 AI features. (#infosec)",
+   "url": "https://social.piewpiew.se/@coffe/117696454366561186"
+  },
+  {
+   "text": "The Intercept Prison Journalism Essay — Non-cyber article regarding press access to maximum security prisons. (The Intercept)",
+   "url": "https://theintercept.com/2026/11/29/botched-executions-prison-secrecy-journalists/"
+  }
+ ]
+}
