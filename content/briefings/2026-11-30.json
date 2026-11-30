@@ -1,0 +1,719 @@
+{
+ "date": "2026-11-30",
+ "published_at": "2026-11-30T13:02:02.781Z",
+ "title": "Daily Security Intelligence Briefing — November 30, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Autonomous AI pentesting frameworks (Strix and ARTEX) are now driving real-world mass compromises across payment processors, while a massive supply-chain breach at the KARTE analytics platform has exposed tens of millions of customer records across 570 Japanese enterprises (SOCRadar, Microsoft Security Blog, BleepingComputer). Defenders must also prioritize emergency patching for a pre-auth Windows LDAP RCE affecting Domain Controllers, a critical Erlang/OTP TLS validation bypass, and actively exploited flaws in Xen Orchestra and WP Rocket (#infosec, The Hacker News).",
+ "tier1": [
+  {
+   "title": "1. AI Agents Compromised Payment Processors: 737,793 Cards Breached",
+   "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "SOCRadar"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "AI Offense / FinTech Sector (Active Mass Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Threat actors deployed Strix, an open-source autonomous pentesting agent, to execute 28 automated security assessments and compromises across 26 affiliate and payment providers between November 17 and 25. This represents a watershed moment in operationalized AI offense, resulting in the theft of 737,793 payment cards retrieved from an exposed attacker server (108.61.198[.]194). The speed and scale demonstrate that autonomous agents can now independently discover and chain vulnerabilities across an entire financial sub-sector with minimal human oversight."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Block and hunt for traffic originating from 108.61.198[.]194, deploy behavioral rate-limiting and deception traps against automated reconnaissance loops, and audit payment processing integrations for unauthorized API or database access."
+    }
+   ]
+  },
+  {
+   "title": "2. CVE-2026-119958: Unauthenticated RCE in Windows LDAP, CVSS 9.8",
+   "url": "https://infosec.exchange/@errorbudget/117704769148234543",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "#infosec"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Enterprise Identity / CVE-2026-119958 (CVSS 9.8)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "A critical unauthenticated remote code execution vulnerability (CVE-2026-119958) has been disclosed in Windows LDAP, directly threatening Active Directory Domain Controllers worldwide. Because Domain Controllers form the core identity backbone of most enterprise networks, successful pre-auth exploitation grants attackers immediate, total domain compromise. While active exploitation has not yet been observed in the wild, the 9.8 CVSS severity and trivial network reachability make weaponization imminent."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately apply the November 2026 Windows cumulative update to all Domain Controllers first, and strictly block LDAP/LDAPS ports from untrusted and external network segments."
+    }
+   ]
+  },
+  {
+   "title": "3. Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+   "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cryptography & Transport / CVE-2026-124286 (CVSS 9.1)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "CVE-2026-124286 is a critical signature verification bypass in the Erlang/OTP TLS 1.2 and DTLS client implementation. When a malicious server replies with no certificate and an unsigned ServerKeyExchange, the client treats the session as anonymous and verify_signature/5 returns true, completely bypassing CA certificate, verify_fun, and hostname checks. Because Erlang/OTP underpins foundational infrastructure like RabbitMQ, CouchDB, Ejabberd, and telecom systems, this allows unauthenticated man-in-the-middle attackers to intercept encrypted traffic across a vast software ecosystem."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Upgrade Erlang/OTP deployments immediately to versions 27.3.4.14, 28.5.0.9, or 29.0.3, or enforce TLS 1.3 exclusively across all Erlang-based services."
+    }
+   ]
+  },
+  {
+   "title": "4. New Balance Japan Suffers Breach Exposing 3.7M Records via KARTE Supply-Chain Compromise Hitting 570 Firms",
+   "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "BleepingComputer"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Supply Chain / Sector-Wide Data Breach (570 Enterprises Affected)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "A compromise of the KARTE marketing and analytics platform operated by PLAID has triggered a massive cascading supply-chain data breach across 570 Japanese companies. In addition to exposing 3.74 million customer records at New Balance Japan, the incident has compromised 19.1 million records at DHC, 15.2 million at ZOZO, and 14 million at Sumitomo Mitsui. Exposed data includes purchase histories, birth dates, gender, and hashed email addresses."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Inventory all third-party marketing and analytics JavaScript integrations, rotate API credentials tied to PLAID/KARTE, and audit data-sharing scopes for external telemetry scripts."
+    }
+   ]
+  },
+  {
+   "title": "5. Cryptographers Form Review Group in the Midst of Rumors Over Encryption Discoveries",
+   "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "CyberScoop"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cryptography / Global Standards (Strategic Alert)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Twenty-one leading academic and industry cryptographers have urgently established the Cryptography Incident Review Group (CIRG) amid industry rumors of major AI-assisted cryptanalytic advances. The group is designed to evaluate potential breaks in foundational encryption algorithms, coordinate high-stakes vulnerability disclosures, and guide organizations on emergency cryptographic resilience. The formal mobilization of top cryptographers signals a credible, systemic risk to current cryptographic primitives that security leaders must monitor closely."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Verify your organization's cryptographic inventory, accelerate post-quantum and crypto-agility migration roadmaps, and monitor CIRG advisories for potential algorithm deprecations."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Defending against ARTEX with Microsoft Perception",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Offense & Defense"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Within weeks of its release as an open-source GitHub project, the ARTEX autonomous AI penetration testing framework has been adopted by nation-state groups and cybercriminals. Using a planner agent and worker agents to orchestrate tools like nmap, curl, and Impacket, ARTEX executes high-speed attack loops with minimal human intervention."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Autonomous AI frameworks do not invent zero-days out of thin air; they find and chain existing misconfigurations and unpatched vulnerabilities orders of magnitude faster than human operators.; Defenders must tune detection engineering to spot rapid, automated tool-chaining sequences (e.g., nmap to curl to Impacket) rather than waiting for slow human dwell times."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "In a matter of weeks, ARTEX went from an open-source GitHub project to a working attack tool. Built for autonomous AI penetration testing, the framework can plan and execute an attack loop with little human intervention."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "2. EXPLOITED: Xen Orchestra Flaw CVE-2026-133469 Lets Attackers Log in as Admin",
+   "url": "https://infosec.exchange/@suriq/117704846878543067",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Virtualization Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An actively exploited authentication bypass vulnerability (CVE-2026-133469) in Xen Orchestra allows unauthenticated attackers to log in as an administrator using an empty cookie and exfiltrate login tokens. The flaw has been added to CISA KEV and impacts XCP-ng and XenServer virtualization pools."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade Xen Orchestra immediately to version 6.10.1 or 6.9.2.; Patching alone is insufficient: administrators must delete and invalidate all existing authentication tokens post-upgrade to evict persistent attackers."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Xen Orchestra flaw CVE-2026-133469 lets attackers log in as admin with an empty cookie and copy login tokens. Exploited, in CISA KEV. Affects XCP-ng and XenServer pools. Update to 6.10.1 or 6.9.2, then delete every token."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "3. WP Rocket RCE CVE-2026-125812 Under Active Mass Exploitation",
+   "url": "https://infosec.exchange/@DailyCyberSecurity/117700630037172398",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Web Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A critical unauthenticated remote code execution vulnerability (CVE-2026-125812) in the popular WordPress caching plugin WP Rocket is under mass exploitation since November 26. The flaw allows attackers to upload arbitrary PHP files without authentication, and sites without an active license remain exposed as they cannot receive automatic updates."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update WP Rocket to version 3.24.2 immediately or disable and remove the plugin if the license has lapsed.; Audit WordPress directories for unauthorized PHP web shells dropped since November 25."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "WP Rocket RCE CVE-2026-125812 is under active attack. Unauthenticated attackers can run PHP code on WordPress sites. Update to 3.24.2 and check for files."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "4. easyDNS Data Breach Exposes Customer Personal Info and 600 AWS BYOK Keys",
+   "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Registrar Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Canadian domain registrar easyDNS suffered a breach after attackers compromised an internal monitoring system to execute commands on production servers and access its AWS environment. Threat actors exfiltrated database tables affecting roughly 100,000 users, unsalted SHA-256 easyMail password hashes, and approximately 600 customer AWS Bring-Your-Own-Key (BYOK) keys."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "easyDNS customers utilizing AWS BYOK integrations must immediately revoke and rotate their AWS keys and audit CloudTrail logs for unauthorized API activity.; Internal monitoring and observability platforms often hold privileged command-execution capabilities and must be hardened as Tier-0 assets."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "easyDNS breach: initial access via an internal monitoring system that let attackers run commands on servers. They then read customer AWS BYOK keys (≈600 keys) and copied DB tables. ~100k users notified; easyMail passwords were SHA256 but unsalted."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "5. UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+   "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector & Critical Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The United Kingdom's Department for Work and Pensions (DWP) was forced to take its systems offline following a deliberate cyberattack. As the UK's largest-spending government department responsible for welfare and pension administration, the outage disrupts critical citizen services."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Government agencies managing high-volume citizen payouts remain primary targets for disruptive cyber operations.; Incident response plans for public infrastructure must account for rapid isolation while maintaining continuity for life-safety payments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The United Kingdom's Department for Work and Pensions took its systems offline due to a deliberate cyberattack."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "6. Android Malware 'Godfather Tech' Targets 182 Banks and Uses AI to Find Richest Victims",
+   "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile & Financial Crime"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CloudSEK researchers uncovered an exposed development server for 'Godfather Tech', a commercial Android banking and crypto malware-as-a-service targeting 182 banks across 56 countries and 38 crypto platforms. The malware incorporates AI capabilities to analyze victim account balances and prioritize high-net-worth targets for remote takeover."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Mobile malware operators are embedding AI triage directly into C2 workflows to maximize financial extraction from high-value victims before fraud controls trigger.; Financial institutions should update mobile app attestation and overlay/accessibility abuse detection signatures for Godfather Tech variants."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. NFS2ROOT (CVE-2026-99362) and Fragnesia (CVE-2026-46300) Threaten Linux Kernel Hosts",
+   "url": "https://infosec.exchange/@errorbudget/117703322772305407",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Linux & Systems Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Two critical Linux kernel vulnerabilities require sysadmin attention: NFS2ROOT (CVE-2026-99362) allows an unauthenticated client reaching TCP port 2049 to achieve root RCE on Linux NFSv4.1/4.2 servers. Additionally, Fragnesia (CVE-2026-46300) enables privilege escalation via the esp4, esp6, or rxrpc kernel modules."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch Linux NFSv4.1/4.2 servers and reboot immediately, while ensuring TCP 2049 is strictly firewalled from untrusted clients.; Run lsmod on Linux hosts that do not use IPsec or AFS to check if esp4, esp6, or rxrpc are unexpectedly loaded."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "NFS2ROOT (CVE-2026-99362): an unauthenticated client that reaches TCP 2049 can get root on Linux NFSv4.1/4.2 servers. Not yet exploited. Patch the kernel and reboot."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "8. F5 BIG-IP APM (CVE-2026-123637) and NetScaler Console (CVE-2026-120869) Critical Pre-Auth Flaws",
+   "url": "https://infosec.exchange/@errorbudget/117702620077520093",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Edge Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Two critical network appliance vulnerabilities have been disclosed without workarounds: F5 BIG-IP APM (CVE-2026-123637, CVSS 9.8) suffers from an unauthenticated Traffic Management Microkernel (TMM) crash that can lead to remote code execution. Separately, Citrix NetScaler Console (CVE-2026-120869, CVSS 9.4) contains an unauthenticated authentication bypass."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply F5's designated hotfix for exposed BIG-IP APM policies immediately, as no configuration mitigation exists.; Upgrade NetScaler Console to build 14.1-74.34 and restrict management console IP access to isolated admin networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "BIG-IP APM CVE-2026-123637: unauthenticated TMM crash with possible code execution, CVSS 9.8. Not exploited yet, no mitigation from F5."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "9. RabbitMQ Auth Bypass PoC Published (4.4.1) and RubyGems.org Critical YAML RCE Patched",
+   "url": "https://infosec.exchange/@DailyCyberSecurity/117703154596936551",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Public proof-of-concept details have been released for a critical RabbitMQ authentication bypass that allows anonymous users to mint administrative OAuth2 tokens, fixed in version 4.4.1. In a separate supply-chain close call, RubyGems.org patched a critical CVSS 9.0 RCE vulnerability (GHSA-7h7w-m82c-x2xg) caused by unsafe YAML deserialization during gem pushes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade RabbitMQ clusters to 4.4.1 immediately and audit OAuth2 token issuance logs for anomalous administrative tokens.; Review Ruby gem publishing pipelines and dependencies to ensure no tampering occurred prior to the RubyGems.org server-side patch."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A RabbitMQ authentication bypass lets anonymous users mint admin OAuth2 tokens, and PoC details are public. RabbitMQ 4.4.1 fixes it and five more flaws."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "10. Public Exploits Released for GStreamer (CVE-2026-111183), SQLite FTS5 (CVE-2026-11824), and Umami (CVE-2026-138445)",
+   "url": "https://infosec.exchange/@cloud/117702086966091804",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Standalone exploits and PoC labs have been published for three high-severity flaws: a CVSS 9.8 heap buffer overflow in GStreamer's rtpL16depay (CVE-2026-111183) triggered by SDP channel counts over 64; a CVSS 8.5 heap buffer overflow in SQLite's FTS5 extension (CVE-2026-11824) during MATCH queries; and a CVSS 9.9 SQL injection in Umami analytics <= 3.5.0 (CVE-2026-138445) via unquoted report filter prefixes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update gst-plugins-good to 1.28.6 and SQLite to 3.53.2 across media processing and database workloads.; Restrict share-token creation and public report access in Umami analytics instances and apply upstream patches."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-111183 (CVSS 9.8): heap buffer overflow in GStreamer rtpL16depay. An SDP channel count above 64 overruns the fixed 64-entry position array (1.28.5); fixed in 1.28.6 by clamping. Remote code execution — PoC and standalone exploit published."
+    },
+    {
+     "label": "Source",
+     "value": "#cve"
+    }
+   ]
+  },
+  {
+   "title": "11. Apache Patches Critical Flaws Across Tomcat, OpenMeetings, JSPWiki, and Jena Fuseki",
+   "url": "https://infosec.exchange/@DailyCyberSecurity/117702644701813178",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Open Source Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Apache Software Foundation released a wave of security updates addressing 66 flaws across 20 projects. Highlights include CVSS 10.0 vulnerabilities in Jena Fuseki (CVE-2026-86155 SSRF) and JSPWiki (CVE-2026-78114), an unauthenticated cluster-join auth bypass in Apache Tomcat (CVE-2026-133325), and 18 vulnerabilities in OpenMeetings 9.2.0 including critical auth bypass CVE-2026-80257."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize patching internet-facing Apache JSPWiki, Jena Fuseki, and OpenMeetings (to 9.2.0) instances due to critical pre-auth risks.; Ensure Tomcat cluster ports are segmented and apply the latest Tomcat security updates to prevent rogue node registration."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "This Apache update fixes 66 flaws in 20 projects, including Jena Fuseki SSRF CVE-2026-86155 and JSPWiki CVE-2026-78114, both CVSS 10.0."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "12. Metabase Exploits Hit Colla Health (366k Records) and Blueberry Pediatrics (340k); College Board Offline",
+   "url": "https://infosec.exchange/@beyondmachines1/117700800151874563",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Healthcare & Education Breaches"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Exploitation of critical vulnerabilities in the Metabase business intelligence tool has resulted in major healthcare data breaches at Colla Health (366,000 oncology patients' SSNs and medical records) and Blueberry Pediatrics (340,915 patients). Separately, the College Board took its CSS Profile financial aid service offline following a cyberattack on November 27."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Business intelligence and analytics dashboards (like Metabase) frequently hold direct read access to production PII/PHI databases and must never be exposed to the internet without strict zero-trust access controls.; Healthcare organizations must audit third-party analytics vendors for timely patching of known KEV vulnerabilities."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Colla Health confirmed a data breach affecting 366,000 individuals after attackers exploited a vulnerability in the Metabase analytics application. The incident exposed sensitive patient information, including Social Security numbers and medical records."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "13. ICS/OT Advisories: Unauthenticated RCE in CODESYS Control and Flaws in Welotec, MBS, and Pilz",
+   "url": "https://infosec.exchange/@certvde/117704437669229715",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OT / ICS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CERT@VDE published a cluster of industrial control advisories led by VDE-2026-169, which details multiple vulnerabilities in CODESYS Control (CVE-2026-127146 through CVE-2026-127150) allowing unauthenticated remote code execution. Additional advisories cover DoS and privilege escalation in CODESYS Control RTE and Linux/QNX layers, nginx HTTP/2 memory corruption in Welotec SMART EMS, BACnet router flaws in MBS UBR, and Wibu CodeMeter Runtime flaws in Pilz products."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "OT security teams should immediately isolate CODESYS Control runtime environments from untrusted networks and apply vendor updates per VDE-2026-169.; Review CERT@VDE CSAF advisories for Welotec (VDE-2026-189), MBS (VDE-2026-130), and Pilz (VDE-2026-177) to schedule maintenance-window firmware updates."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "VDE-2026-169 CODESYS Control - multiple vulnerabilities CVE-2026-127146, CVE-2026-127147, CVE-2026-127148, CVE-2026-127149, CVE-2026-127150 Multiple vulnerabilities in the affected products allow an unauthenticated remote attacker to execute arbitrary code."
+    },
+    {
+     "label": "Source",
+     "value": "#cve"
+    }
+   ]
+  },
+  {
+   "title": "14. Operational Patch Guidance: SonicWall SAML Bypass, VMware ESXi Logging Bypass, SEPPMAIL, and Confluence",
+   "url": "https://infosec.exchange/@errorbudget/117701810989275085",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Blue Team Operations"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Operational advisories highlight critical nuances in recent patches: SonicWall's Gen7 fix for the SSLVPN SAML MFA bypass (CVE-2026-19868) is version 7.3.4-7013, which has a lower build suffix than the vulnerable 7.3.3-7015 and can fool naive version parsers. Additionally, VMware ESX 8.0 requires Update 3j (ESXi80U3j-25429389) rather than Update 2 to fix logging bypass CVE-2026-41709, SEPPMAIL requires 15.1.2 to fix pre-auth GINA account takeover (CVE-2026-130637, CVSS 9.3), and Confluence Data Center admins below 9.2.28 must disable XML-RPC/SOAP Remote API to block CVE-2026-90436."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify SonicWall Gen7 appliances by major/minor release (7.3.4) rather than build suffix (-7013 vs -7015), and verify ESXi builds via PowerCLI.; Disable Remote API (XML-RPC & SOAP) in Confluence Data Center if running below 9.2.28, and upgrade SEPPMAIL gateways to 15.1.2."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "SonicWall Gen7 fix is 7.3.4-7013, but its build suffix is lower than vulnerable 7.3.3-7015. Compare the release number first or a naive version check will misread it."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "15. AI Agents Are Finding Deception Technology Hard to Resist",
+   "url": "https://www.csoonline.com/article/4250541/ai-agents-are-finding-deception-technology-hard-to-resist.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Defensive Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "As threat actors deploy autonomous AI agents for reconnaissance and lateral movement, deception technology is experiencing a resurgence. Unlike human operators who may spot subtle context clues, autonomous AI agents systematically interact with decoy endpoints, synthetic credentials, and fabricated APIs, providing high-signal, zero-false-positive alerts while poisoning the agent's planning loop."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Deploy lightweight honey-tokens, fake API endpoints, and decoy service principals to trap and stall autonomous AI pentesting frameworks like ARTEX and Strix.; Use generative AI to dynamically populate realistic decoy assets, lowering the historical maintenance cost of deception environments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Deception technology is undergoing a radical transformation in the AI era, giving defenders new tools and techniques to detect and ensnare internal and external AI threat agents."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "16. PGAIBench and AAA: Can AI Safely Change Production Postgres?",
+   "url": "https://postgres.ai/blog/20261123-pgaibench",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data & AI Engineering Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "PostgresAI benchmarked 408 AI-generated database changes against live PostgreSQL test clusters under load and found that 13 changes caused production harm. However, combining automated rehearsal on a live database clone with an independent AI reviewer agent successfully blocked 12 of the 13 destructive changes while approving 99.7% of safe changes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Never grant autonomous coding or DBA agents direct write/DDL execution privileges on production databases without deterministic sandboxing.; Implement a dual-control architecture for AI infrastructure changes: rehearse migrations on a full-scale clone under load and enforce an independent reviewer check."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "In PostgresAI's benchmark, 13 of 408 AI-generated changes caused harm on live Postgres test clusters under load. In a retrospective replay, rehearsing changes on a live clone and adding an independent AI reviewer would have blocked 12 of those 13 harmful changes."
+    },
+    {
+     "label": "Source",
+     "value": "TLDR data"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "RuneScape Dev Jagex Discloses Breach — Jagex warns RuneScape players to change passwords after system breach. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/"
+  },
+  {
+   "text": "Boston Scientific Customer Data Breach — Medical device giant discloses customer data breach linked to vishing. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/boston-scientific-customers/"
+  },
+  {
+   "text": "SOCRadar Dark Web Weekly Roundup — Underground claims target McKesson, Alaska Airlines, BAE Systems, Alfa Bank. (SOCRadar)",
+   "url": "https://socradar.io/blog/mckesson-alaska-airlines-bae-alfa-bank/"
+  },
+  {
+   "text": "D-Link R95 Command Injection CVE-2026-138355 — Critical unauthenticated OS command injection in D-Link R95 with exploit. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117704925864490793"
+  },
+  {
+   "text": "D-Link R95 Command Injection CVE-2026-138227 — Second critical OS command injection in D-Link R95 with public exploit. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117699971426122075"
+  },
+  {
+   "text": "D-Link R18 Buffer Overflows CVE-2026-138361 & CVE-2026-138362 — Critical unauthenticated stack buffer overflows in D-Link R18 with exploits. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117703864317164608"
+  },
+  {
+   "text": "Tenda CP3 Pro Command Injection CVE-2026-138392 — Unpatched critical remote command injection in Tenda CP3 Pro camera. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117704218106660383"
+  },
+  {
+   "text": "SANS ISC: Backdoored PHP Obfuscator — Web-based tool obfuscator.tools caught silently injecting backdoors into PHP code. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33556"
+  },
+  {
+   "text": "Microsoft 365 AI Campaign Used Stolen ConnectWise Backup Key — Analysis notes AI M365 attacks relied on trusted backup app keys. (#infosec)",
+   "url": "https://infosec.exchange/@cyberdoubts/117701709396359966"
+  },
+  {
+   "text": "Comité Champagne Data Breach — Hacker leaks personal data of thousands of French Champagne winegrowers. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117703991217733134"
+  },
+  {
+   "text": "Decathlon Data Breach — Data leak at sports retailer Decathlon compromises 137,535 customer accounts. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117702614443598532"
+  },
+  {
+   "text": "Pacific Blue Cross Cyberattack and Outage — Canadian health insurer experiences service outage across BC following cyberattack. (#infosec)",
+   "url": "https://securitycafe.ca/@chetwisniewski/117702580368395281"
+  },
+  {
+   "text": "Risky Bulletin: BGP Hijacks Bitcoin Mining — Podcast covers BGP Bitcoin hijacks, USAF Cloud One, and SAP breach. (Risky Business)",
+   "url": "https://risky.biz/RBNEWS640/"
+  },
+  {
+   "text": "PHP2Shell Exposure Check via apachectl — Quick check for mod_php exposure to CVE-2026-109618 PHP2Shell OOM RCE. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117704641976127727"
+  },
+  {
+   "text": "N-able Mail Assure and SpamExperts SSRF CVE-2026-134624 — On-prem builds before 20261121.1943 affected by LDAP sync SSRF. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117701102733283875"
+  },
+  {
+   "text": "Drupal Core Installer Exposure Check CVE-2026-132165 — Check /core/install.php reachability and patch to Drupal 11.4.13 or 10.6.22. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117700023427503181"
+  },
+  {
+   "text": "libxls Out-of-Bounds Read and UAF CVE-2026-79591 — PoC and fix published for crafted .xls crash in libxls <=1.6.3. (#cve)",
+   "url": "https://infosec.exchange/@cloud/117703527126945880"
+  },
+  {
+   "text": "FFmpeg NULL Pointer Dereferences CVE-2025-71475 & CVE-2025-71476 — FFmpeg 8.1 fixes AAC and HEVC decoder crash vulnerabilities. (#infosec)",
+   "url": "https://infosec.exchange/@suriq/117699979314090113"
+  },
+  {
+   "text": "CISA KEV Deadlines Approaching for GeoServer and Drupal — Federal patch deadlines due Nov 30 for exploited GeoServer and Drupal flaws. (#infosec)",
+   "url": "https://infosec.exchange/@exploitedthisweek/117701347549638196"
+  },
+  {
+   "text": "EPSS Surge for QNAP QTS CVE-2019-7193 and Django CVE-2025-64459 — Exploit probability jumps for legacy QNAP QTS and Django vulnerabilities. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117702886957417972"
+  },
+  {
+   "text": "CERT@VDE Advisories for METTLER TOLEDO and Lenze — CSAF advisories published for LabX Standard/Enterprise and Lenze EASY UI Designer. (#cve)",
+   "url": "https://infosec.exchange/@certvde/117704457331327825"
+  },
+  {
+   "text": "HackerOne Disclosure: WordPress Updater Race to Pre-Auth RCE — Bug bounty report details race condition in WordPress core updater. (#cve)",
+   "url": "https://mastodon.social/@RedPacketSecurity/117701270095011648"
+  },
+  {
+   "text": "Why Current Security Turmoil is CISOs' Best Opportunity — Commentary on leveraging breach headlines to drive enterprise security strategy. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/11/30/ciso-cybersecurity-strategy-opportunity/"
+  },
+  {
+   "text": "Building a SOC Team That Stays — Video interview on improving SOC analyst retention via clear career paths. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/11/30/soc-team-retention-video/"
+  },
+  {
+   "text": "Hottest Open-Source Cybersecurity Tools: November 2026 — Monthly roundup featuring IPFire's fireperf network testing tool and others. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/11/30/hottest-cybersecurity-open-source-tools-of-the-month-november-2026/"
+  },
+  {
+   "text": "Webz.io Launches Self-Service Dark Web APIs — New pay-as-you-go APIs offer threat feeds for breached accounts and cookies. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/"
+  },
+  {
+   "text": "NCSC Protective DNS Overview — Reminder on UK NCSC's free malicious domain resolver for eligible orgs. (#infosec)",
+   "url": "https://infosec.exchange/@adrianhollister/117704670184158802"
+  },
+  {
+   "text": "Sponsored: Using ARTEX to Pentest Your Own Infrastructure — Knocknoc CEO discusses running the ARTEX AI hacking framework internally. (Risky Business)",
+   "url": "https://risky.biz/RBNEWSSI153/"
+  },
+  {
+   "text": "git-credential-pass-agent v0.1.0 Released — Open-source Git credential helper binds single pass tokens per repository. (#infosec)",
+   "url": "https://graz.social/@notutner/117699869169979132"
+  },
+  {
+   "text": "Hardcoded SSH Key and Root Password Found in Model Train Firmware — Researcher finds static SSH private keys in WiFi track interface firmware. (#infosec)",
+   "url": "https://mastodon.stickbear.me/@spacepup/117703061224449724"
+  },
+  {
+   "text": "n8n v2.50.4 and v2.49.9 Released — Workflow automation tool adds approval modes for AI agent builder threads. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.4"
+  },
+  {
+   "text": "Hermes Agent Canary v0.23.5 Released — Routine canary build release for NousResearch Hermes Desktop agent. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261130T065826Z-v0.23.5"
+  },
+  {
+   "text": "sqlite-utils 4.2.2 Released — Bugfix release for Simon Willison's sqlite-utils CLI and Python library. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Nov/29/sqlite-utils/"
+  },
+  {
+   "text": "Simon Willison on Lenny's Podcast: Coding Agents — Discussion on how software engineering has changed with coding agents. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
+  },
+  {
+   "text": "Recap of Microsoft Ignite 2026: Copilot and Agent Governance — Summary of Azure HorizonDB, Fabric OneLake federation, and MCP agent governance. (TLDR data)",
+   "url": "https://www.infoq.com/news/2026/11/microsoft-ignite-2026-recap"
+  },
+  {
+   "text": "Code Mode vs. Tool Calling Benchmarks Find 16-Tool Crossover — Sandbox Code Mode uses 120x fewer tokens than direct tool calling. (TLDR data)",
+   "url": "https://towardsdatascience.com/code-mode-vs-tool-calling-benchmarks-find-a-16-tool-crossover"
+  },
+  {
+   "text": "PostgreSQL segment_size Failure Mode and pg_verifybackup — Missing middle 1GB segment files can silently truncate Postgres data. (TLDR data)",
+   "url": "https://thebuild.com/blog/all-your-gucs-in-a-row-segment_size"
+  },
+  {
+   "text": "LinkedIn Zero-Downtime Oracle to MySQL Migration — Using short-lived Database Pins to maintain read-after-write consistency during migration. (TLDR data)",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency"
+  },
+  {
+   "text": "Honeycomb Shifts from Lambda Functions to Managed Instances — Migration cuts query compute costs by 40% in US and 56% in Europe. (TLDR data)",
+   "url": "https://www.honeycomb.io/blog/outgrowing-lambda-functions-not-lambda"
+  },
+  {
+   "text": "Aiven RAG Documentation Assistant Architecture — Lessons on source authority and semantic caching using Kafka and pgvector. (TLDR data)",
+   "url": "https://aiven.io/blog/documentation-assistant-architecture-data-contracts"
+  },
+  {
+   "text": "Converged Database vs. Lakehouse for AI Agents — Architectural guide on splitting AI agent workloads by transactional consistency needs. (TLDR data)",
+   "url": "https://www.kai-waehner.de/blog/2026/11/27/converged-database-versus-lakehouse-platform-ai-agents"
+  },
+  {
+   "text": "Mason: Drop-in Postgres Read Replica for Analytics — Open-source Node.js analytics replica speeds up 10M-row GROUP BY queries. (TLDR data)",
+   "url": "https://masondata.ai"
+  },
+  {
+   "text": "PostgreSQL 18 Microbenchmarks: Joins, Casts, and TOAST — Analysis of SQL query planner behaviors and index lookup pitfalls in PG18. (TLDR data)",
+   "url": "https://explainmeasured.com/posts/joins-casts-toast-pg18"
+  },
+  {
+   "text": "Ray Train Adds Mid-Epoch Training Resumption — Checkpointing data loader state enables exact row recovery after training restarts. (TLDR data)",
+   "url": "https://anyscale.com/blog/mid-epoch-resumption-ray-train"
+  },
+  {
+   "text": "FCC Authorizes SpaceX Orbital Data Center Satellites — Conditional approval granted for Starmind orbital data center satellite constellation. (#infosec)",
+   "url": "https://infosec.exchange/@brian_greenberg/117700090613785088"
+  }
+ ]
+}
