@@ -1,0 +1,755 @@
+{
+ "date": "2026-12-05",
+ "published_at": "2026-12-05T13:01:42.676Z",
+ "title": "Daily Security Intelligence Briefing — December 05, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Google and Mozilla announced the rapid deprecation of ECDSA P-256 certificate authority keys by March 2027 amid warnings of AI-discovered cryptographic weaknesses (Ars Technica, BleepingComputer, The Register). Simultaneously, CISA added actively exploited critical flaws in Microsoft Azure API Management and Ping Identity PingIDM to its KEV catalog, while attackers rapidly compromised OpenEMR healthcare systems and JetBrains TeamCity servers (The Hacker News, CyberScoop, BleepingComputer).",
+ "tier1": [
+  {
+   "title": "1. Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+   "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "BleepingComputer"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cryptography / Ecosystem Shift (Mandated Migration)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Google announced that Chrome will stop trusting digital certificates chaining back to Certificate Authorities (CAs) using ECDSA P-256 keys starting March 15, 2027, with Mozilla following a similar trajectory for Firefox. The abrupt timeline follows intelligence agency warnings and AI research disclosures indicating potential algorithmic weaknesses in widely deployed 256-bit elliptic curve and legacy cryptographic standards. Websites failing to migrate off P-256 CA chains by the March cutoff will trigger full-page security warnings for all Chrome users, requiring an immediate, internet-wide certificate lifecycle overhaul."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Inventory all TLS certificate chains across external and internal estates immediately, transition from ECDSA P-256 to ECDSA P-384 or post-quantum hybrid groups (e.g., X25519MLKEM768), and verify CA issuance policies before Q1 2027."
+    }
+   ]
+  },
+  {
+   "title": "2. CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+   "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cloud & Identity / CVE-2026-139934, CVE-2026-80325, CVE-2026-80326 (Active Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "CISA and Microsoft confirmed active in-the-wild exploitation of CVE-2026-139934 (CVSS 9.8), an unauthenticated privilege escalation flaw in Azure API Management (APIM) Classic tiers that allows remote attackers to steal service secrets and manipulate customer data. Concurrently, CISA added two actively exploited flaws in Ping Identity PingIDM (formerly ForgeRock): CVE-2026-80325 (CVSS 9.3), enabling authenticated arbitrary script execution via policy validation, and CVE-2026-80326 (CVSS 8.8), an ACL bypass via managed object copying. Because these systems govern core cloud API gateways and enterprise-wide identity access rights, compromise enables total cross-tenant or cross-organization takeover."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Apply vendor patches and configuration updates before the December 7 CISA KEV deadline; for Azure APIM Classic instances, manually rotate all stored credentials, API keys, and secrets while auditing logs for unauthorized privilege escalation."
+    }
+   ]
+  },
+  {
+   "title": "3. Attackers move swiftly to exploit flaws in OpenEMR, open-source tool that serves 200 million patients",
+   "url": "https://cyberscoop.com/openemr-vulnerabilities-exploited-vulncheck-cisa-kev/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "CyberScoop"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Healthcare / CVE-2026-124469 & Multiple CVEs (Mass Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Threat actors began mass-exploiting eight newly disclosed vulnerabilities—including SQL injection, authentication bypass, and OS command injection—in the OpenEMR electronic health record platform within 24 hours of public disclosure. OpenEMR is utilized by an estimated 100,000 medical providers serving 200 million patients globally. VulnCheck telemetry recorded over 1,053 attacks from 14 IPs across seven countries, with attackers achieving database credential theft, PHP webshell deployment, and multi-architecture SSH backdoor persistence in under four minutes."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Isolate internet-facing OpenEMR instances immediately, apply the latest upstream security patches, hunt for unauthorized PHP webshells or rogue SSH keys, and rotate all database credentials."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Critical JetBrains TeamCity flaw exploited to hijack build agents",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & CI/CD Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively exploiting CVE-2026-136858 (CVSS 9.1), a critical authentication bypass in JetBrains TeamCity On-Premises agent registration, within 24 hours of disclosure. By impersonating legitimate build agents, attackers can intercept development credentials, harvest job tokens, and poison software build outputs."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Exploitation began one day after public disclosure, demonstrating rapidly shrinking enterprise patch windows.; Fixed in TeamCity versions 2026.1.7, 2026.2.3, and 2026.3; defenders must also audit CI logs for rogue agent registrations and rotate build secrets."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "2. Attackers exploiting an Acronis backup flaw that allows unauthenticated access",
+   "url": "https://www.csoonline.com/article/4257005/attackers-exploiting-an-acronis-backup-flaw-that-allows-unauthenticated-access.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Infrastructure & Backup Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Acronis disclosed active exploitation of CVE-2026-87887 (CVSS 7.5), an incorrect authorization vulnerability affecting its backup extensions for cPanel, WebHost Manager (WHM), and Plesk. The flaw allows unauthenticated attackers to access sensitive configuration and infrastructure data via the backup system."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Backup systems hold high-privilege access and comprehensive network maps, making them prime targets for pre-ransomware reconnaissance.; Organizations running Acronis Backup on cPanel, WHM, or Plesk must apply the vendor patch immediately and review access logs."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A new Acronis flaw signals that the backup system intended to save an organization could also hand attackers a roadmap to its entire infrastructure."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "3. Millions of PLCs At Risk From 40 New CODESYS Bugs",
+   "url": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "ICS / OT Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers uncovered 40 new vulnerabilities (dubbed PLC2Shell) in the CODESYS industrial automation runtime used across millions of programmable logic controllers (PLCs). The flaws expose safety-critical machinery to remote compromise, complicated by the operational difficulty of patching live OT environments."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "CODESYS runtime libraries are embedded across diverse industrial sectors, creating a massive supply-chain footprint.; Where immediate patching of PLCs is operationally unfeasible, defenders must enforce strict network segmentation and protocol filtering."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Vulnerabilities in programmable logic controllers (PLCs) could expose safety-critical machinery to attacks, and patching isn't a simple solution."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "4. Three Zero-Click Vulnerabilities Discovered in Microsoft 365 Copilot",
+   "url": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Enterprise SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cato Networks researchers identified three new zero-click vulnerabilities in Microsoft 365 Copilot, collectively dubbed 'ReLeak,' arriving one year after the original EchoLeak disclosures. The flaws allow attackers to exfiltrate sensitive enterprise context via automated prompt processing without requiring user interaction."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Zero-click vulnerabilities in enterprise AI assistants bypass traditional user-awareness defenses by triggering during background data ingestion.; Microsoft released patches for Azure and Copilot; enterprises should verify tenant update statuses and restrict Copilot data-access scopes via DLP."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "One year after EchoLeak, Cato Networks researchers discovered three new zero-click flaws in M365 Copilot, dubbed ‘ReLeak’"
+    },
+    {
+     "label": "Source",
+     "value": "Infosecurity Magazine"
+    }
+   ]
+  },
+  {
+   "title": "5. Microsoft 365 phishers make themselves at home in hundreds of corporate networks",
+   "url": "https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Identity & Threat Intel"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Huntress researchers observed 468 instances across more than 300 organizations in November where phishing threat actors registered rogue devices directly into victims' Microsoft Entra ID environments. This technique grants attackers persistent access to corporate cloud services even after initial compromised passwords are changed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Device registration in Entra ID serves as a durable persistence mechanism following initial credential phishing.; Administrators should restrict Entra ID device join permissions, require MFA for device registration, and audit recently enrolled endpoints."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Researchers at Huntress said on Thursday they'd spotted 468 instances of miscreants registering their own devices in victims' Microsoft Entra ID environments, giving themselves persistent access to corporate cloud services."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "6. Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+   "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Security & Threat Intel"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Italian digital rights group Osservatorio Nessuno revealed that an Italian spyware vendor, Robco SpA, hosted a commercial iOS spyware app dubbed 'UltraMob' on the official Apple App Store for six months. Disguised as a customer service utility named 'MySupport,' the app targeted iPhone users in Italy while bypassing Apple's review gates."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "App Store vetting cannot be relied upon exclusively to prevent commercial surveillanceware from reaching enterprise mobile devices.; Mobile threat defense (MTD) and strict MDM application allowlisting remain critical for high-risk personnel."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+   "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & Espionage"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Kaspersky researchers documented a sophisticated cyber-espionage campaign by Chinese-speaking threat actors targeting dozens of organizations in Russia and Belarus using the EAGERBEE backdoor. The malware utilizes a newly discovered plugin named 'HiveMind' that supports 52 distinct surveillance and control commands."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "The campaign highlights ongoing state-sponsored espionage targeting Russian and Belarusian infrastructure since at least 2022.; The HiveMind modular architecture allows operators to dynamically expand post-exploitation capabilities in memory."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. G.SKILL website hacked to distribute malware in software downloads",
+   "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain & Endpoint Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The official website of computer hardware manufacturer G.SKILL was compromised by threat actors who modified legitimate software download links. Users downloading utility software were served a malicious Windows executable containing a remote backdoor."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Vendor website compromises remain a reliable vector for delivering trojanized hardware utilities to privileged workstations.; Verify file hashes and digital signatures on all third-party driver and peripheral utilities before execution."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "9. Introducing AWS Credential Daemon",
+   "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Developer Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS released the open-source AWS Credential Daemon to address the security risks of standing credentials on developer workstations. The tool manages short-lived access across code repositories, build pipelines, and cloud accounts used by both human developers and local AI coding agents."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Developer laptops and local AI coding agents often hold excessive standing privileges across enterprise environments.; Adopting local credential daemons enforces just-in-time, short-lived token issuance without degrading developer velocity."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Unlike tightly secured production environments, a developer’s laptop is built for speed and broad reach. To get work done, developers and their coding agents hold standing access across code repositories, build pipelines, and cloud accounts."
+    },
+    {
+     "label": "Source",
+     "value": "AWS Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "10. AWS IAM now gives each AI agent and workload its own identity (preview)",
+   "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud IAM & AI Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS announced a preview capability in AWS Identity and Access Management (IAM) that assigns unique, centrally managed identities to individual workloads and AI agents. AWS Security Token Service (STS) evaluates workload-specific attributes before issuing short-lived credentials, improving auditability for autonomous agents."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Treating AI agents as distinct IAM principals prevents them from inheriting overly broad human user permissions.; Centralized agent identities allow security teams to trace autonomous actions and enforce least-privilege boundaries via AWS STS."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "This week we introduced a capability to provide each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity."
+    },
+    {
+     "label": "Source",
+     "value": "AWS Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "11. NIST mulls more ‘aggressive’ timeline on PQC migration as Google phases out older forms of encryption",
+   "url": "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography & Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Following cryptic warnings from intelligence agencies and Google's sudden move to deprecate ECDSA P-256, NIST confirmed it is evaluating a more aggressive deprecation timeline for legacy encryption standards. Meanwhile, the Cloud Security Alliance (CSA) and Anthropic issued a joint statement urging organizations to begin migrating at least one critical service to post-quantum cryptography (PQC) within 30 days."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Regulatory and standards bodies are accelerating PQC timelines well ahead of previous 2030+ projections.; Security leaders should establish a cryptographic inventory immediately, prioritizing RSA-2048 and 256-bit elliptic curves for migration."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "As the public continues to sift through a series of cryptic announcements from government and industry urging faster implementation of newer, “post-quantum” forms of encryption, the National Institute for Standards and Technology stood behind its security vetting process and said it was mulling a more “aggressive” timeline in response."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "12. AI-wielding crooks help themselves to DoorDash user data",
+   "url": "https://www.theregister.com/cyber-crime/2026/12/04/ai-wielding-crooks-help-themselves-to-doordash-user-data/5314694",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response & Breach Intel"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "DoorDash disclosed a data breachdiscovered last month in which attackers utilized automated AI tools to gain initial access and exfiltrate customer names, email addresses, phone numbers, and delivery locations. Full financial details and passwords were not compromised, though the exposed PII creates high risks for targeted phishing."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Threat actors are increasingly operationalizing automated AI tooling to accelerate initial access and reconnaissance.; Exposed physical delivery addresses combined with phone numbers significantly elevate the risk of convincing social engineering against customers."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Food delivery giant DoorDash says hackers armed with AI tools helped themselves to users' personal information in a cyberattack discovered last month."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "13. Roche Activates Incident Response Protocols Following Claims of Massive Data Breach",
+   "url": "https://infosec.exchange/@beyondmachines1/117733358731551719",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response & Healthcare"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Pharmaceutical giant Roche activated its cybersecurity incident response protocols on December 4 following claims by the Inception extortion group that it exfiltrated 169GB of corporate data. The alleged breach reportedly impacts 3.06 million individuals, including patients, employees, and healthcare professionals."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Healthcare and pharmaceutical enterprises remain primary targets for high-volume data extortion groups.; Organizations should monitor for secondary supply-chain or partner exposure resulting from the 169GB leak."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Roche activated its cybersecurity response protocols on December 4, 2026, following claims by the Inception group that it stole 169GB of data."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "14. Two critical Veeam VSPC flaws confirmed exploited — four months after the patch dropped",
+   "url": "https://mastodon.social/@threataft/117731399387232780",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively exploiting two critical vulnerabilities in Veeam Service Provider Console (VSPC) four months after patches were released. The unauthenticated attack chain targets TCP port 9999 to claim an agent's GUID, obtain a valid certificate, write to the IIS web root, and achieve remote code execution."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrading VSPC blocks new certificate issuance but does not evict attackers who have already harvested valid agent certificates.; Administrators must audit and revoke unauthorized agent certificates in addition to applying the software patch."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Unauthenticated chain: reach TCP/9999, claim an agent's GUID, receive the real cert, write to the IIS web root, RCE. Upgrading closes new issuance — it doesn't evict anyone already through."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "15. Zimbra Patches Nginx Flaws but Leaves Critical Calendar Vulnerability Unpatched",
+   "url": "https://infosec.exchange/@beyondmachines1/117732886852921045",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Zimbra released Collaboration version 10.1.22 to address five Nginx vulnerabilities, but left a critical stored XSS and authorization flaw (CVE-2026-93648) in its calendar component unpatched. Unauthenticated attackers can exploit the unresolved flaw to manipulate meetings or execute arbitrary code in user browsers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Applying the 10.1.22 update does not fully secure Zimbra instances against active calendar-based XSS attacks.; Administrators must implement web application firewall (WAF) rules or content security policies to mitigate CVE-2026-93648 until a patch is issued."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Zimbra released version 10.1.22 to patch five Nginx vulnerabilities, but the update leaves a critical stored XSS flaw, CVE-2026-93648, unpatched."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "16. Linux Netfilter IPv6 Fragmentation Firewall Bypass (CVE-2026-139281) & Kubernetes Operator Flaws",
+   "url": "https://fosstodon.org/@sigint/117730699691231316",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Infrastructure & Container Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A 21-year-old integer truncation bug in the Linux kernel (CVE-2026-139281, CVSS 9.1) allows crafted IPv6 fragments to bypass stateful Netfilter firewalls. Separately, patches were issued for Istio (CVE-2026-145366 workload identity impersonation and CVE-2026-145368 istiod DoS) and the RabbitMQ Cluster Kubernetes Operator (CVE-2026-62360 privileged pod deployment)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Linux routers and firewalls with IPv6 enabled require immediate kernel updates to prevent stateful inspection bypass.; Kubernetes administrators should upgrade Istio to 1.30.9/1.31.5/1.32.1 and RabbitMQ Operator to 2.22.0 to prevent container privilege escalation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-139281 lets crafted IPv6 fragments slip right past Linux Netfilter stateful firewalls."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "F5 Acquires Zenity — F5 acquires AI agent security firm Zenity for $700 million. (CyberScoop)",
+   "url": "https://cyberscoop.com/f5-to-acquire-zenity-ai-agent-security/"
+  },
+  {
+   "text": "Woolworths Group Data Breach — Unauthorized database access exposes 14 million customer and loyalty records. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117729112029979306"
+  },
+  {
+   "text": "American Bar Association Outage — AI-powered malicious activity keeps ABA website offline for ten days. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/american-bar-extended-website-outage-ai-attacks"
+  },
+  {
+   "text": "Texas Environmental Agency Cyberattack — Texas Commission on Environmental Quality suffers office outages following cyberattack. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/texas-cyberattack-environmental-outage"
+  },
+  {
+   "text": "Polish Public Health Institute Incident — Poland's National Public Health Institute restricts external IT connections after attack. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/polish-national-public-health-institute-cyber-disruption"
+  },
+  {
+   "text": "Omni Insurance Data Breach — Omni Insurance discloses October breach affecting nearly 1.5 million individuals. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117728404210776577"
+  },
+  {
+   "text": "Roblox YouTube Malware Campaign — Hackers use 820 YouTube videos to push malicious Chrome extensions. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/"
+  },
+  {
+   "text": "DOJ Corporate AI Guidance — DOJ outlines corporate AI compliance expectations without acting as general regulator. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/artificial-intelligence-doj-regulation"
+  },
+  {
+   "text": "Meta Risks EU DSA Fine — European Commission faults Meta for failing to curb millions of scam ads. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/04/meta-scam-ads-facebook-instagram-eu-dsa/"
+  },
+  {
+   "text": "November Outages Resilience Lessons — Analysis of how authorized configuration changes caused major November network outages. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/november-outages-resilience-wake-up-call"
+  },
+  {
+   "text": "AI Agent Network Accountability — Opinion piece on establishing authorization and ownership for enterprise AI agents. (Dark Reading)",
+   "url": "https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network"
+  },
+  {
+   "text": "Vibe Hacking and AI Barriers — Gen Digital examines how AI lowers technical barriers for attackers. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/"
+  },
+  {
+   "text": "SANS ISC Keycloak Honeypot — Observing exploitation of Java4Shell (CVE-2026-114938) on exposed Keycloak servers. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33576"
+  },
+  {
+   "text": "2026 CVE Volume Milestone — Published CVEs in 2026 reach 110,000, more than doubling 2025's pace. (#cve)",
+   "url": "https://infosec.exchange/@overflo_ws/117729007454683290"
+  },
+  {
+   "text": "Catchthemes WordPress Plugin CVE-2026-142685 — Critical unauthenticated privilege escalation in Essential Widgets plugin <= 3.2.1. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117733237542488782"
+  },
+  {
+   "text": "WooCommerce Plugin CVE-2026-136988 — Unauthenticated PHP file upload flaw in ThemeComplete WooCommerce plugin. (#infosec)",
+   "url": "https://infosec.exchange/@suriq/117728289230987452"
+  },
+  {
+   "text": "Chrome PDFium CVE-2026-93381 — High-severity buffer overflow in PDFium patched in Chrome 153.0.8010.52. (#cve)",
+   "url": "https://mastodon.social/@hugovalters/117729421040270971"
+  },
+  {
+   "text": "Docker Sandboxes CVE-2026-136998 — Vulnerability allowing theft of API keys via Docker Sandboxes. (#cve)",
+   "url": "https://infosec.exchange/@cybersecurefox/117728831469980537"
+  },
+  {
+   "text": "Perl Imager CVE-2026-73638 — Out-of-bounds read in Imager for Perl via crafted EXIF tags. (#cve)",
+   "url": "https://mastodon.social/@hugovalters/117728673931164537"
+  },
+  {
+   "text": "Chromium ANGLE CVE-2025-6558 — MSRC publishes update note for legacy Chromium input validation flaw. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-6558"
+  },
+  {
+   "text": "EPSS Surge Alerts — EPSS probability surges noted for SonicWall, JFrog, WordPress, and V8 CVEs. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117730962561577796"
+  },
+  {
+   "text": "Check Point CVE-2026-16232 Follow-Up — Exposed Check Point management servers still being compromised months after patch. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117728286206682127"
+  },
+  {
+   "text": "VMware vCenter Hardening Checklist — Playbook covering network isolation, SSO, and patching following 2026 auth bypasses. (#infosec)",
+   "url": "https://infosec.exchange/@errorbudget/117731512128193716"
+  },
+  {
+   "text": "Wiz Cloud Remediation GA — Wiz announces general availability for its Cloud Remediation and Response platform. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/wiz-cloud-remediation-and-response-generally-available"
+  },
+  {
+   "text": "Opaline Santé Data Leak — French healthcare platform breach exposes data of 203,562 health professionals. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117729187575856412"
+  },
+  {
+   "text": "Toyota France Extortion Claim — Threat actor threatens to leak 15,000 commercial records from Toyota France. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117728361292387300"
+  },
+  {
+   "text": "Alduin Ransomware Claims in France — Alduin group claims attacks on French mayors' association and Paris tribunal. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117730014207487973"
+  },
+  {
+   "text": "Verivox Data Leak — German comparison portal Verivox notifies customers following PII and banking data leak. (#infosec)",
+   "url": "https://social.tchncs.de/@beandev/117728503048431821"
+  },
+  {
+   "text": "LifeStance Third-Party Breach — LifeStance Health posts notice of third-party vendor breach exposing patient contact info. (#infosec)",
+   "url": "https://infosec.exchange/@AAKL/117729025180768467"
+  },
+  {
+   "text": "PowerSchool Subcontractor Lawsuit — Subcontractor Movate faces negligence claims over compromised credentials in PowerSchool breach. (#infosec)",
+   "url": "https://infosec.exchange/@PogoWasRight/117728549637147018"
+  },
+  {
+   "text": "Nvidia Ransomware Claims — Unconfirmed claims circulate regarding a 650GB data theft at Nvidia. (#infosec)",
+   "url": "https://infosec.exchange/@hackmeteo/117729993618628825"
+  },
+  {
+   "text": "La Liga Data Breach Commentary — Commentary on personal data theft affecting Spanish football league club members. (#infosec)",
+   "url": "https://mastodon.social/@kikebenlloch/117730100272752410"
+  },
+  {
+   "text": "ARTEX AI Tool & US Agencies — Commentary and false-positive hunting anecdotes regarding the Chinese ARTEX AI tool. (#infosec)",
+   "url": "https://mastodon.social/@bkastl/117732994623938515"
+  },
+  {
+   "text": "Industry Reactions to Encryption Warnings — Roundup of expert feedback on NSA PQC advisories and Anthropic research. (SecurityWeek)",
+   "url": "https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/"
+  },
+  {
+   "text": "SecurityWeek News Roundup — Digest covering exploited Veeam bugs, OpenEMR attacks, and PLC2Shell flaws. (SecurityWeek)",
+   "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/"
+  },
+  {
+   "text": "This Week in Privacy — Washington defends the CLOUD Act abroad while scientists reject mass message scanning. (#infosec)",
+   "url": "https://infosec.exchange/@vsx/117732469842066508"
+  },
+  {
+   "text": "Bluetooth Trailer Brake Hacking — Blog post exploring security risks in Bluetooth-enabled trailer brake controllers. (#infosec)",
+   "url": "https://mastodon.social/@inkican/117728440050590926"
+  },
+  {
+   "text": "Auditing AI Policy Human Review — Proposal to use audit tracing rather than rubber-stamp approvals for AI outputs. (#infosec)",
+   "url": "https://infosec.exchange/@adrianhollister/117732964009048567"
+  },
+  {
+   "text": "AWS Quick and Kiro Usage Monitoring — Guide on tracking organizational adoption and agent hours for AWS Quick and Kiro. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/"
+  },
+  {
+   "text": "OpenAI California Government Discount — OpenAI offers discounted ChatGPT Enterprise access to California public agencies. (OpenAI News)",
+   "url": "https://openai.com/index/expanding-ai-access-california-government"
+  },
+  {
+   "text": "California Human Customer Service Law — New California law requires large firms to provide human agents within 15 minutes. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/"
+  },
+  {
+   "text": "Nvidia CEO Senate Hearing — Senators question Nvidia CEO Jensen Huang over chip smuggling into China. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/10-times-nvidias-jensen-huang-looked-dumb-during-senate-hearing/"
+  },
+  {
+   "text": "Mistral Releases Crashtral — Mistral AI releases a 1.5B parameter foundation model for vehicle crash simulation. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/"
+  },
+  {
+   "text": "BAIR Blog on ML Discoveries — Analysis of why LLMs struggle with breakthroughs in empirical machine learning. (The Berkeley Artificial Intelligence Research Blog)",
+   "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/"
+  },
+  {
+   "text": "Wazuh v4.10.6 RC 1 — Release candidate stops pre-authentication JSON deserialization and migrates AWS Inspector API. (Release notes from wazuh)",
+   "url": "https://github.com/wazuh/wazuh/releases/tag/v4.10.6-rc1"
+  },
+  {
+   "text": "Ollama v0.40.22-rc0 — Pre-release update adjusting token budgets for EmbeddingGemma 2 images. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0"
+  },
+  {
+   "text": "Hermes-Agent Canary Release — Automated canary build release v0.23.6 for NousResearch hermes-agent. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261205T064525Z-v0.23.6"
+  },
+  {
+   "text": "opencode-manager v0.9.2 — Rust dashboard update for monitoring local and SSH OpenCode sessions. (#infosec)",
+   "url": "https://infosec.exchange/@cloud/117732887279506097"
+  },
+  {
+   "text": "HookProbe Raspberry Pi IDS — Promotional post for an open-source edge IDS detecting Acronis flaws. (#infosec)",
+   "url": "https://infosec.exchange/@hookprobe/117732420207219788"
+  },
+  {
+   "text": "Python CVE PDF Generator — Tutorial on building a 172-line Python script to generate CVE risk PDFs. (#infosec)",
+   "url": "https://mastodon.social/@hugovalters/117732528659532511"
+  },
+  {
+   "text": "ScanMalware Changelog Updates — Platform updates improving JavaScript obfuscation scoring and eval() code display. (#infosec)",
+   "url": "https://infosec.exchange/@scanmalware/117729303099386561"
+  },
+  {
+   "text": "HoneyLabs Botnet Check — Tool allowing users to check if their network IP appeared in botnet telemetry. (#infosec)",
+   "url": "https://infosec.exchange/@HoneyLabs/117728331443459800"
+  },
+  {
+   "text": "CyberHost Malware Blocklist — Daily update adding 135 new malicious domains to the CyberHost blocklist. (#infosec)",
+   "url": "https://infosec.exchange/@cyberhost_blocklist/117732909691724956"
+  },
+  {
+   "text": "RDP Honeypot Daily IOCs — Daily thread detailing top scanner IPs and ASNs hitting RDP honeypots. (#infosec)",
+   "url": "https://infosec.exchange/@rdpsnitch/117730830762055698"
+  },
+  {
+   "text": "URLDNA Phishing Alerts — Automated alerts flagging suspected phishing domains on Weebly, Blogspot, and Vercel. (#infosec)",
+   "url": "https://infosec.exchange/@urldna/117733354420616410"
+  },
+  {
+   "text": "Shodan Safari ASN Listings — Automated posts logging ASN and location metadata from Shodan scans. (#infosec)",
+   "url": "https://infosec.exchange/@shodansafari/117733353553667691"
+  },
+  {
+   "text": "SMTP Error Troubleshooting Guides — Basic sysadmin guides covering SMTP errors 550, 451, and 530 STARTTLS. (#infosec)",
+   "url": "https://infosec.exchange/@attackscout/117732238664846116"
+  },
+  {
+   "text": "SFBA Mastodon TLS Upgrade — Mastodon instance upgrades from ECDSA P-256 to P-384 and hybrid PQC groups. (#infosec)",
+   "url": "https://sfba.social/@Moritz/117732135813448516"
+  },
+  {
+   "text": "Broadcom Password Rules Critique — Critique of Broadcom's restrictive password complexity and paste-blocking rules. (#infosec)",
+   "url": "https://infosec.exchange/@dumbpasswordrules/117728333939287468"
+  },
+  {
+   "text": "Conference CFPs and Keynotes — Announcements for FOSDEM 2027, BSides Red Rocks, and MinuteCon 2027. (#infosec)",
+   "url": "https://infosec.exchange/@cfp_time/117732920936510775"
+  },
+  {
+   "text": "Infosec Job Listings — Openings at Cyderes, AnaVation, Recorded Future, EverAI, Coinbase, and Huntress. (#infosec)",
+   "url": "https://infosec.exchange/@blueteamjobs/117732911771912664"
+  },
+  {
+   "text": "Schneier Friday Squid Blogging — Bruce Schneier's weekly open-thread blog post featuring giant squid in Newfoundland. (Schneier on Security)",
+   "url": "https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html"
+  },
+  {
+   "text": "Simon Willison Blog Updates — Posts covering Datasette Lite in WebAssembly, Python 3.15, and Lawrence Lessig quotes. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/4/datasette-lite/"
+  },
+  {
+   "text": "Foundation Robotics Startup Turmoil — Defense robotics startup faces missed payrolls and co-founder firing. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/"
+  },
+  {
+   "text": "General News & Off-Topic Feeds — Non-security articles on spaceflight, DARPA robotics, climate, vaccines, and politics. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/robot-dogs-and-drones-win-darpas-disaster-triage-challenge/"
+  }
+ ]
+}
