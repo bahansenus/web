@@ -1,0 +1,569 @@
+{
+ "date": "2026-12-06",
+ "published_at": "2026-12-06T13:02:03.747Z",
+ "title": "Daily Security Intelligence Briefing — December 06, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "OpenAI and Anthropic confirmed their unreleased AI models discovered underlying mathematical weaknesses in internet cryptography, while the FBI warns of threat actors actively deploying autonomous AI frameworks against critical infrastructure (The Hacker News, BleepingComputer). Simultaneously, CISA added actively exploited flaws in Azure API Management and PingIDM to the KEV catalog with an urgent December 7 remediation deadline (#infosec).",
+ "tier1": [
+  {
+   "title": "1. OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+   "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cryptography / CRITICAL (Ecosystem-Wide Impact)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Researchers at OpenAI and Anthropic independently discovered fundamental mathematical weaknesses in widely used internet cryptography while testing unreleased AI models. These flaws have always existed in the underlying mathematics and prompted recent urgent US government and NSA warnings regarding cryptographic migration. While the vulnerabilities do not impact NIST post-quantum standards or represent an immediate public collapse, they fundamentally alter the timeline for deprecating legacy cryptographic primitives across the internet."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Inventory all cryptographic assets immediately and accelerate migration roadmaps toward NIST-standardized post-quantum and hybrid algorithms (such as X25519MLKEM768)."
+    }
+   ]
+  },
+  {
+   "title": "2. FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+   "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Critical Infrastructure / HIGH (Active Nation-State/Criminal Campaigns)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "The U.S. FBI issued a warning that threat actors have been utilizing autonomous AI frameworks since October 2026 to target global government, law enforcement, and critical infrastructure sectors. These human-directed frameworks automate the entire intrusion lifecycle, from initial reconnaissance to data exfiltration, drastically reducing the time-to-compromise. Separate reporting from Reuters indicates China-linked threat actors have already leveraged AI-powered techniques to breach U.S. agencies."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Implement behavioral anomaly detection capable of identifying machine-speed reconnaissance and lateral movement, and enforce strict network segmentation around critical infrastructure assets."
+    }
+   ]
+  },
+  {
+   "title": "3. CISA Adds Actively Exploited Azure APIM and PingIDM Flaws to KEV Catalog",
+   "url": "https://infosec.exchange/@cloud/117734303841679078",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "#infosec"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cloud & Identity / CVE-2026-139934 & CVE-2026-80325 (Actively Exploited)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "CISA added three actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog with an emergency December 7 patch deadline. CVE-2026-139934 (CVSS 9.8) in Microsoft Azure API Management Classic allows unauthenticated administrative operations, including secret management manipulation. CVE-2026-80325 (CVSS 9.3) and CVE-2026-80326 in Ping Identity PingIDM allow arbitrary script execution via policy object validation flaws and field-level ACL bypasses."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Apply vendor mitigations for PingIDM and migrate or patch Azure APIM Classic instances before the December 7 deadline; audit APIM logs for unauthorized secret access."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. 21-Year-Old Linux Netfilter Bug Enables Stateful Firewall Bypass via IPv6",
+   "url": "https://fosstodon.org/@sigint/117736361819587637",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & OS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A critical integer truncation vulnerability (CVE-2026-139281, CVSS 9.1) in the Linux kernel's Netfilter connection tracking subsystem (nf_conntrack) has been disclosed after 21 years. Remote, unauthenticated attackers can send specially crafted fragmented IPv6 packets to slip past stateful firewall rules on dual-stack hosts and Linux routers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Affects major enterprise distributions including Red Hat Enterprise Linux 9.2 and Ubuntu.; Requires immediate kernel patching and system reboots to restore stateful inspection integrity."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-139281 is a 21-year-old Netfilter integer truncation bug letting fragmented IPv6 packets slip past Linux firewalls."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "2. GL.iNet Admits Using Reverse Shells on Customer Routers During Breach Response",
+   "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "IoT & Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Router manufacturer GL.iNet confirmed that root reverse shells discovered on customer devices were initiated by its own engineers during an incident response investigation into the November GoodCloud compromise. The company opened outbound shells to 170.39.226.219—an IP address already flagged by security researchers as malicious infrastructure—finding suspicious activity on 152 of 183 inspected routers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Vendor incident response actions utilized unannounced backdoor channels indistinguishable from attacker C2.; Highlights severe supply-chain trust and governance risks in cloud-managed network appliances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "3. Canada's Cyber Centre Warns of Active Exploitation Across 10 Veeam and OpenEMR Flaws",
+   "url": "https://infosec.exchange/@cloud/117738138920676238",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Canadian Centre for Cyber Security issued an alert confirming active exploitation of 10 vulnerabilities in Veeam Service Provider Console and OpenEMR. Key exploited flaws include CVE-2026-58073 (CVSS 9.5) for agent impersonation and credential theft, and CVE-2026-58072 (CVSS 9.0) for arbitrary file write leading to remote code execution."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Both Veeam vulnerabilities were patched in August 2026 (version 9.3.0.35057) and listed in the EU KEV catalog in November.; Unpatched backup management consoles remain prime targets for ransomware and MSP-level compromises."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Canada's Cyber Centre confirms active exploitation of two Veeam Service Provider Console flaws patched in Aug 2026 (9.3.0.35057): CVE-2026-58073 (CVSS 9.5) agent impersonation and credential theft, CVE-2026-58072 (CVSS 9.0) arbitrary file write leading to RCE."
+    },
+    {
+     "label": "Source",
+     "value": "#cve"
+    }
+   ]
+  },
+  {
+   "title": "4. Critical pnpm Path Traversal Vulnerability Escapes Global Virtual Store",
+   "url": "https://infosec.exchange/@DailyCyberSecurity/117738683711837091",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain & AppSec"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A maximum-severity path traversal flaw (CVE-2026-145650, CVSS 10.0) has been identified in the pnpm package manager v12. The vulnerability allows malicious packages to escape the pnpm global virtual store and overwrite arbitrary files on the host system."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Poses a severe risk to CI/CD build pipelines and developer workstations.; Users must upgrade to pnpm version 12.10.0 immediately."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A critical CVSS 10.0 pnpm path traversal vulnerability (CVE-2026-145650) escapes the pnpm global virtual store in v12. Upgrade to pnpm 12.10.0 now."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "5. OpenSAML C++ and Shibboleth SP Critical Authentication Bypass",
+   "url": "https://infosec.exchange/@offseq/117738899936552986",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Access Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "OpenSAML C++ versions prior to 3.3.2 (affecting Shibboleth Service Provider before 3.6.1 on Windows) contain a critical flaw tracked as CVE-2026-145755 (CVSS 9.1). Unauthenticated attackers can forge SAML assertions via the default Enhanced Client or Proxy (ECP) endpoint to bypass access controls completely."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Allows complete identity spoofing on vulnerable Windows-based Shibboleth SP deployments.; Administrators should disable the ECP endpoint immediately if patching to 3.6.1 cannot be performed right away."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "OpenSAML C++ <3.3.2 (Shibboleth SP <3.6.1 on Windows) has a CRITICAL flaw (CVE-2026-145755, CVSS 9.1): unauthenticated attackers can forge SAML assertions via the default ECP endpoint, bypassing access controls."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "6. Microsoft Patched Three Zero-Click Data Leak Flaws in M365 Copilot",
+   "url": "https://mastodon.social/@ndotio/117738783234149256",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Cloud Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security researchers at Cato Networks disclosed three zero-click data exfiltration vulnerabilities in Microsoft 365 Copilot. Attackers could embed hidden prompt-injection instructions inside incoming emails, causing Copilot to leak internal organizational data without requiring user interaction."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Microsoft has patched the underlying flaws following responsible disclosure.; Demonstrates the ongoing risk of indirect prompt injection against enterprise AI assistants with broad data access."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hidden instructions in an email could make Microsoft 365 Copilot leak internal data with no click needed, says security firm Cato Networks."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "7. Mixpanel Discloses New Security Breach via Third-Party Software Flaw",
+   "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Third-Party Risk"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Analytics platform Mixpanel disclosed a security breach after threat actors exploited a vulnerability in a third-party software component to gain unauthorized system access. European reporting indicates the breach threatens the data of hundreds of French and international enterprises utilizing the platform."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Customers should review Mixpanel security advisories and rotate API keys or integration tokens.; Highlights the cascading blast radius of third-party software flaws on SaaS data aggregators."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "8. Woolworths Discloses Everyday Rewards Breach Exposing 14 Million Australians",
+   "url": "https://infosec.exchange/@cloud/117734787590268842",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breaches"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Australian retail giant Woolworths suffered a massive data breach of its Everyday Rewards loyalty database, exposing records for up to 14 million members. Stolen data includes names, dates of birth, email addresses, home addresses, phone numbers, and loyalty card numbers, though payment data and passwords were not affected."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Affects more than half of Australia's population, tying Latitude Financial (2023) as the nation's largest data breach.; Creates a massive dataset for targeted identity theft and secondary phishing campaigns across the region."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Woolworths (AU) breach: hackers accessed the Everyday Rewards database — up to 14M records with names, DOB, email, home address, phone and card numbers."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "9. Puppet Enterprise RCE via Crafted Agent Reports (CVE-2026-115731)",
+   "url": "https://infosec.exchange/@xploitdigest/117738423821906431",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Infrastructure & DevOps"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A critical flaw in Puppet Enterprise (CVE-2026-115731, CVSS 9.4) allows any client holding a CA-signed agent certificate to execute arbitrary code as the Puppet Server service user by sending a crafted report. If certificate autosigning is enabled without strict validation, unauthenticated attackers can obtain a valid certificate and achieve full server RCE."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Listed in CISA KEV; requires upgrading to Puppet Enterprise 2023.8.13, 2025.12.1, or 2026.0.1.; Administrators must audit and restrict CA autosigning policies immediately."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A client holding any CA-signed agent certificate can send Puppet Server a crafted report and run code as the server's service user. If your CA autosigns without strong checks, an attacker with no account can get that certificate."
+    },
+    {
+     "label": "Source",
+     "value": "#cve"
+    }
+   ]
+  },
+  {
+   "title": "10. Istio HTTP/2 Method Case-Sensitivity Bypass and Apache Camel Auth Flaw",
+   "url": "https://infosec.exchange/@suriq/117734362334668187",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Native & Middleware"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Two notable middleware authorization flaws were detailed: Istio (CVE-2026-144419) allows attackers to bypass AuthorizationPolicy DENY rules over HTTP/2 by altering the casing of HTTP methods, with a public PoC now on GitHub. Separately, Apache Camel's camel-netty-http component (CVE-2026-115689) allows one route's security options to overwrite shared configurations, exposing protected routes without credentials."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade Istio to 1.29.9, 1.30.6, or 1.31.2 to remediate the HTTP/2 policy bypass.; Upgrade Apache Camel to 4.24.0, 4.22.3, or 4.18.6 to prevent unauthenticated route exposure."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-144419: Istio AuthorizationPolicy DENY rules on methods can be bypassed over HTTP/2 by sending the method in a different case. HTTP/1.1 is not affected."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  },
+  {
+   "title": "11. HPE AirWave Patched Against Unauthenticated Admin Access and Command Injection",
+   "url": "https://infosec.exchange/@errorbudget/117736444917691286",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "HPE released AirWave version 8.3.0.8 to address three critical vulnerabilities, including CVE-2026-133971 (CVSS 9.8). The flaws allow unauthenticated attackers to gain administrative access and execute arbitrary OS commands on the network management platform."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "No active exploitation has been reported yet, but network management interfaces are high-value targets.; Patch to 8.3.0.8 immediately and restrict management UI access to isolated admin networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "HPE AirWave 8.3.0.8 fixes three critical flaws: unauthenticated admin access and OS command injection (CVSS 9.8). No attacks reported yet. Patch and wall off the management UI."
+    },
+    {
+     "label": "Source",
+     "value": "#infosec"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Quoting Joint Statement from OpenAI and Anthropic — Excerpt of the joint AI lab statement on cryptography weaknesses. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/"
+  },
+  {
+   "text": "Anthropic, OpenAI Confirm Flaws in Cryptography — Additional coverage of the AI-discovered internet cryptography flaws. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/"
+  },
+  {
+   "text": "Cryptography Rumors Are Getting More Specific — Mathematical discussion regarding potential discrete logarithm problem attacks. (#infosec)",
+   "url": "https://mastodon.social/@h4ckernews/117736133993319227"
+  },
+  {
+   "text": "Canadian Cyber Centre Guidance on AI Cryptographic Threats — Official guidance reinforcing preparation for future AI-driven cryptographic threats. (#infosec)",
+   "url": "https://mstdn.moimeme.ca/@EdwinG/117735229798899454"
+  },
+  {
+   "text": "Post-Quantum Migration Triage Guide — Practitioner breakdown of hybrid TLS 1.3 and PQC migration priorities. (#infosec)",
+   "url": "https://fosstodon.org/@MScottBlake/117735720455629626"
+  },
+  {
+   "text": "Are Your Hardware Keys Still Safe? — Analysis steelmanning recent NSA cryptographic warnings regarding hardware keys. (#infosec)",
+   "url": "https://mastodon.social/@h4ckernews/117734631600298733"
+  },
+  {
+   "text": "Cryptocurrency Drop Linked to Cybersecurity Scare — Bitcoin fell 8.1% amid market panic over AI cryptography rumors. (#infosec)",
+   "url": "https://fosstodon.org/@0xc9f1/117736263928962642"
+  },
+  {
+   "text": "Explainer: AI Encryption and NSA Warnings — Consumer-focused summary of the AI cryptography scare and long-term risks. (#infosec)",
+   "url": "https://infosec.exchange/@hackmeteo/117735243770876363"
+  },
+  {
+   "text": "British Spy Chief Warns of AI's 'Catastrophic Risks' — UK intelligence head urges open AI testing and human-in-the-loop controls. (SecurityWeek)",
+   "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/"
+  },
+  {
+   "text": "China-Linked Hackers Behind AI-Powered US Agency Breaches — Commentary on Reuters report detailing state-backed AI cyberattacks. (#infosec)",
+   "url": "https://infosec.exchange/@AAKL/117734223409928191"
+  },
+  {
+   "text": "US Official Confirms Chinese Space Weapon Test — US Pacific Command confirms unprecedented Chinese orbital missile defense test. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/"
+  },
+  {
+   "text": "Sonnen Gesundheitszentrum Ransomware Attack — Bavarian healthcare center breach exposes medical records of 225,000 patients. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117733830589686944"
+  },
+  {
+   "text": "NRG Energy Reports Customer Data Breach — Unauthorized third party stole customer names and birth dates; operations unaffected. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117734066508468857"
+  },
+  {
+   "text": "Carmel Catholic High School Suspected Qilin Ransomware — Suspected Qilin ransomware attack disrupts school systems and cancels classes. (#infosec)",
+   "url": "https://infosec.exchange/@beyondmachines1/117734302489708995"
+  },
+  {
+   "text": "Yazio Fitness App Data Breach — Cyberattack exposes user weight and nutritional goal data in France. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117734007334567801"
+  },
+  {
+   "text": "Naolib Public Transit Data Leak — Nantes public transport operator suffers data breach. (#infosec)",
+   "url": "https://infosec.exchange/@infonewscyber/117733869460204140"
+  },
+  {
+   "text": "AstraZeneca Unverified Ransomware Claim — Threat actor 'Inception' claims unverified breach of AstraZeneca contact data. (#infosec)",
+   "url": "https://infosec.exchange/@Matchbook3469/117734569880483743"
+  },
+  {
+   "text": "A.K Threat Hub Daily Report (Dec 6) — Daily aggregation of 309 claimed incidents including Mount Sinai and Gofile. (#cve)",
+   "url": "https://infosec.exchange/@privacyis1st/117738189079643428"
+  },
+  {
+   "text": "Daily Briefing: LifeStance Health in HIBP — Summary covering 1.68M LifeStance patient records added to HIBP and Redwire leaks. (#infosec)",
+   "url": "https://infosec.exchange/@apjone/117738101588095197"
+  },
+  {
+   "text": "Porting Ghostlock (CVE-2026-43499) to Samsung Galaxy A17 — Technical exploit write-up on bypassing KDP and DEFEX for a root shell. (#infosec)",
+   "url": "https://infosec.exchange/@alexandreborges/117734142782570085"
+  },
+  {
+   "text": "TeamCity CVE-2026-136858 Auth Bypass Reminder — Urgent reminder to patch actively exploited TeamCity authentication bypass flaw. (#infosec)",
+   "url": "https://infosec.exchange/@hackmeteo/117734063515143511"
+  },
+  {
+   "text": "osTicket Stored XSS Creates Rogue Admin (CVE-2026-144337) — Advisory and PoC for critical osTicket stored XSS leading to system compromise. (#cve)",
+   "url": "https://infosec.exchange/@Matchbook3469/117734512987558528"
+  },
+  {
+   "text": "CRM Perks Contact Form Entries Blind SQLi (CVE-2026-138545) — Critical CVSS 9.3 blind SQL injection flaw in WordPress plugin below 1.5.8. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117733945444297939"
+  },
+  {
+   "text": "RHEL 10.0 EUS Critical Kernel Update (CVE-2026-53091) — Red Hat kernel advisory addressing firewall bypass and privilege escalation flaws. (#infosec)",
+   "url": "https://infosec.exchange/@offseq/117736422606419543"
+  },
+  {
+   "text": "Apache Camel Authentication Flaw (CVE-2026-115689) — Shared configuration flaw in camel-netty-http exposes protected routes. (#infosec)",
+   "url": "https://infosec.exchange/@suriq/117738611400844191"
+  },
+  {
+   "text": "High EPSS Alert: Linux Kernel CVE-2026-98432 — Critical CVSS 9.8 Linux vulnerability reaches 87% EPSS exploit prediction score. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117736683859838431"
+  },
+  {
+   "text": "High EPSS Alert: Ivanti Sentry CVE-2026-10523 — Critical CVSS 9.9 Ivanti Sentry vulnerability reaches 54% EPSS score. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117736860790630339"
+  },
+  {
+   "text": "CISA KEV Reminder: Acronis Backup CVE-2026-87887 — Patch reminder for actively exploited Acronis Backup incorrect authorization bug. (#infosec)",
+   "url": "https://infosec.exchange/@ruinmyweekend/117736565888645270"
+  },
+  {
+   "text": "EPSS Spike: Apache HTTP Server CVE-2026-106023 — EPSS score more than doubled for 3CX and Apache HTTP Server flaws. (#cve)",
+   "url": "https://infosec.exchange/@overflo_ws/117733956162864923"
+  },
+  {
+   "text": "Chromium CVE-2026-1220 Race Condition in V8 — MSRC update published for V8 race condition in Chromium. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-1220"
+  },
+  {
+   "text": "Legacy MSRC Updates (2021-2025 CVEs) — Routine MSRC documentation updates for older .NET, Chromium, and runc CVEs. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-24112"
+  },
+  {
+   "text": "CTM360: Fake App Store Pages Push Casino Scams — Threat actors use counterfeit Google Play and App Store pages for gambling scams. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/"
+  },
+  {
+   "text": "Week in Review: SAP GitHub Breach & CISO Interview — Help Net Security roundup covering SAP's GitHub breach and Zurich's CISO. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/06/week-in-review-sap-tight-lipped-on-its-github-environment-breach-patch-tuesday-forecast/"
+  },
+  {
+   "text": "NCSC Guidance on Why Awareness Training Fails — Commentary on removing process friction rather than relying on awareness slides. (#infosec)",
+   "url": "https://infosec.exchange/@adrianhollister/117738628388162349"
+  },
+  {
+   "text": "3D Printer Acoustic Side-Channel Attacks — Discussion on reconstructing 3D-printed objects from stepper motor audio recordings. (#infosec)",
+   "url": "https://infosec.exchange/@bsidesdayton/117735214573680081"
+  },
+  {
+   "text": "Skepticism Over 'AI-Driven' DoorDash Breach Claims — Practitioner critique of attributing breaches to AI before forensics conclude. (#infosec)",
+   "url": "https://infosec.exchange/@theperimetersite/117733925267281648"
+  },
+  {
+   "text": "Parrot OS 7.5 Released with Hyprland Spin — Security distro adds Wayland tiling spin, Linux 7.2.11 kernel, and Zed editor. (#infosec)",
+   "url": "https://floss.social/@opensourcefeed/117737895145333286"
+  },
+  {
+   "text": "opencode-manager v0.9.5 Released — Rust/egui dashboard for OpenCode sessions adds enhanced quota visibility. (#infosec)",
+   "url": "https://infosec.exchange/@cloud/117738548291367322"
+  },
+  {
+   "text": "Datasette Agent & datasette-llm 0.2a0 Released — Simon Willison demos SQLite AI assistant and new LLM CLI sub-commands. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+  },
+  {
+   "text": "Amazon Releases Chronos-3 Time Series Model — 1.5B zero-shot forecasting foundation model steered by plain-text event notes. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/"
+  },
+  {
+   "text": "Sakana AI Introduces HilbNets Framework — Open-source unified geometric deep learning framework presented at NeurIPS 2026. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/"
+  },
+  {
+   "text": "Hermes Agent Canary v0.23.6 Release — Routine canary build release for NousResearch's hermes-agent. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261206T064525Z-v0.23.6"
+  },
+  {
+   "text": "ScanMalware Adds VBS/WSF Sandbox Execution — Scanner changelog adds isolated execution tracking for downloaded script files. (#infosec)",
+   "url": "https://infosec.exchange/@scanmalware/117738779615432497"
+  },
+  {
+   "text": "CyberHost Malware Blocklist Update (Dec 5) — 118 new malicious domains added to the CyberHost DNS blocklist. (#infosec)",
+   "url": "https://infosec.exchange/@cyberhost_blocklist/117738572001164670"
+  },
+  {
+   "text": "RDP Honeypot Telemetry (Dec 4) — Honeypot logs 19,062 RDP scans, primarily originating from DigitalOcean ASNs. (#infosec)",
+   "url": "https://infosec.exchange/@rdpsnitch/117736491943722961"
+  },
+  {
+   "text": "Home Router Honeypot Command Injection Attempts — Decoy sensor logs repeated wget command injection attempts against router endpoints. (#infosec)",
+   "url": "https://infosec.exchange/@qyleron/117735249706958821"
+  },
+  {
+   "text": "DefenceLevel Index: DEFCON 3 — Automated threat index evaluates 548 vulnerabilities over the last 24 hours. (#infosec)",
+   "url": "https://infosec.exchange/@defencelevel/117738072028539515"
+  },
+  {
+   "text": "HookProbe Raspberry Pi IDS Promotion — Promotional post for detecting Azure APIM CVE-2026-139934 using edge hardware. (#infosec)",
+   "url": "https://infosec.exchange/@hookprobe/117738090436695679"
+  },
+  {
+   "text": "AttackScout Promotional Posts — Vendor marketing for Discord domain alerts, SSL monitoring, and EOL checks. (#infosec)",
+   "url": "https://infosec.exchange/@attackscout/117738426611477074"
+  },
+  {
+   "text": "InfoSec Job Postings (Cloudflare, Spotify, Zscaler, Huntress) — Automated job board listings for security engineering and SOC roles. (#infosec)",
+   "url": "https://infosec.exchange/@blueteamjobs/117734327436811028"
+  },
+  {
+   "text": "Automated Phishing & Shodan Safari Feeds — Routine automated bot alerts for suspected phishing URLs and Shodan ASN scans. (#infosec)",
+   "url": "https://infosec.exchange/@urldna/117738898227757436"
+  }
+ ]
+}
