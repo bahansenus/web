@@ -33,6 +33,8 @@ except Exception:  # pragma: no cover
     LOCAL_TZ = timezone.utc
 from pathlib import Path
 
+from urllib.parse import urlsplit
+
 import site_parts
 import seo
 import podcasts_pages
@@ -685,6 +687,63 @@ def build_privacy() -> None:
     print("  privacy.html")
 
 
+# ---- outbound links ---------------------------------------------------------
+
+# Hosts that are the site itself: their links stay in the same tab. Anything
+# else (news sources, feeds, YouTube deep links, the shows' own sites) opens in
+# a new tab so a reader never loses the brief they were reading.
+INTERNAL_HOSTS = {"bahansen.us", "bahansenus.github.io", "bahansen-us.pages.dev"}
+
+_A_TAG = re.compile(r"<a\b([^>]*)>", re.I)
+_HREF_ATTR = re.compile(r'href\s*=\s*"([^"]*)"', re.I)
+_REL_ATTR = re.compile(r'rel\s*=\s*"([^"]*)"', re.I)
+_TARGET_ATTR = re.compile(r"\btarget\s*=", re.I)
+
+
+def _is_external(href: str) -> bool:
+    """True for an absolute http(s) link that points off-site."""
+    if not href.lower().startswith(("http://", "https://")):
+        return False
+    host = urlsplit(href).netloc.lower().split(":")[0]
+    if host.startswith("www."):
+        host = host[4:]
+    return host not in INTERNAL_HOSTS
+
+
+def externalize_links(out: Path) -> int:
+    """Add target="_blank" rel="noopener noreferrer" to every outbound <a>.
+
+    Done as one pass over the built HTML rather than per-template, so historic
+    briefings and the copied tools/ page get it too — and a new section cannot
+    forget. rel is merged, not replaced, and an existing target is left alone.
+    """
+    count = 0
+
+    def rewrite(match: re.Match) -> str:
+        nonlocal count
+        attrs = match.group(1)
+        href_match = _HREF_ATTR.search(attrs)
+        if not href_match or not _is_external(href_match.group(1)):
+            return match.group(0)
+        if _TARGET_ATTR.search(attrs):
+            return match.group(0)
+        rel_match = _REL_ATTR.search(attrs)
+        if rel_match:
+            rels = set(rel_match.group(1).split()) | {"noopener", "noreferrer"}
+            attrs = attrs[: rel_match.start()] + f'rel="{" ".join(sorted(rels))}"' + attrs[rel_match.end():]
+        else:
+            attrs = attrs + ' rel="noopener noreferrer"'
+        count += 1
+        return f'<a{attrs} target="_blank">'
+
+    for page in out.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new = _A_TAG.sub(rewrite, text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+    return count
+
+
 def main():
     # fresh output
     if OUT.exists():
@@ -810,6 +869,11 @@ def main():
 
     # search-engine artifacts: robots.txt, sitemap.xml, 404.html, IndexNow key
     seo.write_all(OUT)
+
+    # every outbound link opens in a new tab (applies to all pages, incl. the
+    # copied tools/ page and every historic briefing)
+    n_links = externalize_links(OUT)
+    print(f"  external links opened in new tab: {n_links}")
 
     print("DONE")
 
