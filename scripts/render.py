@@ -35,6 +35,7 @@ from pathlib import Path
 
 import site_parts
 import seo
+import podcasts_pages
 
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
@@ -799,6 +800,9 @@ def main():
     )
     (OUT / "articles.html").write_text(articles_index)
     print("  articles.html")
+
+    # podcast section (roster + episode briefs) — additive, no-ops without content/podcasts/shows.json
+    podcasts_pages.build(OUT, CONTENT, site_parts, seo)
 
     # about + privacy
     build_about()

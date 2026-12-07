@@ -1,0 +1,52 @@
+{
+  "note": "Podcast roster. Drives the show list on /podcasts and (later) the fetch pipeline. `transcript` records how text is obtained for each show, because the three differ fundamentally.",
+  "shows": [
+    {
+      "slug": "security-now",
+      "name": "Security Now",
+      "hosts": "Steve Gibson & Leo Laporte",
+      "cadence": "Weekly, Tuesdays",
+      "site": "https://www.grc.com/securitynow.htm",
+      "rss": "https://feeds.twit.tv/sn.xml",
+      "video_feed": "https://feeds.twit.tv/sn_video_hd.xml",
+      "transcript": {
+        "source": "official",
+        "url_template": "https://www.grc.com/sn/sn-{episode}.txt",
+        "speaker_labels": true,
+        "lag": "a few hours after the audio posts"
+      },
+      "why": "The one show in the list with an authoritative, speaker-labelled transcript published by the host. Steve Gibson explains mechanisms from first principles, which is why it is the best source of teaching material on this site's core subject."
+    },
+    {
+      "slug": "security-weekly",
+      "name": "Paul's Security Weekly",
+      "hosts": "Paul Asadoorian & the Security Weekly crew",
+      "cadence": "Weekly, Thursdays",
+      "site": "https://securityweekly.com",
+      "rss": "https://rss.libsyn.com/shows/82835/destinations/388575.xml",
+      "video_feed": "https://rss.libsyn.com/shows/82837/destinations/388584.xml",
+      "youtube": "UCUizEveOUEnAOzfGKqITMDw",
+      "transcript": {
+        "source": "asr",
+        "speaker_labels": false,
+        "note": "No transcripts published; the YouTube channel carries segments rather than one full-episode upload, so text has to come from the audio (local speech-to-text) or from a matched full-episode video."
+      },
+      "why": "Practitioner-level: tools, techniques and the news of the week from people who actually run the work. The counterweight to Security Now's theory."
+    },
+    {
+      "slug": "all-in",
+      "name": "All-In with Chamath, Jason, Sacks & Friedberg",
+      "hosts": "Chamath Palihapitiya, Jason Calacanis, David Sacks, David Friedberg",
+      "cadence": "Weekly, Fridays",
+      "site": "https://www.allin.com",
+      "rss": "https://rss.libsyn.com/shows/254861/destinations/1928300.xml",
+      "youtube": "UCESLZhusAkFfsNsApnjF_Cg",
+      "transcript": {
+        "source": "youtube-captions",
+        "speaker_labels": false,
+        "note": "YouTube auto-captions only; proper nouns are occasionally wrong and four overlapping voices are not attributed. Chapter timestamps come from the video description."
+      },
+      "why": "Not a security show. Worth tracking because compute supply, AI policy and credit markets are now security variables — the Nvidia episode is a case study in infrastructure risk arriving as a political event."
+    }
+  ]
+}

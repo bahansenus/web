@@ -37,6 +37,7 @@ INDEXNOW_KEY = "e1ab65988c3eb71db436428b949bb4b6"
 STATIC_PAGES = [
     ("/", "daily", "1.0"),
     ("/history", "daily", "0.7"),
+    ("/podcasts", "weekly", "0.7"),
     ("/articles", "weekly", "0.5"),
     ("/about", "monthly", "0.3"),
     ("/privacy", "yearly", "0.1"),
@@ -177,6 +178,14 @@ def build_sitemap(entries: list[dict]) -> str:
             "0.8",
         ))
 
+    for p in _podcast_entries():
+        urls.append((
+            canonical(f"/podcasts/{p['slug']}"),
+            p["date"],
+            "monthly",   # a brief never changes once published
+            "0.7",
+        ))
+
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, freq, prio in urls:
@@ -254,6 +263,31 @@ def write_all(out_dir) -> None:
     (out_dir / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
     print(f"  robots.txt, sitemap.xml ({len(sitemap_entries)} briefings), "
           f"404.html, {INDEXNOW_KEY}.txt")
+
+
+def _podcast_entries() -> list[dict]:
+    """Episode briefs for the sitemap. Mirrors render.py's contract: top-level
+    content/podcasts/<show>-YYYY-MM-DD.json, minus the roster file."""
+    from pathlib import Path
+    import json
+    import re
+
+    d = Path(__file__).resolve().parent.parent / "content" / "podcasts"
+    out: list[dict] = []
+    if not d.exists():
+        return out
+    for f in sorted(d.glob("*.json")):
+        if f.name == "shows.json":
+            continue
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", f.name)
+        if not m:
+            continue
+        try:
+            json.loads(f.read_text())
+        except Exception:
+            continue
+        out.append({"slug": f.stem, "date": m.group(1)})
+    return out
 
 
 def _entries_from_content() -> list[dict]:

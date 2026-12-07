@@ -265,6 +265,50 @@ a:hover { text-decoration: underline; }
   display: inline-block; min-width: 110px;
 }
 
+/* ---- podcasts ------------------------------------------------------------ */
+/* Episode briefs and the show roster. Reuses .card/.briefings-list for the grid;
+   everything below is specific to the podcast section. */
+.pod-show { display: flex; flex-direction: column; gap: 10px; }
+.pod-show .date { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }
+.pod-show p { flex-grow: 1; }
+.pod-links { font-family: var(--mono); font-size: 0.78rem; }
+.pod-links a { color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--border); }
+.pod-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.pod-whatsin { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.pod-whatsin li { color: var(--text-dim); font-size: 0.92rem; padding-left: 16px; position: relative; }
+.pod-whatsin li:before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+.pod-whatsin strong { color: var(--text); }
+
+.pod-kp { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.pod-kp li { display: flex; gap: 14px; align-items: flex-start; }
+.pod-kp .ts { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); flex: 0 0 52px; padding-top: 3px; }
+.pod-kp strong { display: block; font-size: 0.96rem; color: var(--text); }
+.pod-kp p { color: var(--text-dim); font-size: 0.9rem; margin-top: 3px; }
+
+.pod-chapters { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.pod-chapters td { padding: 11px 10px; border-bottom: 1px solid var(--border); color: var(--text-dim); vertical-align: top; }
+.pod-chapters td.ts { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); width: 56px; padding-top: 13px; }
+.pod-chapters strong { color: var(--text); }
+.pod-chapters p { font-size: 0.86rem; margin-top: 3px; }
+
+.pod-claims { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.pod-claims li { color: var(--text-dim); font-size: 0.9rem; padding-left: 16px; position: relative; }
+.pod-claims li:before { content: "▸"; position: absolute; left: 0; color: var(--warn); }
+
+.pod-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.pod-chips li {
+  font-family: var(--mono); font-size: 0.73rem; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--text-dim); padding: 3px 9px; border-radius: 99px;
+}
+
+.pod-why {
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  background: var(--bg-card); border-radius: 0 8px 8px 0; padding: 15px 17px;
+  color: var(--text-dim); font-size: 0.94rem;
+}
+.pod-note { font-family: var(--mono); font-size: 0.76rem; color: var(--text-dim); line-height: 1.7; margin-top: 22px; }
+
 /* Responsive */
 @media (max-width: 640px) {
   .hero h1 { font-size: 1.9rem; }

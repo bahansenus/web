@@ -28,6 +28,7 @@ def nav(depth: int = 0, active: str = "") -> str:
     root = "../" * depth
     links = []
     for href, label, key in (
+        ("podcasts.html", "Podcasts", "podcasts"),
         ("articles.html", "Articles", "articles"),
         ("history.html", "History", "history"),
         ("about.html", "About", "about"),
@@ -51,7 +52,7 @@ def footer(depth: int = 0) -> str:
     return f'''  <footer class="site-footer">
     <div class="container">
       <span>© 2026 bahansen.us</span>
-      <span><a href="{root}articles.html">Articles</a> · <a href="{root}history.html">History</a> · <a href="{root}about.html">About</a> · <a href="{root}privacy.html">Privacy</a> · <a href="{root}tools/dmarc/">Tools</a></span>
+      <span><a href="{root}podcasts.html">Podcasts</a> · <a href="{root}articles.html">Articles</a> · <a href="{root}history.html">History</a> · <a href="{root}about.html">About</a> · <a href="{root}privacy.html">Privacy</a> · <a href="{root}tools/dmarc/">Tools</a></span>
     </div>
   </footer>
 '''
