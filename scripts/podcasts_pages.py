@@ -93,9 +93,15 @@ EPISODE_TEMPLATE = """{head}
     </section>
 
     <div class="briefing-body">
-      <p class="pod-why">{thesis}</p>
+      <div class="pod-summary">{summary}</div>
+{quote}
+      <h2>What you need to know</h2>
+      <ul class="pod-ntk">
+{need_to_know}
+      </ul>
 
-      <h2>Key points</h2>
+      <h2>Talking points</h2>
+      <p class="pod-hint">Every item below is timestamped — the bullets above jump to the one that backs them.</p>
       <ul class="pod-kp">
 {key_points}
       </ul>
@@ -177,14 +183,59 @@ def load_episodes(content: Path) -> list:
     return episodes
 
 
+def _anchor(ts: str) -> str:
+    """'1:23:59' -> 't-1-23-59' — a stable in-page anchor for a timestamp."""
+    return "t-" + str(ts or "").replace(":", "-").strip("-")
+
+
+def _video_at(video_url: str, ts: str) -> str:
+    """Deep link into the video at a timestamp, when the ts parses."""
+    if not video_url or not ts:
+        return ""
+    parts = [int(p) for p in str(ts).split(":") if p.isdigit()]
+    if not parts:
+        return ""
+    sec = 0
+    for p in parts:
+        sec = sec * 60 + p
+    joiner = "&" if "?" in video_url else "?"
+    return f"{video_url}{joiner}t={sec}"
+
+
 def _render_episode(ep: dict, show_name: str, site_parts, seo) -> str:
     filename = ep["_filename"]
+    video = ep.get("video_url", "")
+
+    # A need_to_know timestamp is only a legal *anchor* if a talking point owns it.
+    # The model is given a timestamp vocabulary wider than the key points, so a
+    # bullet can legitimately cite a time with no row to jump to — in that case
+    # print the time and drop the link rather than shipping a dead fragment.
+    anchors = {_anchor(p.get("ts", "")) for p in ep.get("key_points", [])}
+
+    need_rows = []
+    for n in ep.get("need_to_know", []):
+        anchor = _anchor(n.get("ts", ""))
+        at = _video_at(video, n.get("ts", ""))
+        listen = f' · <a href="{at}">▶ listen</a>' if at else ""
+        linkable = anchor in anchors
+        jump = (f'<a href="#{anchor}">→ {n.get("ts", "")}</a>' if linkable else f'→ {n.get("ts", "")}')
+        title = (f'<a href="#{anchor}">{n.get("point", "")}</a>' if linkable else n.get("point", ""))
+        need_rows.append(
+            f'        <li><span class="prio {str(n.get("priority", "KNOW")).lower()}">'
+            f'{n.get("priority", "KNOW")}</span><div>'
+            f'<strong>{title}</strong>'
+            f'<p>{n.get("why", "")}</p>'
+            f'<span class="jump">{jump}{listen}</span></div></li>'
+        )
+    need = "\n".join(need_rows) or '        <li><div><p>No points recorded.</p></div></li>'
+
     key_points = "\n".join(
-        f'        <li><span class="ts">{p.get("ts", "")}</span><div>'
+        f'        <li id="{_anchor(p.get("ts", ""))}"><span class="ts">{p.get("ts", "")}</span><div>'
         f'<strong>{p.get("point", "")}</strong>'
         f'<p>{p.get("detail", "")}</p></div></li>'
         for p in ep.get("key_points", [])
     ) or "        <li><p>No key points recorded.</p></li>"
+
     chapters = "\n".join(
         f'        <tr><td class="ts">{c.get("ts", "")}</td><td>'
         f'<strong>{c.get("label") or c.get("title", "")}</strong>'
@@ -196,6 +247,14 @@ def _render_episode(ep: dict, show_name: str, site_parts, seo) -> str:
     dur = f' · {ep["duration_min"]} min' if ep.get("duration_min") else ""
     src = f'<a href="{ep["video_url"]}">Listen to the episode ↗</a>' if ep.get("video_url") else ""
     headline = ep.get("headline") or f"{show_name} — {ep['date']}"
+
+    quote = ep.get("quote") or {}
+    quote_html = ""
+    if isinstance(quote, dict) and quote.get("text"):
+        quote_html = (
+            f'      <blockquote class="pod-quote"><p>“{quote["text"]}”</p>'
+            f'<cite>— {quote.get("ts", "")}</cite></blockquote>'
+        )
 
     return EPISODE_TEMPLATE.format(
         head=site_parts.head(
@@ -214,6 +273,9 @@ def _render_episode(ep: dict, show_name: str, site_parts, seo) -> str:
         duration=dur,
         headline=headline,
         source_link=src,
+        summary=ep.get("summary", ""),
+        quote=quote_html,
+        need_to_know=need,
         thesis=ep.get("thesis", ""),
         key_points=key_points,
         chapters=chapters,

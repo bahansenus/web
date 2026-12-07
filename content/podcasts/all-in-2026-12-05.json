@@ -1,91 +1,178 @@
 {
- "show": "all-in",
- "date": "2026-12-05",
- "headline": "Buffett dies at 96; Jensen reinstated; AI math breakthroughs spark encryption panic",
- "thesis": "The episode frames Jensen Huang's ouster-and-reinstatement as a state-vs-private-industry fight over AI, with credit markets signaling lasting damage even after his return. It then argues a wave of AI-assisted math results (Riemann, 3-SAT, matrix multiplication) has made cryptography's collapse a question of when, not if.",
- "duration_min": 87,
- "video_url": "https://www.youtube.com/watch?v=JxMjFeuXS3w",
+ "headline": "Hosts say AI is knocking down hard math problems and encryption's days are numbered",
+ "summary": "The episode's real payload is the closing hour: the hosts argue that frontier AI is now producing genuine mathematical results — a claimed 175,000-page proof of the Riemann hypothesis, a subexponential 3-SAT algorithm, a faster matrix-multiplication bound — and that this is why NSA/CISA and Cloudflare are warning to move to post-quantum cryptography now. The practical conclusion offered is to assume P=NP and assume cryptography is broken rather than defend a standard. The first hour is Nvidia politics: Jensen Huang's removal and reinstatement after Trump and JD Vance intervened, an 11-hour closed hearing, and a 'Chinese spy' honeypot narrative the hosts say has collapsed into 'asset'.",
+ "need_to_know": [
+  {
+   "priority": "ACT",
+   "point": "Hosts' advice: assume cryptography is broken and plan migration, don't defend a standard",
+   "why": "If you run TLS, VPN, SSH keys or disk encryption across Proxmox and UniFi, the actionable version is inventory where RSA/ECC is load-bearing and start a post-quantum migration list rather than waiting for a published break.",
+   "ts": "1:23:59"
+  },
+  {
+   "priority": "ACT",
+   "point": "Claimed Anthropic paper targets the post-quantum standards themselves (ML-KEM, ML-DSA)",
+   "why": "Worth reading the actual paper before you treat ML-KEM as the safe destination — the hosts say it shows a theoretical path against the very standards everyone is being told to migrate to.",
+   "ts": "1:09:00"
+  },
+  {
+   "priority": "WATCH",
+   "point": "Nothing has been published breaking modern internet cryptography — the panic is rumour-driven",
+   "why": "This is the calibration point: warnings and briefings exist, published breaks do not. Treat fire-alarm rhetoric as a prompt to plan, not to rip out working crypto this week.",
+   "ts": "1:12:00"
+  },
+  {
+   "priority": "WATCH",
+   "point": "Prediction: software becomes continuously regenerated, with cybersecurity as its foundation",
+   "why": "If static installs give way to continuously refactored systems, patch cadence and config drift management become the core ops skill — relevant to how you run Docker and Proxmox today.",
+   "ts": "1:15:00"
+  },
+  {
+   "priority": "KNOW",
+   "point": "The 'Chinese spy' honeypot story was walked back to 'asset with possible MSS contact'",
+   "why": "A useful case study in how an intelligence-community faction's leak becomes a national incident — the same dynamic applies to any threat report you inherit without sourcing.",
+   "ts": "20:59"
+  },
+  {
+   "priority": "KNOW",
+   "point": "Hosts say the Trump administration closed the remote-access 'cloud loophole' for Chinese firms",
+   "why": "Export-control shape determines where GPU capacity sits; if you follow AI infrastructure, this is the policy line that changed, not the deprecated-chip rules.",
+   "ts": "45:00"
+  }
+ ],
+ "thesis": "The episode argues that AI is now solving complexity-theory problems fast enough that the cryptographic assumptions underpinning banking, property records and Bitcoin should be treated as already lost, and that the correct posture is to assume P=NP and rebuild rather than defend. Around that, it argues Nvidia's founder is a strategic asset the state cannot afford to remove, and that political pressure on the company is really a fight over who controls the technology stack.",
  "key_points": [
   {
-   "point": "Buffett died at 96; averaged 19.9% over 64 years vs ~10% market",
-   "detail": "Sacks and Chamath recount meeting Buffett, his circle-of-competence doctrine, and the Berkshire tender-offer story where an eighth-of-a-dollar slight led him to buy the whole textile mill. Chamath predicts few will remember his $157.2B within 15 years.",
-   "ts": "0:00"
+   "ts": "0:00",
+   "point": "Warren Buffett died at 96; hosts frame his edge as durability and circle of competence, not tech",
+   "detail": "Cited 19.9% annual returns over 64 years against roughly 10% for the market. The hosts note he avoided tech precisely because he couldn't tell which platforms would last, only buying Apple and Google once he judged them undestructable."
   },
   {
-   "point": "Trump and JD Vance pushed Nvidia's board to reinstate Jensen Huang",
-   "detail": "Huang faced an 11-hour closed House hearing and a live Senate Banking session. Sacks says Nvidia's share price rose by $1 trillion in a day on his return; the spy narrative was walked back by WSJ reporting citing officials.",
-   "ts": "14:08"
+   "ts": "14:08",
+   "point": "Jensen Huang was removed and then reinstated as Nvidia CEO after Trump and JD Vance intervened with the board",
+   "detail": "The hosts describe an 11-hour closed-door House hearing plus a live Senate Banking session, and say Nvidia's share price rose by a trillion dollars in a day on his return. The White House reportedly assured board members no national security laws were broken."
   },
   {
-   "point": "Chamath: credit spreads rose on the ouster and never recovered",
-   "detail": "He argues equity markets are retail/momentum-driven while credit is the smart money, and that suppliers like Dell, SK Hynix and Samsung began contingency planning between Nov 12 and Nov 23. He calls it a near 'Lehman-style weekend' that intervention calmed.",
-   "ts": "29:33"
+   "ts": "20:59",
+   "point": "The 'honeypot by a Chinese spy' narrative collapsed; officials now describe the person as at most an asset",
+   "detail": "The hosts cite a Wall Street Journal headline saying no evidence China orchestrated the affair, and argue the New York Times laundered one faction's view without noting dissent. The distinction drawn is between a trained spy and a flipped asset."
   },
   {
-   "point": "Sacks: deprecated-chip sales to China were legal Biden policy, now memory-holed",
-   "detail": "He cites Gina Raimondo saying Nvidia 'can, will, and should' sell deprecated chips to China, Trump's licensed/limited H20 and H200 rules, and the new cloud-loophole closure barring remote access. He says the de facto policy is now no leading-edge and no deprecated chips.",
-   "ts": "29:33"
+   "ts": "29:33",
+   "point": "Credit markets, not equities, are the tell: spreads widened on the resignation and did not tighten on the return",
+   "detail": "The argument is that the 'smart money' is in credit, and that suppliers and ODMs — Dell, SK Hynix, Samsung — built contingency plans between November 12 and 23 that they may now keep as hedges. The conclusion: the market will no longer reward single-source risk."
   },
   {
-   "point": "China is rejecting H20/H200; 600,000 H200s reportedly stuck in Hong Kong",
-   "detail": "Sacks says Beijing wants to protect Huawei, whose Ascend GPU output is estimated at 1.5 million units this year. He also notes China's share of global compute fell from 12% to 8%.",
-   "ts": "29:33"
+   "ts": "35:59",
+   "point": "Nvidia is described as the de facto bank of the AI ecosystem, with 187 companies across 224 rounds",
+   "detail": "A chart attributed to Altimeter and its Super Analyst agent shows Nvidia leading or co-leading 38 rounds. The hosts argue removing the founder destabilises open-source funding as well as the chip roadmap."
   },
   {
-   "point": "AI solved major math problems: Riemann (175,000-page proof), 3-SAT, matrix multiplication",
-   "detail": "Friedberg lists Navier-Stokes (Sept 8), the exponential time hypothesis (Oct 16), Riemann, and OpenAI's Nov 25 result reducing matrix multiplication from size^3 to size^9/4. Anthropic published four papers on quantum algorithms against ML-KEM/ML-DSA lattices.",
-   "ts": "55:55"
+   "ts": "41:59",
+   "point": "Hosts claim the export-control history is being memory-holed: deprecated chips to China were previously permitted policy",
+   "detail": "They cite Gina Raimondo saying Nvidia can, will and should sell deprecated chips into China, and argue the goal was to take share from Huawei. They also claim China has rejected the H20 and H200, with 600,000 H200s reportedly sitting at a Hong Kong dock."
   },
   {
-   "point": "NSA/CISA and Cloudflare's Matthew Prince warn to migrate to post-quantum now",
-   "detail": "Friedberg stresses nothing published actually breaks current encryption, but unpublished fast-factoring work is rumored. Chamath says assume P=NP and cryptography is broken; he says Bitcoin's price action shows smart money is at 'when, not if.'",
-   "ts": "55:55"
+   "ts": "45:00",
+   "point": "The remote-access loophole was closed, and the hosts say the deprecated-chip consensus is dead",
+   "detail": "The claim is that Chinese firms can no longer rent advanced GPU compute in foreign data centres, and that the de facto policy is now no leading-edge and no deprecated chips. Rare-earth dependency is given as the reason the old policy existed."
+  },
+  {
+   "ts": "55:55",
+   "point": "NSA and CISA issued a joint warning on frontier models and cryptography; Cloudflare's Matthew Prince said it is urgent",
+   "detail": "The quoted line is 'do not ignore this, do not underestimate this' with details withheld. The hosts connect it to a run of claimed mathematical results and to OpenAI reportedly asking researchers to pause work on breaking cryptography."
+  },
+  {
+   "ts": "59:59",
+   "point": "AI is claimed to have produced a 175,000-page proof of the Riemann hypothesis and a subexponential 3-SAT algorithm",
+   "detail": "Also cited: a Navier-Stokes proof on September 8, the exponential time hypothesis result on October 16, and an OpenAI matrix-multiplication bound of n^9/4 versus the textbook n^3 on November 25. The hosts note humans cannot fully read the generated proofs."
+  },
+  {
+   "ts": "1:09:00",
+   "point": "Anthropic reportedly published work on 'galactic quasi-polynomial quantum algorithms' against structured module lattices",
+   "detail": "The claim is that this targets the assumptions behind post-quantum standards ML-KEM and ML-DSA, meaning even the migration destination may be theoretically attackable — though at compute scales nobody has."
+  },
+  {
+   "ts": "1:12:00",
+   "point": "Explicit caveat: no published break of modern internet cryptography exists; the fear is about unpublished research",
+   "detail": "The hosts state plainly that nothing has been published showing AI breaking current standards, and that the alarm comes from rumoured unpublished fast-factoring approaches. This is the honesty check on the whole segment."
+  },
+  {
+   "ts": "1:23:59",
+   "point": "Closing advice: assume P=NP, assume cryptography is hacked, and protect yourself accordingly",
+   "detail": "The argument rests on a chart of falling computation cost, with the claim that any defensible encryption standard is an illusion. On Bitcoin, the answer given is that price behaviour suggests smart money is at 'when, not if'."
   }
  ],
  "chapters": [
   {
    "ts": "0:00",
-   "title": "Buffett's legacy and investing lessons",
-   "summary": "The hosts eulogize Buffett's 19.9% 64-year record, circle of competence, and Berkshire's accidental origin. Sacks and Chamath argue his media reverence was partly tied to Democratic affiliation."
+   "label": "RIP Warren Buffett",
+   "detail": "Remembrances, the Berkshire tender-offer story, circle of competence, and a detour into whether his reputation depended on being a Democrat."
   },
   {
    "ts": "14:08",
-   "title": "Jensen reinstated; spy narrative collapses",
-   "summary": "Trump and Vance pressured Nvidia's board to restore Huang after an 11-hour closed hearing. Sacks says the honey-pot spy story was walked back by officials and WSJ, blaming anonymous-source laundering."
+   "label": "Jensen out and back in",
+   "detail": "The board reversal, the two congressional hearings, the collapsed spy narrative, and the argument that the state fears AI more than it fears China."
   },
   {
    "ts": "29:33",
-   "title": "Credit markets, chip policy, and China",
-   "summary": "Chamath reads rising credit spreads as lasting damage to single-source risk; Sacks defends Nvidia's China sales as previously legal and details the H20/H200 licensing shift. China is reportedly refusing the chips to protect Huawei."
+   "label": "What the credit market is saying",
+   "detail": "Credit spreads as the honest signal, supplier contingency planning, Nvidia's investment book, and the open-source champion framing."
   },
   {
    "ts": "55:55",
-   "title": "Encryption panic and the math breakthroughs",
-   "summary": "Friedberg catalogs AI-assisted proofs and algorithm results, then explains why they threaten factoring-based cryptography. The group debates a post-encryption society and whether P equals NP."
+   "label": "Encryption panic",
+   "detail": "The NSA/CISA warning, the run of claimed AI math breakthroughs, the Anthropic post-quantum paper, and what a post-encryption society looks like."
   }
  ],
  "claims": [
-  "Sacks: Nvidia's share price rose by $1 trillion in one day when Jensen returned",
-  "Chamath: credit markets were 'prepared to seize on Sunday' absent Trump/Vance intervention",
-  "Sacks: 600,000 H200s are sitting at a Hong Kong dock, blocked by Chinese authorities",
-  "Friedberg: AI produced a 175,000-page proof of the Riemann hypothesis",
-  "Chamath: Bitcoin's price action shows smart money treats a break as 'when, not if'"
+  "Hosts: Jensen Huang obtained unsupervised access to Alice Wang's smartphone and computer, though this does not mean she hacked it.",
+  "Hosts: Nvidia's share price rose by a trillion dollars in one day when Jensen returned as CEO.",
+  "Hosts: the Wall Street Journal reported no evidence China orchestrated the affair, and officials briefed Congress that she was not an MSS agent.",
+  "Hosts: Gina Raimondo said Nvidia can, will and should sell deprecated chips into China.",
+  "Hosts: 600,000 H200 chips are reportedly sitting at a dock in Hong Kong because Chinese authorities will not admit them.",
+  "Hosts: AI produced a 175,000-page proof of the Riemann hypothesis that humans are still trying to break into readable pieces.",
+  "Hosts: OpenAI found a matrix multiplication method scaling at n^9/4 rather than the textbook n^3.",
+  "Hosts: Anthropic published work suggesting post-quantum standards like ML-KEM and ML-DSA could theoretically be attacked.",
+  "Hosts: nothing has been published showing AI breaking the cryptography used on the internet today."
  ],
  "names": [
   "Warren Buffett",
-  "Jensen Huang",
-  "Nvidia (NVDA)",
   "Charlie Munger",
+  "Berkshire Hathaway",
+  "Jensen Huang",
+  "Nvidia",
+  "Alice Wang",
+  "Mega Speed",
   "Donald Trump",
   "JD Vance",
   "Elizabeth Warren",
+  "Marco Rubio",
   "Huawei",
-  "Anthropic",
-  "OpenAI",
+  "Ascend",
+  "SK Hynix",
+  "Samsung",
+  "Dell",
   "Cloudflare",
   "Matthew Prince",
+  "NSA",
+  "CISA",
+  "Anthropic",
+  "OpenAI",
   "Scott Aaronson",
-  "Bitcoin"
+  "Altimeter",
+  "Bitcoin",
+  "Gina Raimondo",
+  "New York Times",
+  "Wall Street Journal"
  ],
- "why": "If AI is genuinely accelerating fast-factoring and lattice attacks, your self-hosted TLS, SSH keys, and VPNs have a shelf life measured in years, not decades\u2014start inventorying crypto dependencies now. The Nvidia episode also shows compute supply is now a political variable, so single-vendor hardware plans carry real risk."
+ "why": "The security relevance is concentrated in the last half hour and it is real: a claimed wave of AI-driven complexity-theory results, a government warning to migrate to post-quantum, and a specific claim that the post-quantum standards themselves are under theoretical pressure. For a homelab running TLS, VPN and disk encryption, the takeaway is to start an inventory of where RSA and ECC are load-bearing — while noting the hosts themselves admit no published break exists. The Nvidia segment is politics and market reading with little operational content beyond the export-control timeline.",
+ "quote": {
+  "text": "We should assume P equals NP. We should assume cryptography is basically hacked.",
+  "ts": "1:23:59"
+ },
+ "show": "all-in",
+ "date": "2026-12-05",
+ "duration_min": 87,
+ "video_url": "https://www.youtube.com/watch?v=JxMjFeuXS3w",
+ "episode_title": "Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy"
 }

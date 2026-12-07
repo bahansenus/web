@@ -307,7 +307,42 @@ a:hover { text-decoration: underline; }
   background: var(--bg-card); border-radius: 0 8px 8px 0; padding: 15px 17px;
   color: var(--text-dim); font-size: 0.94rem;
 }
+.pod-hint { font-size: 0.82rem; color: var(--text-dim); margin: -4px 0 14px; font-style: italic; }
 .pod-note { font-family: var(--mono); font-size: 0.76rem; color: var(--text-dim); line-height: 1.7; margin-top: 22px; }
+
+/* exec summary + prioritized need-to-know layer */
+.pod-summary {
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  background: var(--bg-card); border-radius: 0 8px 8px 0; padding: 17px 19px;
+  color: var(--text); font-size: 1rem; line-height: 1.7;
+}
+.pod-quote {
+  margin: 20px 0 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--accent-2);
+  color: var(--text-dim); font-style: italic;
+}
+.pod-quote p { margin: 0; }
+.pod-quote cite { display: block; margin-top: 6px; font-family: var(--mono); font-size: 0.74rem; font-style: normal; color: var(--accent-2); }
+
+.pod-ntk { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.pod-ntk li { display: flex; gap: 14px; align-items: flex-start; }
+.pod-ntk .prio {
+  flex: 0 0 58px; font-family: var(--mono); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.06em; text-align: center; padding: 3px 0; border-radius: 3px;
+  border: 1px solid var(--border); margin-top: 3px;
+}
+.pod-ntk .prio.act { border-color: var(--danger); color: var(--danger); }
+.pod-ntk .prio.watch { border-color: var(--warn); color: var(--warn); }
+.pod-ntk .prio.know { border-color: var(--accent); color: var(--accent); }
+.pod-ntk strong { display: block; font-size: 0.97rem; }
+.pod-ntk strong a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--border); }
+.pod-ntk strong a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.pod-ntk p { color: var(--text-dim); font-size: 0.9rem; margin-top: 4px; }
+.pod-ntk .jump { font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim); }
+.pod-ntk .jump a { color: var(--accent); text-decoration: none; }
+.pod-ntk .jump a:hover { text-decoration: underline; }
+
+/* anchored talking points: highlight the row a bullet jumps to */
+.pod-kp li:target { background: rgba(56, 189, 248, 0.07); border-left: 2px solid var(--accent); padding-left: 10px; margin-left: -12px; }
 
 /* Responsive */
 @media (max-width: 640px) {
