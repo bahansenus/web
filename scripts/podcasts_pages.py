@@ -96,14 +96,9 @@ EPISODE_TEMPLATE = """{head}
       <div class="pod-summary">{summary}</div>
 {quote}
       <h2>What you need to know</h2>
-      <ul class="pod-ntk">
-{need_to_know}
-      </ul>
-
-      <h2>Talking points</h2>
-      <p class="pod-hint">Every item below is timestamped — the bullets above jump to the one that backs them.</p>
-      <ul class="pod-kp">
-{key_points}
+      <p class="pod-hint">Ordered by what matters, not by the clock. Every line carries the timestamp it came from.</p>
+      <ul class="pod-items">
+{items}
       </ul>
 
       <h2>Chapter by chapter</h2>
@@ -202,39 +197,61 @@ def _video_at(video_url: str, ts: str) -> str:
     return f"{video_url}{joiner}t={sec}"
 
 
+def _episode_items(ep: dict) -> list:
+    """One list of talking points, each with its expansion in place.
+
+    New briefs carry `items`. Older briefs split the same content across
+    need_to_know (point + why) and key_points (point + detail) — fold those back
+    together rather than rendering two lists that say the same thing twice.
+    """
+    items = ep.get("items")
+    if items:
+        return items
+
+    detail_by_ts = {p.get("ts"): p.get("detail", "") for p in ep.get("key_points", [])}
+    folded = []
+    for n in ep.get("need_to_know", []):
+        ts = n.get("ts", "")
+        detail = detail_by_ts.get(ts, "")
+        why = n.get("why", "")
+        folded.append({
+            "ts": ts,
+            "point": n.get("point", ""),
+            "detail": (detail + (" " + why if why else "")).strip(),
+            "flag": {"ACT": "act"}.get(str(n.get("priority", "")).upper(), ""),
+        })
+    return folded or [{"ts": p.get("ts", ""), "point": p.get("point", ""), "detail": p.get("detail", "")}
+                      for p in ep.get("key_points", [])]
+
+
 def _render_episode(ep: dict, show_name: str, site_parts, seo) -> str:
     filename = ep["_filename"]
     video = ep.get("video_url", "")
 
-    # A need_to_know timestamp is only a legal *anchor* if a talking point owns it.
-    # The model is given a timestamp vocabulary wider than the key points, so a
-    # bullet can legitimately cite a time with no row to jump to — in that case
-    # print the time and drop the link rather than shipping a dead fragment.
-    anchors = {_anchor(p.get("ts", "")) for p in ep.get("key_points", [])}
+    items = _episode_items(ep)
+    anchors = {_anchor(i.get("ts", "")) for i in items}
 
-    need_rows = []
-    for n in ep.get("need_to_know", []):
-        anchor = _anchor(n.get("ts", ""))
-        at = _video_at(video, n.get("ts", ""))
-        listen = f' · <a href="{at}">▶ listen</a>' if at else ""
-        linkable = anchor in anchors
-        jump = (f'<a href="#{anchor}">→ {n.get("ts", "")}</a>' if linkable else f'→ {n.get("ts", "")}')
-        title = (f'<a href="#{anchor}">{n.get("point", "")}</a>' if linkable else n.get("point", ""))
-        need_rows.append(
-            f'        <li><span class="prio {str(n.get("priority", "KNOW")).lower()}">'
-            f'{n.get("priority", "KNOW")}</span><div>'
-            f'<strong>{title}</strong>'
-            f'<p>{n.get("why", "")}</p>'
+    rows = []
+    for i in items:
+        ts = i.get("ts", "")
+        anchor = _anchor(ts)
+        at = _video_at(video, ts)
+        flag = str(i.get("flag", "") or "").lower()
+        badge = ""
+        if flag in ("listen", "act"):
+            why = i.get("flag_why", "")
+            badge = (f'<span class="flag {flag}">{flag.upper()}</span>'
+                     f'<span class="flag-why">{why}</span>' if why else "")
+        jump = (f'<a href="#{anchor}">→ {ts}</a>' if anchor in anchors else f'→ {ts}')
+        listen = f' · <a href="{at}">▶ play from {ts}</a>' if at else ""
+        title = (f'<a href="#{anchor}">{i.get("point", "")}</a>' if anchor in anchors else i.get("point", ""))
+        rows.append(
+            f'        <li id="{anchor}"><span class="ts">{ts}</span><div>'
+            f'<strong>{title}</strong>{badge}'
+            f'<p>{i.get("detail", "")}</p>'
             f'<span class="jump">{jump}{listen}</span></div></li>'
         )
-    need = "\n".join(need_rows) or '        <li><div><p>No points recorded.</p></div></li>'
-
-    key_points = "\n".join(
-        f'        <li id="{_anchor(p.get("ts", ""))}"><span class="ts">{p.get("ts", "")}</span><div>'
-        f'<strong>{p.get("point", "")}</strong>'
-        f'<p>{p.get("detail", "")}</p></div></li>'
-        for p in ep.get("key_points", [])
-    ) or "        <li><p>No key points recorded.</p></li>"
+    items_html = "\n".join(rows) or '        <li><div><p>No talking points recorded.</p></div></li>'
 
     chapters = "\n".join(
         f'        <tr><td class="ts">{c.get("ts", "")}</td><td>'
@@ -275,9 +292,8 @@ def _render_episode(ep: dict, show_name: str, site_parts, seo) -> str:
         source_link=src,
         summary=ep.get("summary", ""),
         quote=quote_html,
-        need_to_know=need,
+        items=items_html,
         thesis=ep.get("thesis", ""),
-        key_points=key_points,
         chapters=chapters,
         claims=claims,
         names=names,
@@ -319,7 +335,7 @@ def build(out: Path, content: Path, site_parts, seo) -> None:
             show_name=by_slug.get(ep.get("show", ""), {}).get("name", ep.get("show", "")),
             filename=ep["_filename"],
             headline=ep.get("headline", ""),
-            thesis_short=_short(ep.get("thesis", "")),
+            thesis_short=_short(ep.get("thesis") or ep.get("summary", "")),
         )
         for ep in episodes
     )

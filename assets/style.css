@@ -323,26 +323,29 @@ a:hover { text-decoration: underline; }
 .pod-quote p { margin: 0; }
 .pod-quote cite { display: block; margin-top: 6px; font-family: var(--mono); font-size: 0.74rem; font-style: normal; color: var(--accent-2); }
 
-.pod-ntk { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.pod-ntk li { display: flex; gap: 14px; align-items: flex-start; }
-.pod-ntk .prio {
-  flex: 0 0 58px; font-family: var(--mono); font-size: 0.66rem; font-weight: 700;
-  letter-spacing: 0.06em; text-align: center; padding: 3px 0; border-radius: 3px;
-  border: 1px solid var(--border); margin-top: 3px;
-}
-.pod-ntk .prio.act { border-color: var(--danger); color: var(--danger); }
-.pod-ntk .prio.watch { border-color: var(--warn); color: var(--warn); }
-.pod-ntk .prio.know { border-color: var(--accent); color: var(--accent); }
-.pod-ntk strong { display: block; font-size: 0.97rem; }
-.pod-ntk strong a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--border); }
-.pod-ntk strong a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-.pod-ntk p { color: var(--text-dim); font-size: 0.9rem; margin-top: 4px; }
-.pod-ntk .jump { font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim); }
-.pod-ntk .jump a { color: var(--accent); text-decoration: none; }
-.pod-ntk .jump a:hover { text-decoration: underline; }
+/* one list: talking points, each expanded in place, flags only where earned */
+.pod-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.pod-items li { display: flex; gap: 16px; align-items: flex-start; }
+.pod-items .ts { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); flex: 0 0 56px; padding-top: 4px; }
+.pod-items strong { display: block; font-size: 1rem; line-height: 1.45; }
+.pod-items strong a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--border); }
+.pod-items strong a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.pod-items p { color: var(--text-dim); font-size: 0.92rem; margin-top: 6px; }
+.pod-items .jump { font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim); display: inline-block; margin-top: 7px; }
+.pod-items .jump a { color: var(--accent); text-decoration: none; }
+.pod-items .jump a:hover { text-decoration: underline; }
 
-/* anchored talking points: highlight the row a bullet jumps to */
-.pod-kp li:target { background: rgba(56, 189, 248, 0.07); border-left: 2px solid var(--accent); padding-left: 10px; margin-left: -12px; }
+.flag {
+  display: inline-block; margin-left: 8px; vertical-align: 2px;
+  font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+  padding: 2px 6px; border-radius: 3px; border: 1px solid var(--border);
+}
+.flag.listen { border-color: var(--accent); color: var(--accent); }
+.flag.act { border-color: var(--danger); color: var(--danger); }
+.flag-why { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); margin-left: 7px; }
+
+/* anchored talking points: highlight the row a link jumps to */
+.pod-items li:target { background: rgba(56, 189, 248, 0.07); border-left: 2px solid var(--accent); padding-left: 10px; margin-left: -12px; }
 
 /* Responsive */
 @media (max-width: 640px) {
