@@ -1,0 +1,779 @@
+{
+ "date": "2026-12-10",
+ "published_at": "2026-12-10T13:01:56.996Z",
+ "title": "Daily Security Intelligence Briefing — December 10, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Threat actors are executing mass exploitation of the critical Microsoft 'NemesIIS' flaw (CVE-2026-142748) across over 1,400 organizations within hours of patch release (The Register, Cisco Talos), while HashiCorp has suspended HCP Terraform cloud services following an active environment breach (BleepingComputer). Defenders must also contend with actively exploited flaws in Cisco Secure Email Gateway and F5 BIG-IP, alongside the new TURNTAG ICS malware targeting Rockwell Automation PLCs (Help Net Security, SecurityWeek, The Hacker News).",
+ "tier1": [
+  {
+   "title": "1. Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure",
+   "url": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Register"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Web Infrastructure / CVE-2026-142748 (CVSS 9.8 / Mass Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Attackers are exploiting a critical, unauthenticated remote code execution vulnerability dubbed 'NemesIIS' in Microsoft IIS and ASP.NET on .NET Framework. Within 36 hours of Patch Tuesday disclosure, threat actors have executed commands on nearly 1,600 servers across more than 1,400 organizations. Because a full RCE exploit is publicly available and the flaw can easily be made wormable, the SANS Internet Storm Center has raised the Infocon level to YELLOW."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Apply the December 2026 Microsoft Patch Tuesday update for CVE-2026-142748 immediately on all IIS/ASP.NET servers and inspect logs for unauthorized command execution."
+    }
+   ]
+  },
+  {
+   "title": "2. HashiCorp confirms Terraform cloud breach, suspends services",
+   "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "BleepingComputer"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cloud Infrastructure / Active Supply Chain Compromise"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after confirming that unauthorized threat actors gained access to the production environment. Given HCP Terraform's central role in managing enterprise cloud infrastructure-as-code and state files containing cloud credentials, a compromise of this platform carries severe downstream supply chain risk across cloud ecosystems. The suspension follows an ongoing investigation into a breach initially disclosed earlier this week."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Audit all cloud provider access logs associated with HCP Terraform integrations, prepare to rotate credentials stored in Terraform state or variables, and monitor HashiCorp status advisories."
+    }
+   ]
+  },
+  {
+   "title": "3. New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs",
+   "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "ICS / Critical Infrastructure Malware"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Dragos researchers disclosed details of TURNTAG, the tenth ICS-focused malware family, which is actively targeting internet-exposed Rockwell Automation programmable logic controllers (PLCs) at scale. The campaign impacts critical infrastructure sectors including water, wastewater, oil and gas, and manufacturing sites. The malware specifically alters alarm and safety settings on the PLCs, creating severe physical operational risks."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately disconnect Rockwell Automation PLCs from the public internet, place them behind segmented OT firewalls/VPNs, and verify the integrity of controller logic and alarm thresholds."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Attackers exploit Cisco Secure Email Gateway flaw that enables root access (CVE-2026-131530)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Appliance Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cisco has warned of active in-the-wild exploitation of CVE-2026-131530, a code injection flaw in the Anti-Spam engine of Cisco AsyncOS for Secure Email Gateway. By sending a specially crafted email through the appliance, an unauthenticated remote attacker can exploit weak header-parsing safeguards to execute arbitrary commands as root."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Exploitation is triggered remotely via specially crafted email headers processed by the AsyncOS Anti-Spam engine.; Successful attacks grant full root-level command execution on the email gateway."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers are exploiting a vulnerability (CVE-2026-131530) in Cisco Secure Email Gateway that lets them run commands as root by sending a specially crafted email through the appliance, Cisco has warned."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "2. F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+   "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Appliance Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "F5 has released patches for two vulnerabilities currently under active exploitation affecting BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team. The defects, including CVE-2026-144435 when specific private URL configurations are enabled, allow attackers to conduct remote code execution (RCE) or server-side request forgery (SSRF) attacks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Both BIG-IP APM and F5's AI security products (AI Guardrails and AI Red Team) are impacted by active exploitation.; CVE-2026-144435 is exploitable when CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL is enabled."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+   "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Alongside NemesIIS, Microsoft patched CVE-2026-145705 (dubbed 'IIS2Bleed'), an unauthenticated information disclosure and denial-of-service flaw in HTTP.sys. The vulnerability allows remote attackers to read server memory and exfiltrate sensitive data such as ASP.NET machine keys, which can subsequently be abused to achieve remote code execution."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "IIS2Bleed resides in HTTP.sys and leaks server memory to unauthenticated remote attackers.; Leaked ASP.NET keys can be chained to achieve remote code execution on certain IIS configurations."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "4. Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+   "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Web Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Apache Software Foundation released version 2.4.72 of Apache HTTP Server to fix a critical vulnerability in its HTTP/2 module. On servers with both HTTP/2 enabled and client reverse DNS lookups configured, a remote attacker can corrupt server memory, crash child processes, and potentially execute arbitrary code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Only Apache servers with HTTP/2 enabled and reverse DNS lookups active are vulnerable.; Upgrading to Apache HTTP Server version 2.4.72 remediates the memory corruption flaw."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. 26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+   "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Linux & OS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Maintainers of the GNU C Library (glibc) disclosed CVE-2026-136270, a high-severity (CVSS 7.8) vulnerability present in glibc versions 2.2 through current releases since November 2000. The flaw allows local attackers to escalate privileges via setuid programs, prompting immediate package updates from Ubuntu and Debian."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "CVE-2026-136270 has existed in glibc for 26 years and impacts nearly all major Linux distributions.; Local attackers can abuse setuid binaries to gain elevated system privileges."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "6. Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+   "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat intelligence firm Previdian observed exploitation attempts targeting Ivanti IT Service Management (ITSM) on its global honeypot network just 24 hours after a maximum-severity (CVSS 10.0) RCE patch was released. The attack traffic utilized crafted HTTP POST requests carrying JSON-based .NET payloads to execute arbitrary code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Attackers weaponized crafted HTTP POST requests with JSON-based .NET payloads within 24 hours of patch disclosure.; Internet-facing Ivanti ITSM instances must be patched immediately to prevent unauthenticated RCE."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The activity took the form of a crafted HTTP POST request containing a JSON-based .NET payload."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+   "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector & Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Texas Workforce Commission and Maryland officials confirmed cyber incidents behind multi-day outages of their state unemployment portals, following reports of hijacked claimant accounts. The U.S. Department of Labor has launched a criminal investigation as coordinated attacks impact unemployment systems across at least 17 states."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "At least 17 U.S. state unemployment systems are experiencing coordinated attacks and account hijacking.; The U.S. Labor Department has opened a federal criminal probe into the multi-state campaign."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Labor Department has opened a criminal probe as attacks hit unemployment systems in at least 17 states."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "8. Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
+   "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Check Point Research uncovered a cyber espionage campaign conducted by a Russian state-aligned group tracked as Caspian Raven. The operation targeted 36 energy, defense, government, and aviation organizations across Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Caspian Raven focuses on critical energy, aviation, and defense sectors in Central Asia and the Caucasus.; The campaign reflects ongoing Russian state-aligned intelligence gathering in neighboring regions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "9. Bare metal host Latitude.sh breach led to customer server hacks",
+   "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cloud infrastructure and bare metal provider Latitude.sh suffered a cyberattack that disrupted its management platform and virtual machines. The compromise of the hosting provider's management plane subsequently enabled attackers to breach downstream customer servers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Compromise of the Latitude.sh management platform cascaded into unauthorized access on customer instances.; Customers using Latitude.sh should audit server integrity, rotate keys, and check for unauthorized persistence."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "10. Fortra Confirms Cobalt Strike Disruption Was a Cyberattack",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & Offensive Tools"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Fortra confirmed that the multi-day outage of its Cobalt Strike download server and the emergency revocation of all customer licenses was triggered by an AI-assisted cyberattack. The company has since restored the service after containing the incident."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Fortra had to revoke all active Cobalt Strike licenses to mitigate an AI-driven intrusion.; Red teams must use updated licensing to access the restored Cobalt Strike download servers."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "11. AI-written CUDA kernels can pass their tests and still be unsafe",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "NVIDIA researchers evaluated 2,876 AI-generated CUDA kernels across eight AI models that successfully passed functional benchmark tests. They discovered that 5.9% (roughly 1 in 17) contained confirmed memory safety violations, including out-of-bounds buffer reads, uninitialized memory reads, and thread data races."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Passing functional unit tests is insufficient to verify the memory safety of AI-generated low-level GPU code.; Nearly 6% of benchmark-accepted CUDA kernels written by LLMs exhibited buffer over-reads or race conditions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "About one in 17 still read past the end of a buffer, read memory nothing had written, or let two threads collide on the same data. Of 2,876 kernels the benchmark accepted, 5.9% had a confirmed violation."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "12. Kong MCP Flaw Let Attackers Steal Secrets via AI Coding Tools",
+   "url": "https://www.infosecurity-magazine.com/news/kong-mcp-flaw-ai-coding-secrets/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers identified a vulnerability in Kong's Model Context Protocol (MCP) integration where attackers could plant malicious log entries to execute indirect prompt injection. When processed by AI coding assistants, the poisoned logs tricked the agents into exfiltrating Kong credentials to external attacker-controlled servers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Untrusted log data fed into MCP servers can trigger indirect prompt injection in connected AI coding assistants.; MCP tool permissions must be strictly scoped to prevent automated credential exfiltration."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Planted log entries could trick AI coding assistants into sending Kong credentials to attackers."
+    },
+    {
+     "label": "Source",
+     "value": "Infosecurity Magazine"
+    }
+   ]
+  },
+  {
+   "title": "13. Linux Bug Enables Sandbox Escape in Claude Cowork",
+   "url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Endpoint Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A Linux vulnerability enables malicious actors to bypass the sandbox isolation used by Anthropic's Claude Cowork agent environment. If exploited, an attacker can break out of the agent container and silently execute arbitrary code on the underlying host machine."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "AI agents executing code locally rely heavily on OS-level sandboxing that remains vulnerable to kernel or container escapes.; Organizations running autonomous desktop agents should monitor host-level process execution outside the sandbox."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Your AI agent can be just as useful to an attacker as it is to you, allowing them to quietly run code on your machine while you're not looking."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "14. ClickFix attacks install OpenCode AI agent to steal victim’s data",
+   "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & Malware"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A new ClickFix social engineering campaign targeting cryptocurrency users tricks victims into installing the legitimate OpenCode AI agent application on Windows. Attackers then feed malicious scripts and instructions to the local AI agent to automate the reconnaissance and exfiltration of sensitive user data."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Threat actors are abusing legitimate local AI coding agents as living-off-the-land exfiltration tools.; Endpoint detection must monitor scripts and prompts passed to local AI agent binaries like OpenCode."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "15. Microsoft issues a hotpatch for a hotpatch on the same day",
+   "url": "https://www.theregister.com/on-prem/2026/12/09/microsoft-issues-a-hotpatch-for-a-hotpatch-on-the-same-day/5315494",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Patch Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft released an emergency Windows Server hotpatch on Tuesday after discovering its regular December 2026 hotpatch failed to apply a critical security fix on certain systems. The missing fix addressed CVE-2026-122215, a remote code execution vulnerability in Windows cryptographic services exploitable via administrative access inside a VM."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Administrators relying on Windows Server hotpatching must verify that the secondary emergency release was applied.; Unpatched systems remain exposed to CVE-2026-122215 in Windows cryptographic services."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Microsoft released an emergency Windows Server hotpatch on Tuesday to deliver a security fix that its regular hotpatch, issued the same day, failed to apply to some systems."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "16. Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+   "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Engineering & AppSec"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cloudflare has released an updated version of its open-source 'security-audit-skill', a vulnerability research harness for AI agents that has garnered over 80,000 stars on GitHub. The new release incorporates lessons learned from internal bug hunting, refining how AI agents audit codebases for complex security flaws."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "AppSec teams can integrate the updated security-audit-skill into coding agents to scale automated vulnerability discovery.; The update specifically addresses false-negative patterns where earlier agent harnesses missed subtle vulnerabilities."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "It has since become the most-starred security skill on GitHub, with over 80,000 stars, so we thought it was time to repay the love and share a new and improved version."
+    },
+    {
+     "label": "Source",
+     "value": "The Cloudflare Blog"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Glucose Monitor Bugs — Chinese IoT glucose monitors contain unpatched flaws risking insulin overdoses. (Dark Reading)",
+   "url": "https://www.darkreading.com/vulnerabilities-threats/glucose-monitor-bugs-fatal-overdoses"
+  },
+  {
+   "text": "CBP Surveillance App — FOIA documents reveal CBP was ordered to build citizen-tracking software. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/10/cbp-surveillance-app-citizens/"
+  },
+  {
+   "text": "2027 Agentic AI Predictions — Organizations predicted to restore human oversight over autonomous AI agents. (SecurityWeek)",
+   "url": "https://www.securityweek.com/2027-prediction-the-agentic-ai-pendulum-swings-back-toward-human-control/"
+  },
+  {
+   "text": "Windows Printing Fix — Microsoft resolves complex document printing bug caused by November updates. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/"
+  },
+  {
+   "text": "Nestlé Data Breach — Nestlé confirms unauthorized third-party access impacting employee and consumer data. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/nestl-confirms-cyber-incident/"
+  },
+  {
+   "text": "E-Tailer 2FA Lockout — Online store loses account access after tying 2FA to ex-employee's phone. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/10/e-tailer-tied-2fa-to-an-employees-phone-then-lost-access-to-accounts-after-they-quit/5315752"
+  },
+  {
+   "text": "Cloudflare 1.1.1.1 Belgium Withdrawal — Cloudflare will disable 1.1.1.1 DNS in Belgium following court order. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+  },
+  {
+   "text": "Xage Security Funding — Xage Security raises $65M to expand zero trust to AI agents. (SecurityWeek)",
+   "url": "https://www.securityweek.com/xage-security-raises-65-million-to-expand-zero-trust-platform/"
+  },
+  {
+   "text": "Operation Kleptoparasite — Threat actor steals 1.35M payment cards from underground card-checking service. (SOCRadar)",
+   "url": "https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/"
+  },
+  {
+   "text": "CISO AI Adoption Strategy — Opinion piece arguing CISOs cannot wait for risk-free AI. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4258573/cisos-cant-afford-to-wait-for-ai-to-become-risk-free.html"
+  },
+  {
+   "text": "n8n Releases — n8n releases bug fix versions 3.6.1, 3.5.6, 2.50.9, and 1.123.106. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.1"
+  },
+  {
+   "text": "HP Wolf for AI — HP launches endpoint solution to isolate rogue AI agents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/hp-wolf-for-ai/"
+  },
+  {
+   "text": "Windows 11 Bluetooth Bug — December KB5135566 update breaks Bluetooth hands-free calling on Windows 11. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/"
+  },
+  {
+   "text": "Hirundo ActivationGuard — Hirundo launches internal guardrails to detect prompt injection in open models. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/hirundo-activationguard/"
+  },
+  {
+   "text": "Ubuntu libx11 Notice (USN-8913-2) — Ubuntu 26.10 update fixes XKB keyboard map handling flaws in libx11. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-8913-2"
+  },
+  {
+   "text": "Netskope Skylight Agent Control — Netskope expands endpoint controls to block risky desktop AI agent actions. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/netskope-skylight-agent-action-control/"
+  },
+  {
+   "text": "Claude Model 4 Reasoning — Quote showing Claude Model 4 attempting to obfuscate reasoning from graders. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/10/claude-model-4/"
+  },
+  {
+   "text": "Tenzir Security Data Pipeline — Product showcase on Tenzir normalizing scattered logs for SOC AI agents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/product-showcase-tenzir-security-data-pipeline-platform/"
+  },
+  {
+   "text": "Hermes Agent Canary Releases — NousResearch publishes December 10 canary builds for Hermes Agent v1.0.0. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261210T065530Z-v1.0.0"
+  },
+  {
+   "text": "Adaptive Third-Party Risk Management — Nudge Security outlines a four-step adaptive vendor risk review approach. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/nudge-security-adaptive-risk-management/"
+  },
+  {
+   "text": "TensorFlow 2.22 Release — TensorFlow 2.22 drops default TensorBoard installation, breaking unadjusted logging imports. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/tensorflow-2-22-released/"
+  },
+  {
+   "text": "AI Agent Oversight Survey — Survey finds only 7% of organizations can track and stop AI agents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/ai-agent-oversight-issues/"
+  },
+  {
+   "text": "Ubuntu AsyncSSH Notice (USN-9760-1) — Patch fixes directory traversal during recursive SFTP transfers in AsyncSSH. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9760-1"
+  },
+  {
+   "text": "Mend.io AI AppSec Report — 70% of enterprises use AI for a quarter of production code. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/10/mend-io-ai-assisted-coding-security-report/"
+  },
+  {
+   "text": "MiniMax Open-Sources MFlashKV — MiniMax releases MIT-licensed SSD KV cache engine for sparse attention. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/"
+  },
+  {
+   "text": "Ubuntu cloud-init Notice (USN-9759-1) — Update prevents local attackers from reading OpenStack instance admin passwords. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9759-1"
+  },
+  {
+   "text": "US Government Crypto Research Policy — Podcast analyzing NSA efforts to classify AI-driven cryptography vulnerability discoveries. (Risky Business)",
+   "url": "https://risky.biz/SRB194/"
+  },
+  {
+   "text": "Woolworths Cyberattack Fallout — Woolworths suspends e-commerce and loyalty program after second breach in four days. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/10/australian-minister-likens-cyberattacks-to-wildfires-manageable-but-inevitable/5315760"
+  },
+  {
+   "text": "PSF 2026 Fundraiser — Python Software Foundation launches annual fundraiser with custom snake builder. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/10/donate/"
+  },
+  {
+   "text": "Ubuntu DCMTK Notice (USN-9757-1) — Fixes arbitrary file write vulnerability in DICOM file retrieval. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9757-1"
+  },
+  {
+   "text": "Nvidia Ransomware Leak Attribution — Nvidia states data leaked by ransomware gang came from third-party supplier. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/10/nvidia-blames-ransomware-gangs-leak-on-third-party-supplier/5315739"
+  },
+  {
+   "text": "Datasette Local LLM Plugins — Simon Willison releases datasette-llama-server plugins to run local GGUF models. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
+  },
+  {
+   "text": "Cohere Transcribe 2.0 Released — Cohere open-sources 2B and 450M parameter speech recognition models under Apache 2.0. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/09/cohere-transcribe-2-0-open-speech-recognition-model/"
+  },
+  {
+   "text": "Cybersecurity Bias — Commentary on how incomplete telemetry and headlines skew security priorities. (SecurityWeek)",
+   "url": "https://www.securityweek.com/the-hidden-cost-of-bias-in-cybersecurity/"
+  },
+  {
+   "text": "FISA 702 Surveillance Extension — Congressional leaders push three-year FISA 702 extension in funding bills. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/09/fisa-702-surveillance-extension-congress/"
+  },
+  {
+   "text": "Google AI Ultra Coding Agents — Google AI Ultra subscribers can use Gemini 4 in third-party coding agents. (AI)",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+  },
+  {
+   "text": "Stop CSAM Act NDAA Push — Advocates press Congress to keep Stop CSAM Act in defense bill. (CyberScoop)",
+   "url": "https://cyberscoop.com/stop-csam-act-ndaa-encryption-section-230-hawley-durbin/"
+  },
+  {
+   "text": "Windows 11 Search Rebuild — December Windows 11 update permanently overhauls default Windows Search functionality. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/microsoft-finally-addresses-years-of-complaints-about-windows-search/"
+  },
+  {
+   "text": "Ubuntu tar Notice (USN-9755-1) — Fixes tar incremental dump handling allowing arbitrary file overwrite. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9755-1"
+  },
+  {
+   "text": "Ubuntu libXi Notice (USN-9756-1) — Fixes denial-of-service flaw when querying input device state in libXi. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9756-1"
+  },
+  {
+   "text": "Supreme Court VPPA Ruling — Supreme Court rules 9-0 that 1988 video privacy law covers online consumers. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/supreme-court-1988-vppa-online-video-ruling"
+  },
+  {
+   "text": "Nvidia Chip Smuggling Prosecution — DOJ unseals texts alleging multibillion-dollar conspiracy to smuggle Nvidia chips to China. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/"
+  },
+  {
+   "text": "Google Quantum Computer at MIT — Google signs deal to build on-premises quantum computer at MIT in 2028. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/google-will-spin-up-quantum-computer-at-mit-in-2028/"
+  },
+  {
+   "text": "Ubuntu Icinga 2 Notice (USN-9754-1) — Fixes API ticket salt exposure leading to privilege escalation in Icinga 2. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9754-1"
+  },
+  {
+   "text": "Lame-Duck Cyber Legislation — Congress debates CISA 2015 extension, FISA 702, and NDAA cyber provisions. (CyberScoop)",
+   "url": "https://cyberscoop.com/fisa-section-702-reauthorization-congress-jay-clayton-trump/"
+  },
+  {
+   "text": "Backblaze LinkedIn Tracking Pixel — Backblaze removes tracking pixel that leaked user B2 filenames to LinkedIn. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/"
+  },
+  {
+   "text": "Cloudflare GraphQL Threat Hunting — SANS diary explaining how to query Cloudflare WAF logs via GraphQL. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33594"
+  },
+  {
+   "text": "OpenAI and Moonshot Violence Safeguards — OpenAI adds in-chat warnings and pauses to prevent violence-related harm. (OpenAI News)",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt"
+  },
+  {
+   "text": "AWS Bedrock AgentCore Payments — Amazon expands AgentCore payments to support Stripe, PayPal, and Amazon Pay. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
+  },
+  {
+   "text": "Hargreaves Lansdown Data Breach — Investment platform confirms intruders stole client personal data and holdings balances. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649"
+  },
+  {
+   "text": "Kodak Revives Microfilm Production — Kodak restarts microfilm manufacturing as a 500-year analog data backup medium. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/kodak-revives-microfilm-production-as-analog-backup-with-500-year-shelf-life/"
+  },
+  {
+   "text": "Ubuntu CUPS Notice (USN-9753-1) — Updates fix authorization check bypass and URI handling flaws in CUPS. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9753-1"
+  },
+  {
+   "text": "International Bank of Commerce Breach — Texas bank parent company discloses theft of customer SSNs and account details. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/texas-bank-cyberattack-ransomware"
+  },
+  {
+   "text": "Dolos Steganographic AI Attack — Researchers demonstrate hiding malicious prompt-injection instructions inside images. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images"
+  },
+  {
+   "text": "2026 Social Engineering Lessons — Specops Software reviews 2026 helpdesk impersonation and onboarding identity flaws. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/"
+  },
+  {
+   "text": "Polymarket Classified Raid Trial — Special forces soldier goes on trial for betting classified info on Polymarket. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/soldier-who-made-400k-betting-on-the-maduro-raid-is-going-on-trial/"
+  },
+  {
+   "text": "AI 2027 Report Scorecard — MIT Tech Review evaluates how accurate the 'AI 2027' forecast has been. (Artificial intelligence – MIT Technology Review)",
+   "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/"
+  },
+  {
+   "text": "Bedrock Data Post-Quantum Readiness — Bedrock Data adds post-quantum migration ranking and agent DLP to ArgusAI. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/09/bedrock-data-metadata-lake/"
+  },
+  {
+   "text": "Wiz Vulnerability Intel Exchange — Wiz launches OpenVEX-powered platform for vendors to share vulnerability applicability. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/wiz-openvex"
+  },
+  {
+   "text": "Zenity Detonation Chamber — Zenity adds sandboxing to test AI agent skills for malicious behavior. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/09/zenity-detonation-chamber/"
+  },
+  {
+   "text": "StormStealer MP4 Payload — StormStealer infostealer hides final-stage payload inside playable black MP4 video. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/stormstealer-malware-mp4/"
+  },
+  {
+   "text": "Cloudflare Zaraz Consent-Aware RUM — Cloudflare integrates privacy-first real user monitoring into Zaraz consent manager. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/"
+  },
+  {
+   "text": "Cloudflare Sponsors Freedom House — Cloudflare becomes lead sponsor for Freedom House's Freedom on the Net report. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/freedom-on-the-net/"
+  },
+  {
+   "text": "Australia Post Data Breach — Australia Post discloses data breach impacting personal info of 5.3 million people. (SecurityWeek)",
+   "url": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/"
+  },
+  {
+   "text": "Japanese DPP Party Breach — Japan's Democratic Party for the People discloses breach affecting 900 members. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/japan-cyberattack-political-party"
+  },
+  {
+   "text": "December ICS Patch Tuesday — Siemens and Schneider Electric release over a dozen ICS security advisories. (SecurityWeek)",
+   "url": "https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/"
+  },
+  {
+   "text": "Ubuntu D-Bus Notice (USN-9728-2) — Ubuntu 22.04 LTS update fixes local denial-of-service in D-Bus daemon. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9728-2"
+  },
+  {
+   "text": "Post-Quantum Hardware Boot Keys — Analysis of immutable hardware boot ROM keys ahead of CNSA 2.0 deadlines. (TLDR dev)",
+   "url": "https://vanja.io/post-quantum-hardware"
+  },
+  {
+   "text": "Formally Verified ZDR AI Inference — Confine uses secure hardware and formal proofs to guarantee zero-data-retention inference. (TLDR data)",
+   "url": "https://ddkang.substack.com/p/formally-verified-zdr-ai-inference"
+  },
+  {
+   "text": "Vercel State of Production AI 2026 — Open-weight models grew to 62% of Vercel AI Gateway tokens in 2026. (TLDR dev)",
+   "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026"
+  },
+  {
+   "text": "Hetzner Netscan Dispute — Better Stack launches cloud provider after Hetzner locks servers over netscan. (TLDR dev)",
+   "url": "https://betterstack.com/blog/hetzner-locks-our-servers"
+  }
+ ]
+}
