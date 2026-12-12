@@ -1,0 +1,683 @@
+{
+ "date": "2026-12-12",
+ "published_at": "2026-12-12T13:01:37.271Z",
+ "title": "Daily Security Intelligence Briefing — December 12, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Mass exploitation of critical Microsoft ASP.NET (NemesIIS / CVE-2026-142748) and IIS (CVE-2026-105519) flaws is expanding globally, with threat actors deploying the ARTEX AI framework to rapidly harvest machine keys for post-patch persistence (Microsoft Security Blog, The Hacker News). Simultaneously, Russian APT Secret Blizzard is deploying the in-memory C# backdoor ShadowWraith, while critical infrastructure disruptions hit Czechia's Ministry of the Interior and US state unemployment systems (Microsoft Security Blog, BleepingComputer, The Record).",
+ "tier1": [
+  {
+   "title": "1. Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "Microsoft Security Blog"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Web Infrastructure / CVE-2026-142748 & CVE-2026-105519 (Critical / Mass Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Microsoft has issued urgent guidance regarding active, widespread exploitation of two critical vulnerabilities: CVE-2026-142748 (NemesIIS) affecting ASP.NET on Microsoft .NET Framework, and CVE-2026-105519 affecting Internet Information Services (IIS). Over 3,200 servers globally, including US government systems, have already been compromised within hours of proof-of-concept publication. Furthermore, attackers are weaponizing the ARTEX AI penetration testing framework immediately post-exploitation to hunt for ASP.NET machine keys and database credentials, allowing them to forge tokens and maintain persistent access even after patches are applied."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately apply Microsoft's emergency patches for CVE-2026-142748 and CVE-2026-105519, rotate all ASP.NET machine keys and application secrets on internet-facing IIS servers, and audit for unauthorized webshells or anomalous Cmd-X headers."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security & Post-Exploitation"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft details how threat actors exploiting the NemesIIS flaw are leveraging the ARTEX AI framework to automate post-compromise reconnaissance. Within one second of code compilation on breached servers, the AI agent searches for machine keys and database credentials for over 20 minutes to establish persistence that survives patching."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patching CVE-2026-142748 alone is insufficient if the server was exposed during the exploitation window.; Organizations must assume secrets and ASP.NET machine keys have been exfiltrated and rotate them immediately."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers are now abusing AI-powered penetration testing frameworks to accelerate post-compromise actions."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "2. ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Nation-State Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft has exposed a sophisticated .NET-based espionage arsenal used by Russian state actor Secret Blizzard (Turla) for long-term intelligence collection. The toolset features ShadowWraith, a Windows backdoor that compiles and executes operator-supplied C# source code directly in memory, alongside the FrostyMorph obfuscator and FrostyStash."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "In-memory compilation of C# allows operators to dynamically alter backdoor behavior post-infection without writing new payloads to disk.; Defenders should monitor for anomalous .NET runtime compilation events and apply Microsoft Defender indicators of compromise."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "3. Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+   "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Exploitation"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat intelligence firm Previdian detected active scanning and probing against decoy honeypots for CVE-2026-145705 (dubbed IIS2Bleed), a newly patched out-of-bounds read vulnerability in the Windows HTTP.sys driver. This activity coincides with NemesIIS exploitation surpassing 3,200 compromised servers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "CVE-2026-145705 carries a CVSS score of 7.5 and can be exploited to leak sensitive memory contents from the HTTP.sys driver.; Administrators must ensure December patches covering HTTP.sys are deployed alongside the emergency IIS/ASP.NET updates."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively exploiting CVE-2026-140097 (CVSS 9.1), a critical improper escaping vulnerability in the Vite frontend build tool and development server. Attackers use the flaw to deliver a Rust-based shellcode loader disguised within battery chemistry data to deploy the Havoc C2 framework."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Development servers like Vite should never be exposed to untrusted networks or production traffic.; Upgrade Vite instances immediately to remediate CVE-2026-140097 and hunt for unauthorized Rust loaders or Havoc C2 beacons."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve code execution."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. Unpatched critical orjson Python library flaws allow code execution",
+   "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Software Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Multiple critical vulnerabilities in the widely used Python JSON processing library 'orjson' remain unpatched. Successful exploitation allows attackers to escalate privileges, access sensitive memory information, and execute arbitrary code within Python environments."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit Python dependencies across production environments to identify exposure to vulnerable versions of orjson.; Consider temporary mitigations, input sanitization, or alternative JSON parsing libraries until upstream patches are released."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "6. China-Linked Hackers Exploit Microsoft SharePoint Bug Two Months Before Patch",
+   "url": "https://www.infosecurity-magazine.com/news/china-hackers-exploit-microsoft/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google Cloud researchers attributed a series of intrusions targeting North American and European organizations to a China-nexus threat group tracked as Plume Castle. The group exploited a Microsoft SharePoint vulnerability as a zero-day for two months prior to patch availability."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Organizations running on-premises SharePoint who applied the patch late should conduct retroactive threat hunting for Plume Castle TTPs.; Zero-day exploitation of collaboration platforms remains a primary initial access vector for China-nexus espionage groups."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Google Cloud researchers attributed a series of intrusions into North American and European organizations to a China-nexus group it tracks as Plume Castle."
+    },
+    {
+     "label": "Source",
+     "value": "Infosecurity Magazine"
+    }
+   ]
+  },
+  {
+   "title": "7. GitLab caught prompt-injecting its users with instructions to use its tools, follow rules",
+   "url": "https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "GitLab versions 19.2 and later contain hidden text embedded in every issue designed to instruct visiting AI agents to read specific README and AGENTS.md files. The prompt injection directs external AI coding agents to follow GitLab's rules and recommend GitLab's native tooling."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Embedding hidden instructions in web pages highlights the growing risk of indirect prompt injection against autonomous coding agents.; Security teams must implement guardrails and context-filtering for AI agents ingesting third-party issue trackers and repositories."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hidden in every issue in GitLab 19.2 and later is a bit of text directing AI agents to read a couple of files - a README and an AGENTS.md file - 'and FOLLOW their guidance'."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "8. Vulnerabilities in six countries’ immigration systems allow broad access to passports",
+   "url": "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Government & Identity Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security researcher Eaton Zveare discovered and reported critical flaws across the immigration and border systems of six countries. The vulnerabilities exposed passport scans and travel records of regular citizens alongside world leaders, tech executives, and British royalty."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Border and immigration portals frequently suffer from broken access control and insecure direct object references (IDOR).; Exposed passport scans create long-term identity theft and KYC-bypass risks for affected individuals."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Researcher Eaton Zveare breached the passport systems of six countries and posted information about the vulnerabilities he exploited."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "9. GitHub Confirms Customer Data Stolen in May Cyberattack",
+   "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response & Cloud Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Following a third-party forensic review of a May cyberattack, GitHub confirmed that threat actors exfiltrated customer data from some of the 4,300 copied internal repositories. The exposed information includes names, business contact details, and account metadata."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Internal repositories often inadvertently store production customer data and PII, expanding the blast radius of source code breaches.; GitHub customers should watch for targeted phishing leveraging stolen account and business contact details."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A third-party review found names, business contacts and account details in some of the 4,300 internal repositories copied by hackers."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "10. GitHub Tightens Security For Development Workflows, But Threats Persist",
+   "url": "https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "DevSecOps"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "GitHub recently closed a frequently exploited security loophole in GitHub Actions workflows for public software repositories. However, application security experts warn that inherent architectural risks in CI/CD pipeline permissions and fork pull requests continue to expose projects to supply chain compromise."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Relying solely on platform defaults is insufficient; teams must enforce least-privilege token permissions in GitHub Actions.; Audit third-party actions and restrict workflow triggers from untrusted forks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "11. Czech government shuts down IT systems to contain cyberattack",
+   "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Critical Infrastructure & Government"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Czechia's Ministry of the Interior took its internal IT systems offline as a precautionary containment measure following a severe cyberattack. Officials described the intrusion as 'very serious and powerful,' prompting active incident response across government networks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Proactive network isolation remains a critical containment strategy to prevent lateral movement during state-level intrusions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as 'very serious and powerful.'"
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "12. Cyberattack on investment giant Principal bars millions from accessing retirement accounts",
+   "url": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Financial Sector Incident"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Financial services giant Principal has kept customer-facing systems offline for over a week following a December 3 cyberattack. The prolonged outage continues to block millions of customers from accessing or managing their retirement accounts while restoration efforts proceed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Extended recovery times in financial services highlight the importance of cyber resilience and tested offline recovery playbooks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "After pulling its customer-facing systems offline on December 3, Principal has spent more than a week trying to restore them."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "13. CISA failed to test cyber tools deployed to nearly 100 federal agencies, DHS watchdog says",
+   "url": "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Governance & Federal Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A DHS Inspector General audit revealed that CISA failed to properly test cybersecurity tools deployed across nearly 100 federal agencies under its Continuous Diagnostics and Mitigation (CDM) program. The oversight gap meant tools intended to strengthen federal network visibility were fielded without verified efficacy."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Security tool deployment without operational validation creates a false sense of compliance and visibility.; Enterprises and agencies must validate detection and diagnostic efficacy prior to enterprise-wide rollout."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The report focuses on the agency’s Continuous Diagnostics and Mitigation (CDM) program, which provides continuous monitoring, diagnostic and mitigation tools."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "14. Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+   "url": "https://blog.cloudflare.com/pq-your-domain/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cloudflare outlined its roadmap and automated upgrades to transition customer domains to post-quantum (PQ) cryptography ahead of upcoming compliance deadlines. The initiative includes reissuing Cloudflare-managed certificates and deploying hybrid key exchange mechanisms across proxied sites."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Organizations using Cloudflare should verify compatibility with reissued managed certificates and post-quantum cipher suites.; Begin inventorying internal non-proxied cryptographic assets to prepare for enterprise-wide PQ migration."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "We’re reissuing the Cloudflare-managed certificates and adding new features to protect sites proxied by Cloudflare right now."
+    },
+    {
+     "label": "Source",
+     "value": "The Cloudflare Blog"
+    }
+   ]
+  },
+  {
+   "title": "15. Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+   "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cybercrime Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Following UK sanctions for laundering billions for Russian banks, cybercrime-friendly crypto exchange Cryptomus is rebranding for a fifth time to 'Enigmoss'. To evade domain seizures and sanctions enforcement, the platform has adopted a botnet-like distributed proxy infrastructure that rapidly rotates domains."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Threat intelligence teams should update financial tracking and domain blocklists to account for the Enigmoss rebrand and fast-flux domain rotation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cryptomus — currently transitioning to a new brand name 'Enigmoss' — has adopted a botnet-like infrastructure that can rapidly swap in a new domain."
+    },
+    {
+     "label": "Source",
+     "value": "Krebs on Security"
+    }
+   ]
+  },
+  {
+   "title": "16. FL Studio tells users 'please update' to fix code execution flaw",
+   "url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Endpoint Vulnerability"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Image-Line issued an urgent security advisory urging FL Studio users to update after discovering a remote code execution vulnerability affecting all versions from FruityLoops 2.7 through 2026.1. Attackers are actively using maliciously crafted .flp project files in the wild to execute code on victim machines."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update FL Studio to the latest patched build immediately and avoid opening untrusted .flp project files."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "NemesIIS / ARTEX AI Follow-up — Secondary coverage of attackers using ARTEX AI for ASP.NET keys. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+  },
+  {
+   "text": "Microsoft ShadowWraith Coverage — Secondary report on Turla's ShadowWraith in-memory C# backdoor. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+  },
+  {
+   "text": "Microsoft IIS Zero-Day Coverage — Secondary report on emergency patches for actively exploited IIS flaws. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222"
+  },
+  {
+   "text": "SANS ISC InfoCON Green — SANS moves InfoCON to Green as NemesIIS reaches steady state. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33616"
+  },
+  {
+   "text": "NemesIIS Key Hunting Surge — Additional coverage on NemesIIS exploitation targeting ASP.NET machine keys. (Dark Reading)",
+   "url": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys"
+  },
+  {
+   "text": "U.S. Gov NemesIIS Exploitation — SOCRadar tracks 150 webshells across 78 organizations from NemesIIS attacks. (SOCRadar)",
+   "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/"
+  },
+  {
+   "text": "Wiz Runtime Sensor for NemesIIS — Vendor post on blocking CVE-2026-142748 exploitation using Wiz sensor. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor"
+  },
+  {
+   "text": "GitHub Bug Bounty Payouts — AI-assisted vulnerability hunting pushes GitHub 2026 bounties near $1M. (SecurityWeek)",
+   "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/"
+  },
+  {
+   "text": "Federal AI Security Memo — Trump memo directs federal agencies to improve security using AI. (CyberScoop)",
+   "url": "https://fedscoop.com/trump-memo-agency-ai-security-threats-si/"
+  },
+  {
+   "text": "CSAI Foundation 2027 Agenda — CSA discusses unauthorized AI agent access incident and 2027 agenda. (Cloud Security Alliance)",
+   "url": "https://cloudsecurityalliance.org/articles/preparing-for-the-fourth-wave-the-csai-foundation-s-2027-agenda-csa"
+  },
+  {
+   "text": "CISA Watchdog Report Coverage — Secondary coverage of DHS OIG report on untested CISA tools. (CyberScoop)",
+   "url": "https://fedscoop.com/cisa-cyber-testing-fail-inspector-general-report/"
+  },
+  {
+   "text": "VMware KB Login Requirement — Broadcom restricts VMware Knowledge Base articles behind entitlement-verified logins. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/"
+  },
+  {
+   "text": "Cryptography Researchers Open Letter — Cryptographers urge OpenAI and Anthropic to ease model usage restrictions. (The Register)",
+   "url": "https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228"
+  },
+  {
+   "text": "Chaos Ransomware Takedown — International police arrest four Chaos ransomware members in second takedown. (Dark Reading)",
+   "url": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4"
+  },
+  {
+   "text": "Chaos Ransomware / BlackSuit Link — German police seize Chaos ransomware sites, confirming link to BlackSuit. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/"
+  },
+  {
+   "text": "Ryanair Third-Party Breach — Breach at payment provider APEXX exposes data of 500,000 Ryanair passengers. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+  },
+  {
+   "text": "NASEM Rejects Cyber Force — Think tank recommends workforce reform over creating a military Cyber Force. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/nasem-report-rejects-idea-cyber-force"
+  },
+  {
+   "text": "US Unemployment System Cyberattacks — Labor Department coordinates with states following cyberattacks on unemployment portals. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+  },
+  {
+   "text": "myQ Revises Camera Terms — myQ walks back ToS demanding irrevocable AI-training rights to user footage. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/myq-revises-terms-of-service-after-seeking-irrevocable-rights-to-users-footage/"
+  },
+  {
+   "text": "Ubuntu USN-9787-1 (GCC) — Ubuntu patches libstdc++ memory handling flaw in GCC. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9787-1"
+  },
+  {
+   "text": "ShinyHunters FBI Breach Scope — Congressman reveals September ShinyHunters FBI breach impacted over 100,000 people. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/11/shinyhunters-fbi-data-raid-affected-100000-people-congressman-reveals/5316143"
+  },
+  {
+   "text": "SecurityWeek News Roundup — Roundup covering Cyber Command hack, passport exposures, and LawfulRAT. (SecurityWeek)",
+   "url": "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/"
+  },
+  {
+   "text": "Senate Cyber Nominees Advance — Senate panel advances CISA and National Cyber Director nominees along party lines. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/key-cyber-nominees-clear-senate-panel"
+  },
+  {
+   "text": "CyberScoop Senate Nominees Report — Secondary coverage of Kirsten Davies and Michael LoSapio committee approval. (CyberScoop)",
+   "url": "https://cyberscoop.com/senate-homeland-security-approves-kirsten-davies-michael-losapio/"
+  },
+  {
+   "text": "Enterprise Mobile Network Security — Opinion on treating telecom and mobile connectivity as critical enterprise infrastructure. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/"
+  },
+  {
+   "text": "Board Recovery Time Metrics — Commentary advising boards to track system recovery times alongside cyber budgets. (SecurityWeek)",
+   "url": "https://www.securityweek.com/your-board-knows-the-cybersecurity-budget-does-it-know-the-recovery-time/"
+  },
+  {
+   "text": "Runa Gift Card Breaches — Wave of cyberattacks on British provider Runa drains consumer gift card balances. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/runa-britain-gift-card-cyberattacks"
+  },
+  {
+   "text": "Wiz Supply Chain Gateway — Product announcement for blocking malicious npm and PyPI packages at install time. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway"
+  },
+  {
+   "text": "VIP Passports Border Flaw — Secondary coverage of Eaton Zveare's immigration portal vulnerability research. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/11/vip-passports-exposed-by-swiss-cheese-border-security/5316083"
+  },
+  {
+   "text": "IBM $30B Quantum Push — IBM expands post-quantum encryption business targeting $30 billion market. (SecurityWeek)",
+   "url": "https://www.securityweek.com/ibm-eyes-30-billion-quantum-business-as-pressure-mounts-to-modernize-encryption/"
+  },
+  {
+   "text": "Distracting Offensive AI with Games — Tracebit research shows honeypot video games stall offensive AI hacking agents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/"
+  },
+  {
+   "text": "Discord Rust Client Rollout — Discord begins replacing Electron app with Rust-based Phoenix client. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/"
+  },
+  {
+   "text": "OpenAI GPT-6.3 Astra Launch — OpenAI releases flagship model GPT-6.3 Astra for complex tasks. (OpenAI News)",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+  },
+  {
+   "text": "Simon Willison on GPT-6.3 Astra — Benchmark analysis and commentary on OpenAI's GPT-6.3 Astra release. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+  },
+  {
+   "text": "Claude Managed Agents on Bedrock — AWS previews Claude Managed Agents for autonomous workflows on Amazon Bedrock. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+  },
+  {
+   "text": "Cloudflare Open-Sources Infire — Cloudflare open-sources its high-performance Rust-based AI inference engine. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+  },
+  {
+   "text": "Thinking Machines Inkling 2 Mini — Thinking Machines Lab releases 26.4B open-weights MoE base model under Apache 2.0. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/"
+  },
+  {
+   "text": "Logitech Harmony Cloud Outage — Multi-day cloud outage leaves Logitech Harmony universal remotes unusable. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/"
+  },
+  {
+   "text": "Dim Software Factories — MIT Technology Review essay on automated software engineering quality. (Artificial intelligence – MIT Technology Review)",
+   "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/"
+  },
+  {
+   "text": "SOCRadar CISO AI Bootcamp — Promotional announcement for SOCRadar's February 2027 CISO AI training cohort. (SOCRadar)",
+   "url": "https://socradar.io/blog/ciso-ai-bootcamp-february-2027-cohort/"
+  },
+  {
+   "text": "SOCRadar Halo Integration — Product update integrating SOCRadar threat alarms with HaloPSA and HaloITSM. (SOCRadar)",
+   "url": "https://socradar.io/blog/socradar-halo-integration/"
+  },
+  {
+   "text": "Hermes Agent Canary Release — Release notes for Hermes Agent v1.0.2 canary desktop build. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261212T065149Z-v1.0.2"
+  },
+  {
+   "text": "Datasette GraphQL & Agent Support — Blog post demonstrating GraphQL query assembly using Datasette Agent. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/"
+  },
+  {
+   "text": "datasette-graphql 3.2a0 Release — Release notes for datasette-graphql 3.2a0 with Datasette Agent integration. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/"
+  },
+  {
+   "text": "Advice for New ML Researchers — Career and public-building playbook from NeurIPS 2026 workshop talk. (Interconnects AI)",
+   "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml"
+  },
+  {
+   "text": "Schneier Friday Squid Blogging — Weekly open security discussion thread featuring Antarctic giant squid photo. (Schneier on Security)",
+   "url": "https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html"
+  },
+  {
+   "text": "Ars Technica AI Reporter Hiring — Job posting for a senior AI reporter at Ars Technica. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/staff/2026/12/ars-is-looking-to-hire-a-senior-ai-reporter-apply-if-thats-you/"
+  },
+  {
+   "text": "USPS Ballot Rejection IG Report — USPS Inspector General validates whistleblower claims regarding mail-in ballot rules. (CyberScoop)",
+   "url": "https://cyberscoop.com/usps-inspector-general-report-mail-in-ballot-rejection-rules/"
+  },
+  {
+   "text": "FCC TV Ownership Cap Repeal — Appeals court denies stay, allowing FCC repeal of TV ownership limits. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/trump-fcc-repeal-of-tv-ownership-cap-to-take-effect-as-court-denies-stay-request/"
+  },
+  {
+   "text": "US Delivery Drone Noise Complaints — FAA data reveals surging noise complaints as retail delivery drones expand. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/rise-of-us-delivery-drones-spurs-record-noise-complaints-diy-flight-trackers/"
+  },
+  {
+   "text": "Healthcare CEO Compensation Report — Report shows top healthcare CEOs averaged $17M compensation in FY2025. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/health/2026/12/report-healthcare-ceos-made-17m-on-average-last-year-a-19-increase/"
+  },
+  {
+   "text": "House Democrats Leadership Analysis — Political commentary on aging leadership within US House committee ranks. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/11/democrats-gerontocracy-aging-leadership/"
+  },
+  {
+   "text": "Voyager 1 Communications Reset — NASA restores Voyager 1 telemetry after power-cycling spacecraft systems. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/"
+  },
+  {
+   "text": "CDC Measles Death Reporting — CDC updates 2026 measles fatality count to include previously omitted state data. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/health/2026/12/cdc-finally-reports-all-measles-deaths-after-rfk-jr-deleted-some-from-data/"
+  },
+  {
+   "text": "Rivian R2 Infotainment Review — Automotive review examining Rivian R2's native infotainment system without CarPlay. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/cars/2026/12/why-i-didnt-miss-carplay-while-driving-the-rivian-r2/"
+  },
+  {
+   "text": "Mosquito Attraction Study — Scientific study examines behavioral and dietary factors increasing mosquito bites. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/culture/2026/12/mosquitoes-seem-to-have-a-taste-for-people-who-party-hard/"
+  },
+  {
+   "text": "Potential Exomoon Discovery — Astronomers report potential evidence of large exomoons in the Orion Nebula. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/we-may-have-spotted-the-first-exomoons/"
+  },
+  {
+   "text": "Ars Technica Rocket Report — Spaceflight roundup covering Starship Flight 16 preparations and Starlink V3. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/space/2026/12/rocket-report-super-heavy-on-the-way-to-florida-lockheed-to-test-kill-vehicle/"
+  }
+ ]
+}
