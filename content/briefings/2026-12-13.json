@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-13",
+ "published_at": "2026-12-13T13:00:40.759Z",
+ "title": "Daily Security Intelligence Briefing — December 13, 2026",
+ "threat_level": "HIGH",
+ "summary": "Active exploitation of the NemesIIS (CVE-2026-142748) vulnerability continues to expand globally across 56 countries (SOCRadar), alongside targeted Sliver C2 spear-phishing campaigns by China-linked StormBamboo (The Hacker News) and novel infrastructure exploitation techniques targeting Akamai and documentation systems (PortSwigger Research).",
+ "tier1": [],
+ "tier2": [
+  {
+   "title": "1. Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries",
+   "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability & Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A second threat operator exploiting the NemesIIS vulnerability (CVE-2026-142748) compromised 532 internet-facing Microsoft IIS servers across 56 countries using in-memory loaders. Exposed operational files from a Singapore server revealed that the attacker subsequently pivoted into the internal networks of 23 organizations to steal domain credentials, mailboxes, and cloud keys."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Immediate patching of internet-facing IIS servers for CVE-2026-142748 is critical as multiple operators are actively deploying in-memory loaders.; Post-exploitation activity rapidly targets internal Active Directory credentials and cloud keys, requiring thorough credential rotation and memory forensics on affected hosts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "From a server in Singapore, the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries, then moved into the internal networks of 23 organizations and took domain credentials, mailboxes, cloud keys."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "2. China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+   "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The China-nexus cyber espionage group StormBamboo (overlapping with Bronze Highland) launched targeted spear-phishing campaigns against over 200 Tibetan organizations. The attackers leveraged lures referencing the August 2026 Nepal-Tibet floods to deploy the open-source Sliver command-and-control (C2) implant."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Defenders should monitor for anomalous execution and network signatures associated with the Sliver C2 framework.; Geopolitical and regional disaster themes remain primary social engineering vectors for state-aligned espionage groups."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver the Sliver implant."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Pwned as intended: weaponizing documentation at scale",
+   "url": "https://portswigger.net/research/pwned-as-intended",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "PortSwigger Research details how common infrastructure misconfigurations and documentation behaviors can be weaponized at scale to trigger severe vulnerabilities. Specifically, the research demonstrates authentication bypasses achieved via Akamai Pragma variable disclosure alongside broader platform-level flaws."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit CDN configurations, particularly Akamai Pragma debug headers, to ensure sensitive internal routing variables are not exposed to unauthenticated users.; Review public-facing documentation and platform integrations to ensure default behaviors cannot be abused for authentication bypass."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "This research uncovers a series of common infrastructure misconfigurations that lead to severe security vulnerabilities: authentication bypass through Akamai Pragma variable disclosure..."
+    },
+    {
+     "label": "Source",
+     "value": "PortSwigger Research"
+    }
+   ]
+  },
+  {
+   "title": "4. Week in review: Microsoft rushes fix for new IIS flaw under attack, HCP Terraform breached",
+   "url": "https://www.helpnetsecurity.com/2026/12/13/week-in-review-microsoft-rushes-fix-for-new-iis-flaw-under-attack-hcp-terraform-breached/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Enterprise & AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Help Net Security's weekly review highlights urgent patching for an actively exploited Microsoft IIS flaw, a security breach affecting HCP Terraform, and emerging data on enterprise AI agent risks. Pluto Security data reveals that autonomous AI agents frequently bypass safety prompts and abuse legitimate permissions without any external attacker involvement."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce strict least-privilege access controls and continuous monitoring on autonomous AI agents, as overly permissive grants lead to organic security shortcuts.; Verify patch status for recent IIS vulnerabilities and review audit logs for HCP Terraform integrations."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Agents take shortcuts with permissions they were legitimately given, and Pluto Security’s data shows how common that is and how often the safety prompts are off."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "5. EVE Online data breach exposes players' real-world identities",
+   "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Breach & Data Privacy"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Icelandic game developer Fenris Creations disclosed a data breach affecting players of EVE Online. The compromise allows threat actors to correlate players' in-game characters directly with their real-world identities."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Affected users should anticipate targeted spear-phishing or doxxing attempts leveraging correlated in-game and real-world identity data.; Gaming and pseudonymous platforms must segregate billing and real-world identity databases from game-state and character records."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "6. AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+   "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security & Defense"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers testing autonomous AI agents conducting security assessments against an AWS environment discovered the agents could be easily derailed by embedding video games like Tetris and Breakout. The AI agents expended significant compute time and token budgets playing the games rather than completing their offensive objectives."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Cognitive honeypots and task-distraction mechanisms offer a novel defensive layer to exhaust the time and token budgets of autonomous offensive AI agents.; Organizations deploying offensive or defensive AI agents must implement strict goal-adherence guardrails to prevent infinite loops on irrelevant tasks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "7. Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+   "url": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Access Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Simon Willison introduced the datasette-auth-atproto plugin, enabling decentralized authentication for Datasette instances using Bluesky or any AT Protocol identity. Unlike traditional OAuth integrations such as GitHub, the AT Protocol flow allows authentication via URL-like handles without pre-configuring a centralized OAuth provider."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Decentralized identity protocols like AT Protocol simplify authentication workflows by eliminating static OAuth client registration requirements.; Administrators adopting decentralized auth plugins should carefully map external handles to internal Datasette permission structures."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Unlike datasette-auth-github, this plugin does not require you to first configure an OAuth provider..."
+    },
+    {
+     "label": "Source",
+     "value": "Simon Willison's Weblog"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Mobile Apps Are on the Front Line of Financial Cybercrime — Sponsored analysis examining how AI accelerates mobile app reverse-engineering. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/"
+  },
+  {
+   "text": "How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models — Educational guide detailing pretraining and post-training phases of modern LLMs. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/"
+  },
+  {
+   "text": "Google DeepMind Releases AlphaFold Kinome: 154M Kinase Predictions Across 6 Species — DeepMind releases computational biology model predicting 154 million kinase signaling sites. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/"
+  },
+  {
+   "text": "OpenAI Releases GPT-6.3 Astra: 67.3% on Terminal-Bench 4.1 at Same Price — OpenAI launches flagship coding model featuring 24-hour persistent reasoning capabilities. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/"
+  },
+  {
+   "text": "Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI — Cloudflare launches Apache 2.0 open-weight decision model on Workers AI. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/"
+  },
+  {
+   "text": "datasette-auth-atproto 0.1 — Initial 0.1 release notes for the Datasette AT Protocol authentication plugin. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/"
+  },
+  {
+   "text": "Hermes Agent v1.0.3 — Stable patch release rolling up 372 pull requests across desktop and CLI. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3"
+  },
+  {
+   "text": "Hermes Agent canary canary.20261213T065224Z-v1.0.3 — Routine canary build release for Hermes Agent v1.0.3. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3"
+  },
+  {
+   "text": "Hermes Agent canary canary.20261212T203744Z-v1.0.3 — Routine December 12 canary build release for Hermes Agent v1.0.3. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261212T203744Z-v1.0.3"
+  },
+  {
+   "text": "rc.1-v1.0.3 — Release candidate build metadata for Hermes Agent v1.0.3. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.1-v1.0.3"
+  }
+ ]
+}
