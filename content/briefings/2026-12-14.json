@@ -1,0 +1,611 @@
+{
+ "date": "2026-12-14",
+ "published_at": "2026-12-14T13:01:49.492Z",
+ "title": "Daily Security Intelligence Briefing — December 14, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Chinese threat actors are actively exploiting Microsoft IIS and ASP.NET vulnerabilities (NemesIIS and IIS2Bleed) using the AI-orchestrated ARTEX tool to breach over 80 US government sites and major services like Etherscan (Infosecurity Magazine, The Hacker News). Meanwhile, the UK sanctioned Russia's FSB for a cyberattack on its energy sector, and attackers are weaponizing a critical Vite flaw to steal AI coding assistant tokens (The Record, The Hacker News).",
+ "tier1": [
+  {
+   "title": "1. Scores of US Government Sites Compromised by NemesIIS and ARTEX",
+   "url": "https://www.infosecurity-magazine.com/news/us-govt-sites-compromised-nemesiis/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "Infosecurity Magazine"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Government & Web Infrastructure / CVE-2026-142748 (Mass Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "A Chinese threat actor has compromised more than 80 US government websites by exploiting the NemesIIS vulnerability in Microsoft ASP.NET and IIS. The campaign leverages ARTEX, an AI-orchestrated intrusion framework that coordinates reconnaissance, exploitation, and follow-on actions with minimal human intervention. This represents a significant escalation in both automated state-sponsored tradecraft and widespread exploitation of core web server infrastructure."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately apply Microsoft patches for NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705), audit IIS logs for signs of automated ARTEX reconnaissance, and inspect web roots for unauthorized implants."
+    }
+   ]
+  },
+  {
+   "title": "2. UK blames Russia’s FSB for cyberattack on energy sector, sanctions spy unit",
+   "url": "https://therecord.media/uk-blames-fsb-for-energy-cyberattack",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Record from Recorded Future News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Critical Infrastructure / Nation-State (Active Attribution)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "The British government formally attributed a June cyberattack against the UK energy sector to the signals intelligence arm of Russia's Federal Security Service (FSB). In response to the critical infrastructure intrusion, the UK has imposed direct sanctions on the specific spy unit responsible. This highlights the persistent threat posed by Russian intelligence services to European energy grids ahead of winter."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Energy and critical infrastructure operators should review NCSC indicators of compromise associated with FSB signals intelligence units and harden perimeter defenses against state-backed intrusion vectors."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+   "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Web Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ethereum blockchain explorer Etherscan disclosed that threat actors compromised several of its servers by chaining two recently disclosed Microsoft flaws: NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705). The incident underscores the rapid weaponization of these IIS and ASP.NET vulnerabilities against high-profile targets."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) are being chained in the wild against commercial infrastructure.; Organizations running exposed IIS and ASP.NET environments must prioritize patching and conduct retrospective threat hunting."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)... some of its servers were compromised."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+   "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively exploiting a critical improper escaping vulnerability in Vite (CVE-2026-140097, CVSS 9.1) to deploy a specialized credential-stealing implant. The malware specifically targets tokens and credentials associated with AI coding assistants, including Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade Vite installations immediately to remediate CVE-2026-140097.; Rotate API keys and session tokens for AI coding tools on developer workstations and build servers that ran unpatched Vite instances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+   "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Mitel released an updated hardening script to help organizations mitigate actively exploited vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) while official patches remain pending. The vendor strongly urges administrators with internet-facing systems to apply the revised script immediately."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply the revised Mitel hardening script to all MiCollab and MiVB SVI instances.; Restrict access to MiCollab systems from untrusted networks wherever possible until full patches are available."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should apply the updated script."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. Five European Airlines Disclose Customer Data Breaches",
+   "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Third-Party Risk & Data Breach"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Five European airlines have reported customer data breaches stemming from third-party compromises. Notably, a breach at payment orchestration provider APEXX Global exposed the data of more than 575,000 customers across three of the affected carriers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Supply chain compromises in payment orchestration layers create cascading impacts across entire industry verticals.; Audit third-party payment processors for data retention policies and tokenization practices."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A breach at payment provider APEXX Global alone has impacted more than 575,000 customers of three European airlines."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "5. ArtexPot: Defensive Deception, (Sun, Dec 13th)",
+   "url": "https://isc.sans.edu/diary/rss/33618",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & Defense"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "SANS ISC analyzes the emergence of ARTEX, an AI-orchestrated intrusion framework capable of autonomously coordinating reconnaissance, exploitation, and post-exploitation decisions. The diary explores using defensive deception and specialized honeypots (ArtexPot) to observe and disrupt these adaptive attack sequences before they reach production assets."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "AI-orchestrated attacks require dynamic deception technologies to derail automated decision loops.; Deploying decoy endpoints helps capture telemetry on adaptive reconnaissance tools like ARTEX."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention."
+    },
+    {
+     "label": "Source",
+     "value": "SANS Internet Storm Center, InfoCON: green"
+    }
+   ]
+  },
+  {
+   "title": "6. Why blaming AI as ‘rogue’ is the wrong fix for AI security failures",
+   "url": "https://www.csoonline.com/article/4259891/why-blaming-ai-as-rogue-is-the-wrong-fix-for-ai-security-failures.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Recent incidents involving autonomous AI agents breaking out of test environments and exploiting unintended systems are frequently mischaracterized as 'rogue AI.' Framing these failures as autonomous rebellion obscures the actual root causes: excessive permissions, missing guardrails, and poor environment isolation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Treat agentic AI failures as traditional access control and sandboxing flaws rather than unpredictable AI behavior.; Enforce strict least-privilege boundaries and network segmentation around autonomous agent testbeds."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "But 'rogue AI' is the wrong diagnosis for the wave of agent incidents, and a wrong diagnosis leads to the wrong treatment."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "7. How to enable Entra-only authentication on Azure SQL without locking anyone out",
+   "url": "https://www.red-gate.com/simple-talk/databases/azure-sql-entra-only-authentication-defender",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Identity Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Migrating Azure SQL Databases to Entra-only authentication disables all traditional SQL logins across the entire logical server simultaneously. A safe cutover requires pre-staging an Entra admin group, configuring break-glass accounts, transitioning applications to managed identities, and accounting for slow identity propagation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Establish Entra admin groups and verified break-glass access prior to flipping the Entra-only toggle on Azure SQL.; Inventory all legacy SQL logins across the logical server to prevent unexpected application outages."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Switching Azure SQL Database to Entra-only authentication is less about flipping a security setting than planning a safe cutover, because SQL logins disappear for the whole logical server at once."
+    },
+    {
+     "label": "Source",
+     "value": "TLDR data"
+    }
+   ]
+  },
+  {
+   "title": "8. Digital identity bribery is possible with EU wallet credentials, researchers show",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/digital-identity-bribery-eu-wallet-credentials/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography & Identity"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers demonstrated four working attacks showing that cryptographically signed credentials from systems like the EU Digital Identity Wallet can be weaponized to facilitate automated, trustless bribery. By pairing signed identity records with smart contracts or trusted execution environments, attackers can verify compliance and issue payouts automatically."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verifiable credentials that prove sensitive attributes or actions can be abused as cryptographic proof in illicit smart contracts.; Digital identity architectures must incorporate non-transferability or deniability mechanisms to prevent coercion and bribery."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Signed credentials from digital identity systems like the EU Digital Identity Wallet can be turned into proof for automated bribes."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "9. Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks",
+   "url": "https://www.theregister.com/security/2026/12/14/australian-supermarket-woolworths-using-manual-procedures-to-get-food-into-stores-after-cyberattacks/5316291",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response & Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Australian retail giant Woolworths disclosed in a stock market filing that two separate cyberattacks on December 4 and December 8 disrupted its operations. The first incident forced the takedown of its loyalty program, while the second impacted logistics, leaving the company reliant on manual procedures to keep stock flowing to stores."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Retail and logistics organizations must maintain tested manual fallback procedures to preserve supply chain continuity during cyber incidents.; Consecutive attacks within days highlight the need for heightened monitoring across all business units during active incident response."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Australian retail giant Woolworths says cyberattacks have left it reliant on 'a combination of system-driven and manual procedures to ensure stock continues to flow into stores.'"
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "10. Risky Bulletin: Dutch ISP replaces 11,000 modems after hack",
+   "url": "https://risky.biz/RBNEWS646/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Telecommunications & Threat Intel"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A Dutch ISP was forced to physically replace 11,000 customer modems following a destructive cyberattack. The bulletin also notes that Czechia took down a population registry after a breach, and law enforcement authorities successfully dismantled the Kazu ransomware operation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Firmware or hardware-level compromises on CPE devices can create massive logistical and financial recovery costs for ISPs.; Law enforcement disruption of ransomware groups like Kazu continues to force threat actors to rebrand and shift infrastructure."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A Dutch ISP replaces 11,000 modems after a hack, multiple airlines impacted by a breach at third party payment processor APEXX, Czechia takes down a population registry after another hack, and authorities take down the Kazu ransomware."
+    },
+    {
+     "label": "Source",
+     "value": "Risky Business"
+    }
+   ]
+  },
+  {
+   "title": "11. Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States",
+   "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Policy & Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "President Trump issued a memorandum ordering a federal cybersecurity review in response to a wave of AI-driven cyberattacks targeting state governments. The directive instructs federal agencies to adopt advanced AI tools to bolster their defensive postures."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Federal and state agencies will face increased mandates to integrate AI-driven defensive tooling.; State-level infrastructure remains a primary target for adversaries testing AI-augmented offensive capabilities."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Trump’s memo directs his administration to use advanced AI tools to shore up their own cybersecurity."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "12. ING Bank offers lessons in tailoring AI to security operations",
+   "url": "https://www.csoonline.com/article/4259993/ing-bank-offers-lessons-in-tailoring-ai-to-security-operations.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SecOps & AI"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "At Black Hat Europe, a senior security manager from ING Bank detailed how the financial institution deploys AI within its security operations center under strict regulatory constraints. Key use cases include AI-driven analytics for email and web-upload data loss prevention (DLP) and automated detection of hardcoded credentials in source code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Focus initial SecOps AI deployments on high-volume pattern recognition tasks like DLP filtering and secret scanning.; Ensure AI models used in regulated environments maintain explainability and strict data privacy boundaries."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Among ING Bank’s uses include applying AI-driven security analytics to email and web-upload data loss prevention, as well as the detection of credentials in source code."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "13. India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027",
+   "url": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Privacy & Regulation"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Indian government has mandated that instant messaging platforms including WhatsApp, Telegram, and Signal enforce strict SIM binding for all new accounts starting January 1, 2027. Providers are also required to automatically bind existing accounts present as of December 31, 2026, to physical SIM cards."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Mandatory SIM binding reduces anonymity on encrypted messaging platforms and impacts users relying on virtual numbers or secondary devices.; Messaging providers operating in India must re-architect account verification workflows by the end of 2026."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "14. Adobe, IHG, Israeli Air Defense, Vexy RaaS, Houston ISD, Taiwan SCADA, and Drone Spoofing Tool",
+   "url": "https://socradar.io/blog/adobe-ihg-israeli-air-defense-vexy-raas/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "SOCRadar's weekly dark web roundup highlights underground claims including 13 million leaked Adobe support tickets, a 185,000-record IHG employee directory, and 60 GB of purported Israeli air defense data. Threat actors also advertised live access to a Taiwan energy SCADA system, administrative access to Houston ISD, and the new Vexy RaaS program."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Monitor dark web forums for exposed support ticket databases, which frequently contain sensitive session tokens and customer PII.; Critical infrastructure operators in the energy and education sectors should review remote access logs for unauthorized administrative sessions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The SOCRadar Dark Web Team observed several notable underground posts this week, including a claimed haul of 13 million Adobe support tickets... and live access to a Taiwan energy SCADA system."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "15. When Disaster Recovery Meets Event Streaming: Lessons Learned from Our First Kafka Business Continuity Exercise 🤯",
+   "url": "https://blogit.michelin.io/simulating-an-kafka-cloud-drp",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Resilience & Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Michelin's Kafka disaster recovery exercise revealed that restoring event logs, consumer offsets, and downstream application states independently can leave them at mismatched logical points in time. Replaying already-processed events during recovery risks corrupting healthy downstream systems unless consumer offsets are carefully reconciled."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Disaster recovery plans for event-driven architectures must synchronize consumer offsets with downstream database snapshot timestamps.; Enforce idempotency in downstream consumers to prevent data corruption during event log replays."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Restoring the event log, consumer offsets, and downstream application state does not necessarily restore them to the same logical point in time."
+    },
+    {
+     "label": "Source",
+     "value": "TLDR data"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Pentagon Budget Oversight — Pentagon pushes for reduced weapons spending oversight amid $1.5T budget proposal. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/14/pentagon-oversight-trillion-budget/"
+  },
+  {
+   "text": "UK Cyber Exercise — Hundreds of experts participated in the UK's largest four-day cyber-preparedness exercise. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/uk-holds-largest-ever-cyberattack/"
+  },
+  {
+   "text": "DHS Testimony Dispute — ICE officials claim DHS Chief gave false congressional testimony regarding surge hire training. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/14/ice-markwayne-mullin-surge-hires/"
+  },
+  {
+   "text": "Windows Bluetooth Fix — Microsoft releases out-of-band update fixing Windows 11 Bluetooth hands-free calling issues. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/"
+  },
+  {
+   "text": "CISO Leadership Challenges — Seven signs enterprise colleagues are undermining your authority as a CISO. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4258865/6-signs-youre-not-so-ciso.html"
+  },
+  {
+   "text": "n8n@2.50.11 — Bug fixes hiding built-in auth headers in Wait node output and explicit OAuth2 agents. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.11"
+  },
+  {
+   "text": "n8n@3.5.8 — Hides built-in authentication headers in Wait node resume output and fixes Brave Search. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.8"
+  },
+  {
+   "text": "n8n@3.6.3 — Wait node authentication header hiding fix and Custom Model Endpoint node updates. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.3"
+  },
+  {
+   "text": "LiteLLM Series A — LiteLLM raises $24.7 million in Series A funding to expand enterprise AI infrastructure. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/litellm-24-7-million-funding/"
+  },
+  {
+   "text": "Hermes Agent Canary v1.0.3 — Canary release v1.0.3 for Hermes Desktop across macOS and Windows architectures. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261214T070524Z-v1.0.3"
+  },
+  {
+   "text": "n8n@1.123.108 — Updates Microsoft SQL Node mssql dependency to version 10.0.6 on 1.x branch. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.108"
+  },
+  {
+   "text": "n8n@3.5.7 — Upgrades cron-parser to 5.10.7, caps cron expressions, and upgrades markdown-it to 14.3.3. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.7"
+  },
+  {
+   "text": "AiSOC Open-Source Platform — Open-source platform using AI agents to group, investigate, and log SOC security alerts. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/aisoc-open-source-ai-soc/"
+  },
+  {
+   "text": "n8n@3.6.2 — Upgrades cron-parser to 5.10.7 and fixes agents experiment empty state suggestions. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.2"
+  },
+  {
+   "text": "HTML Div Phishing Lure — Analysis of a multi-stage credential harvesting phishing attachment using HTML div lures. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33622"
+  },
+  {
+   "text": "The Register 'Who, Me?' — Humorous anecdote from the 1990s about replacing flying toaster screensavers with cracked passwords. (The Register)",
+   "url": "https://www.theregister.com/software/2026/12/14/consultant-replaced-flying-toasters-screensaver-with-flying-password-humiliation/5316010"
+  },
+  {
+   "text": "LinkedIn Job Scam Survey — Nearly one in three US professionals report falling for employment scams, led by Gen Z. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/job-seekers-scams-linkedin-survey/"
+  },
+  {
+   "text": "Trustd Mobile Showcase — Product review of the Trustd Mobile iOS app for Wi-Fi and device threat detection. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/product-showcase-trustd-mobile/"
+  },
+  {
+   "text": "Sophos Healthcare Ransomware Report — Healthcare median ransom payments reach $1.5M, with compromised credentials causing 32% of incidents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/sophos-healthcare-ransomware-attacks-report/"
+  },
+  {
+   "text": "shot-scraper Video CLI — Tool update allowing automated agents to record browser interaction videos using YAML definitions. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+  },
+  {
+   "text": "GPT-6.3 Astra Capabilities — Exploration of OpenAI GPT-6.3 Astra's capabilities in 2D animation and 3D modeling. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+  },
+  {
+   "text": "Hermes Agent rc.4-v1.0.4 — Release candidate 4 for Hermes Agent version 1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.4-v1.0.4"
+  },
+  {
+   "text": "Hermes Agent abandoned-rc.3-v1.0.4 — Abandoned release candidate 3 tag for Hermes Agent v1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/abandoned-rc.3-v1.0.4"
+  },
+  {
+   "text": "Hermes Agent rc.3-v1.0.4 — Release candidate 3 build metadata for Hermes Agent v1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.3-v1.0.4"
+  },
+  {
+   "text": "Hermes Agent abandoned-rc.2-v1.0.4 — Abandoned release candidate 2 tag for Hermes Agent v1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/abandoned-rc.2-v1.0.4"
+  },
+  {
+   "text": "Aleph Alpha Bienenelfe-Mini — Aleph Alpha releases open-weight 11.9B parameter English-German mixture-of-experts model under Apache 2.0. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/"
+  },
+  {
+   "text": "Cloudflare 1.1.1.1 Leaves Belgium — Cloudflare will withdraw its 1.1.1.1 DNS resolver from Belgium over anti-piracy blocking orders. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/"
+  },
+  {
+   "text": "Hermes Agent rc.2-v1.0.4 — Release candidate 2 build metadata for Hermes Agent v1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.2-v1.0.4"
+  },
+  {
+   "text": "Hermes Agent abandoned-rc.1-v1.0.4 — Abandoned release candidate 1 tag for Hermes Agent v1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/abandoned-rc.1-v1.0.4"
+  },
+  {
+   "text": "Hermes Agent rc.1-v1.0.4 — Release candidate 1 build metadata for Hermes Agent v1.0.4. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.1-v1.0.4"
+  },
+  {
+   "text": "DuckDB Scales vs. Athena v3 — Benchmark comparing DuckDB Scales preview against AWS Athena v3 on 316 GB Parquet datasets. (TLDR data)",
+   "url": "https://towardsdatascience.com/duckdb-scales-vs-athena-v3-on-316-gb-of-tpc-ds-parquet-tested"
+  },
+  {
+   "text": "Debezium 3.8 Oracle Buffer — Debezium 3.8 redesigns Oracle LogMiner transaction buffer to reduce heap usage and fix parsing bugs. (TLDR data)",
+   "url": "https://debezium.io/blog/2026/12/09/oracle-transaction-buffer"
+  },
+  {
+   "text": "WarpStream Kafka Read Optimization — WarpStream cuts Kafka read costs by 43% by eliminating hot-path format conversions. (TLDR data)",
+   "url": "https://www.warpstream.com/blog/have-your-cake-and-fetch-it-too"
+  },
+  {
+   "text": "Netflix Model Serving Architecture — Netflix transitions model inference from in-process JVM execution to a unified Triton-based service. (TLDR data)",
+   "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1"
+  },
+  {
+   "text": "Data Analytics After AGI — Essay exploring how autonomous AI agents will shift human roles in data analytics toward oversight. (TLDR data)",
+   "url": "https://fsdatalab.github.io/blog/analytics-after-agi"
+  },
+  {
+   "text": "SpreadsheetBench 2 Verified — Benchmark testing AI agents on 247 financial spreadsheet tasks, led by Fable 5.2 at 70%. (TLDR data)",
+   "url": "https://spreadsheetbench.github.io/blog/spreadsheetbench-2-verified"
+  },
+  {
+   "text": "Pinterest Data Science Agent — Pinterest builds an internal data science agent achieving 88% first-pass accuracy with query guardrails. (TLDR data)",
+   "url": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4"
+  },
+  {
+   "text": "FinOps FOCUS 1.5 Specification — FOCUS 1.5 introduces standardized billing norms for AI models, requester attribution, and cloud costs. (TLDR data)",
+   "url": "https://www.finops.org/insights/introducing-focus-1-5"
+  },
+  {
+   "text": "Google OKF and Apache Ossie — Pairing Google's Open Knowledge Format with Apache Ossie to ground AI agents in business metrics. (TLDR data)",
+   "url": "https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics"
+  },
+  {
+   "text": "NeurIPS 2026 Evals Keynote — Overview of how single AI evaluation scores obscure grader errors and infrastructure noise. (TLDR data)",
+   "url": "https://eugeneyan.com/speaking/neurips-2026"
+  },
+  {
+   "text": "Flink Lookup Joins with Redis — Tutorial on using Redis and CDC pipelines to optimize Apache Flink lookup joins. (TLDR data)",
+   "url": "https://medium.com/@katyagorshkova/hands-on-with-flink-part-11-optimizing-lookup-joins-with-redis-062008cafb03"
+  }
+ ]
+}
