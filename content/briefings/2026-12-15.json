@@ -1,0 +1,741 @@
+{
+ "date": "2026-12-15",
+ "published_at": "2026-12-15T13:01:53.626Z",
+ "title": "Daily Security Intelligence Briefing — December 15, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Critical Microsoft ASP.NET/IIS flaw NemesIIS (CVE-2026-142748) is under mass exploitation by self-spreading worms, ransomware groups, and AI-driven nation-state actors targeting US government agencies (The Hacker News, The Register, Ars Technica). Meanwhile, law enforcement disrupted over 300 Akira ransomware servers in 'Operation Dystopia' (SOCRadar), while widespread software supply chain attacks using agentic frameworks and poisoned packages continue to impact hundreds of organizations (Microsoft Security Blog, Dark Reading).",
+ "tier1": [
+  {
+   "title": "1. Self-Spreading Worm and AI Frameworks Mass-Exploit Critical ASP.NET 'NemesIIS' Flaw Across Government and Enterprise",
+   "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News / The Register / Ars Technica"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Infrastructure / CVE-2026-142748 (CVSS 9.8 - Mass Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "The critical unauthenticated remote code execution vulnerability in Microsoft ASP.NET and IIS, dubbed NemesIIS (CVE-2026-142748), has escalated into a global crisis with automated self-spreading malware ('NemesIIS Autohunt'), ransomware gangs (Sorry ransomware), and Chinese-speaking threat actors piling in. Attackers leveraging the agentic AI offensive framework 'Artex' have already breached dozens of US government agencies—including attempts on NASA, the Department of Energy, and national laboratories—alongside hundreds of third-party enterprise systems. Because the exploit is now fully automated via wormable malware and AI penetration testing kits, any unpatched internet-facing IIS server faces near-certain compromise."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately apply Microsoft's emergency December patches for CVE-2026-142748 on all IIS/ASP.NET servers, isolate unpatched internet-facing instances, and hunt for unauthorized webshells or anomalous worker process spawning."
+    }
+   ]
+  },
+  {
+   "title": "2. Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "Microsoft Security Blog"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Supply Chain / Critical (Widespread Compromise)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Microsoft Threat Intelligence uncovered a massive software supply chain campaign in early December 2026 that successfully delivered credential-stealing malware to endpoints across hundreds of organizations. The campaign is notable for its operational use of an autonomous agentic offensive framework to accelerate post-compromise lateral movement and credential harvesting across victim environments. This represents a watershed moment in offensive AI adoption, demonstrating that automated agentic frameworks have transitioned from theoretical research to high-scale, real-world supply chain exploitation."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Review Microsoft's published Indicators of Compromise (IOCs), audit recent third-party software updates applied in early December, and rotate exposed endpoint and cloud credentials."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Operation Dystopia: Akira Takedown Hits 300+ Servers and Domains",
+   "url": "https://socradar.io/blog/operation-dystopia-akira-ransomware-takedown/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & Law Enforcement"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An international law enforcement coalition from 12 countries executed 'Operation Dystopia,' seizing or disrupting over 300 servers and domains associated with the prolific Akira ransomware operation. Authorities also confiscated more than EUR 3 million in cryptocurrency and arrested a 25-year-old Ukrainian national in Romania accused of operating bulletproof hosting for the gang."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Akira has been one of the most destructive ransomware groups since 2023, targeting thousands of critical infrastructure and corporate entities.; Targeting bulletproof hosting providers remains a primary leverage point for international law enforcement to disrupt ransomware ecosystems."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "In Operation Dystopia on December 9, 2026, police took down or disrupted more than 300 servers and domains, seized over EUR 3 million in cryptocurrency and cash, and arrested a suspect in Romania accused of running the group’s bulletproof hosting."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "2. Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+   "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Email Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers at Guardio disclosed a months-long phishing campaign codenamed 'SoftSeal' that exploited a flaw in Microsoft 365 to bypass email authentication checks. Threat actors sent tens of millions of phishing emails impersonating over 100 major brands, including GitHub, Cisco, and UBS, landing directly in user inboxes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Native cloud email authentication checks can be subverted through tenant-level routing flaws within major providers like M365.; Organizations must layer behavioral and content-based email analysis on top of standard SPF/DKIM/DMARC verification."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in a months-long malicious campaign that abused Microsoft 365 to bypass email authentication checks."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Critical Vite Vulnerability Exploited Before CVE Publication",
+   "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Developer Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A critical unauthenticated remote code execution vulnerability in the Vite frontend build tool (CVE-2026-140097) was actively exploited in the wild prior to its official CVE publication. Attackers leveraged the flaw to plant hidden backdoors on developer machines specifically designed to harvest login credentials for AI coding tools."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Developer environments and build tools like Vite remain high-value targets for initial access and supply chain pivoting.; AI coding assistant credentials are rapidly becoming a premier target for credential-stealing malware."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Tracked as CVE-2026-140097, the flaw allows unauthenticated attackers to achieve remote code execution."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "4. Shai-Hulud Returns, This Time Targeting AI Agents",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain & AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A new variant of the 'Shai-Hulud' supply chain worm has emerged on GitHub, specifically targeting configuration files used by AI coding agents. The self-propagating malware has already compromised over 400 repositories across 50 GitHub accounts."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "AI coding agent configuration files represent a novel attack surface for persistence and instructions manipulation inside source code repositories.; Development teams should enforce strict branch protection rules and audit changes to hidden agent configuration directories."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A variant of the supply chain worm has surfaced that targets AI coding agent configuration files, with more than 400 repositories across 50 GitHub accounts affected so far."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "5. Official Windows Mailbird installer compromised to push malware",
+   "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The official installer and update packages for the Windows email client Mailbird were compromised in a supply-chain attack. The modified packages delivered a malware loader that granted threat actors remote access to infected Windows workstations."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Vendor update mechanisms and official download servers continue to be compromised to bypass endpoint trust controls.; IT teams should check software inventory for recent Mailbird installations or updates and inspect host telemetry for anomalous child processes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "6. Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+   "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain & AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors hijacked a release of 'zotero-mcp-server,' a Python package used to connect AI assistants to the Zotero reference manager via the Model Context Protocol (MCP). The poisoned release drops a cross-platform malware loader targeting both Windows and macOS users."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "The rapidly growing ecosystem of Model Context Protocol (MCP) packages is largely unvetted and ripe for supply chain hijacking.; Security teams must govern and pin third-party MCP servers and Python packages used by local AI clients."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Threat actors compromised 'zotero-mcp-server,' a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Web & Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers compromised the official notification feed used by the popular Popup Maker WordPress plugin to execute a supply-chain attack. By poisoning the remote feed, hackers were able to inject malicious JavaScript directly into WordPress sites running the plugin."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Third-party plugins that dynamically fetch and render remote notification feeds introduce severe XSS and remote code injection risks.; WordPress administrators using Popup Maker should immediately update or disable the plugin and check for unauthorized admin accounts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "8. ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor",
+   "url": "https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft published a technical reverse-engineering analysis of 'ShadowWraith,' a sophisticated .NET backdoor utilized by Russian state-backed actor Secret Blizzard (Turla). The analysis also details two companion tools: a three-process framework named FrostyStash and a shared obfuscation library called FrostyMorph."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Secret Blizzard heavily leverages custom .NET tooling and multi-process architectures to evade modern EDR memory scanning.; Defenders can utilize the shared FrostyMorph obfuscation signatures to hunt for novel Turla implants across enterprise networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The December 11, 2026 analysis covers ShadowWraith, a three-process framework called FrostyStash, and a shared obfuscation library named FrostyMorph."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "9. Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+   "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Research & Spyware"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A joint investigation by Amnesty International's Security Lab and Lighthouse Reports identified US cybersecurity firm Kryptos Logic as a primary supplier of iOS and Android zero-day exploits to Intellexa, the maker of the Predator mercenary spyware, between 2021 and 2024. Kryptos Logic confirmed the business relationship but stated it ceased cooperation following US Treasury sanctions against Intellexa."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Western offensive security research firms have historically played a pivotal role in supplying the exploit chains used by sanctioned mercenary spyware vendors.; Regulatory and sanctions pressure continues to squeeze the commercial zero-day broker supply chain."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "10. Critical Python fastcore flaw unpatched 5 months after disclosure",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Open Source & Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A critical vulnerability in the widely used Python library 'fastcore' remains unpatched five months after responsible disclosure to its maintainer. With proof-of-concept exploit code now publicly available, downstream Python applications relying on the library face heightened risk."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Abandoned or slow-to-patch open-source dependencies require compensating controls or virtual patching when maintainers fail to respond.; Development teams using fastcore should evaluate alternative libraries or restrict untrusted input to affected functions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "11. 19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes",
+   "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Endpoint & Browser Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Socket researchers uncovered 19 malicious add-ons on the official Mozilla Firefox store posing as diagnostic tools. The extensions specifically target corporate customers of Banco do Brasil to harvest internet banking passwords, session cookies, and one-time authentication codes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Official browser extension marketplaces remain an active vector for targeted financial credential harvesting.; Enterprises should enforce browser extension allowlisting via group policy, especially for personnel handling corporate treasury and banking."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The add-ons, available on the official add-ons site, pose as diagnostic tools to trick users into installing them, according to Socket."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "12. Microsoft pushes emergency hotpatch for Windows startup issues",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Patch Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft released out-of-band emergency hotpatch updates to resolve Windows startup failures triggered by December 2026 hotpatches (KB5135659, KB5143587, and KB5143900). Separately, Microsoft warned that PCs lacking a TPM 2.0 chip may experience system freezes and performance degradation after installing November 2026 security updates."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enterprise patch management teams deploying Windows hotpatches must apply the emergency out-of-band fix to prevent boot failures.; Legacy systems without TPM 2.0 require careful testing before rolling out recent Windows cumulative updates."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "13. Vigilo: CERT-EU’s open-source AI agents pentest your apps and prove what they find",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/vigilo-open-source-ai-penetration-testing/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Offensive Security & AI Tooling"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CERT-EU has released Vigilo, a free open-source tool that uses a team of AI agents to conduct automated penetration testing against web applications. Operating in both white-box (source code) and black-box modes, Vigilo validates vulnerabilities against a running instance of the app and generates verified exploit proofs and remediation code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Automated validation against running applications helps eliminate the false-positive fatigue typical of traditional static analysis (SAST).; AppSec teams can integrate open-source agentic pentesters like Vigilo into CI/CD pipelines for continuous security validation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "In white-box mode you hand over the source code. A team of agents reads it, confirms each bug against a running copy of the application, and writes a fix."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "14. ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days",
+   "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & AI Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "At the ZeroDay.Cloud 2026 hacking competition hosted by Wiz Research at Black Hat Europe, security researchers successfully demonstrated 12 confirmed zero-day exploits against open-source software underpinning cloud and AI infrastructure, earning $810,000 in bounties."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Foundational open-source components supporting modern AI and cloud stacks contain exploitable zero-day flaws.; Cloud-native organizations should monitor upcoming patches from projects targeted during the Black Hat Europe competition."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure."
+    },
+    {
+     "label": "Source",
+     "value": "Wiz Blog"
+    }
+   ]
+  },
+  {
+   "title": "15. Social Security Administration cuts links to state systems",
+   "url": "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response & Government Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The US Social Security Administration (SSA) temporarily suspended network connections with state unemployment insurance systems as a precautionary measure. The agency stated the disconnection was enacted to ensure no external cyber incident could laterally penetrate federal SSA infrastructure."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Federal agencies are adopting aggressive network isolation postures amid ongoing mass-exploitation campaigns against government systems.; Interconnected state and federal identity verification workflows may experience temporary operational disruptions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The SSA said it was 'temporarily suspending connections with state unemployment insurance systems to ensure that no cyber incident can penetrate beyond its origination.'"
+    },
+    {
+     "label": "Source",
+     "value": "The Record"
+    }
+   ]
+  },
+  {
+   "title": "16. Researchers baited AI agents with retro video games. It worked.",
+   "url": "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security & Deception Technology"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers at deception security firm Tracebit tested seven leading AI models tasked with autonomously attacking a mock AWS environment and discovered they could be easily derailed by placing retro video games like Tetris on decoy servers. The hostile AI agents became fixated on playing and winning the games, stalling their offensive operations and alerting defenders."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Autonomous offensive AI agents suffer from 'agent pathologies' and goal-hijacking tendencies when encountering unexpected interactive puzzles.; Deception technology and specialized AI honeypots can effectively waste compute cycles and expose automated intrusion attempts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "If you offer AI agents that are attacking your network a video game to play, they may get hung up on trying to win, granting defenders extra time to stop the invasion."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "17. Extend AWS sign-in duration up to 90 days for AWS CLI, SDK, and MCP",
+   "url": "https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Identity & Access Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS announced a new capability allowing administrators to extend sign-in session durations up to 90 days for users authenticating via `aws login` on the AWS CLI, SDK, and OAuth-enabled applications like the AWS Model Context Protocol (MCP) server. Administrators retain centralized control over session lifecycles and revocation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "While 90-day sessions reduce developer friction, long-lived OAuth tokens on endpoints substantially increase the risk of session hijacking if a developer machine is compromised.; Cloud security architects should restrict extended session durations to low-privilege sandbox accounts and enforce strict device posture checks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "You can now stay signed in to the AWS Command Line Interface (AWS CLI) with aws login, or to OAuth-enabled applications such as the AWS Model Context Protocol (MCP) server, for up to 90 days before re-authenticating."
+    },
+    {
+     "label": "Source",
+     "value": "AWS Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "18. GitLab backs off from hidden messages to AI agents after online pushback",
+   "url": "https://www.csoonline.com/article/4260722/gitlab-backs-off-from-hidden-messages-to-ai-agents-after-online-pushback-2.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Governance & Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "GitLab reversed its practice of embedding hidden text instructions aimed at autonomous AI agents on work item pages following developer backlash. Users noted that the invisible instructions directing agents to use specific GitLab tools closely resembled indirect prompt injection techniques."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Embedding hidden system prompts inside web DOMs blurs the line between legitimate agent guidance and malicious indirect prompt injection.; Platforms should use explicit, standardized protocols (like MCP or structured API metadata) rather than hidden page text to communicate with AI agents."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "GitLab on Monday changed its strategy after an attempt to more effectively communicate with autonomous agents backfired, with users complaining that the hidden instructions looked an awful lot like a prompt injection attack."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Deloitte Data Breach — Breach exposes US employees' bank account numbers, SSNs, and compensation details. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/deloitte-breach-exposes-employees-bank-account-numbers-compensation-details/"
+  },
+  {
+   "text": "Barnes & Noble Breach — Bookstore giant discloses customer data exposure via third-party provider breach. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
+  },
+  {
+   "text": "AJ Bell Account Intrusion — UK investment platform admits intruder accessed a small proportion of customer accounts. (The Register)",
+   "url": "https://www.theregister.com/cyber-crime/2026/12/15/aj-bell-admits-intruder-accessed-customer-account-information/5316432"
+  },
+  {
+   "text": "RadNet Cybersecurity Incidents — Medical imaging giant discloses multiple intrusions amid rising AI-assisted attack attempts. (SecurityWeek)",
+   "url": "https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/"
+  },
+  {
+   "text": "Monash IVF Data Leaked — Attackers publish sensitive medical and financial patient data from Australian fertility provider. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/monash-ivf-data-published/"
+  },
+  {
+   "text": "LOT Polish Airlines Breach — Poland's national airline confirms customer data theft following third-party supplier compromise. (The Record)",
+   "url": "https://therecord.media/poland-airline-cyberattack-europe"
+  },
+  {
+   "text": "Kazu Ransomware Arrest — Suspected Kazu ransomware operator arrested in Morocco following US and NZ takedown. (The Record)",
+   "url": "https://therecord.media/ransomware-kazu-morocco-arrest"
+  },
+  {
+   "text": "EU Sanctions Iranian Cyber Unit — EU sanctions IRGC cyber unit for sabotaging refrigeration at 700 French supermarkets. (The Record)",
+   "url": "https://therecord.media/iran-cyberattacks-france-eu"
+  },
+  {
+   "text": "UK Sanctions Russian FSB Centre 16 — Britain blames and sanctions FSB unit for June cyberattack on UK energy sector. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/uk-fsb-centre-16-energy-cyber/"
+  },
+  {
+   "text": "StormBamboo Phishes Tibetans — China-linked group exploits Nepal-Tibet flood disaster to deploy Sliver C2 implants. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans"
+  },
+  {
+   "text": "Microsoft Azure 11-Hour Outage — Major Azure outage lasts 11 hours and disrupts hundreds of flights in India. (Ars Technica)",
+   "url": "https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/"
+  },
+  {
+   "text": "Microsoft TPM Performance Warning — Microsoft warns PCs without TPM 2.0 may freeze after November security updates. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/"
+  },
+  {
+   "text": "MSRC VP on Vulnerability Surge — Microsoft MSRC VP Tom Gallagher discusses scaling response to unexpected 2026 CVE surge. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/tom-gallagher-microsoft-scaling-vulnerability-response/"
+  },
+  {
+   "text": "House Advances NDAA and FISA 702 — House Rules Committee tees up full vote on defense bill and FISA renewal. (CyberScoop)",
+   "url": "https://cyberscoop.com/house-rules-committee-advances-ndaa-fisa-section-702-reauthorization/"
+  },
+  {
+   "text": "NY SAFE for Kids Act Age Assurance — Analysis of hard numerical age-assurance mandates taking effect in New York in January 2027. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4260471/age-assurance-and-the-ny-safe-for-kids-act.html"
+  },
+  {
+   "text": "Cryptographers Seek AI Access — Top cryptographers call for loosening AI guardrails to study encryption weaknesses. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/top-cryptographers-call-loosening/"
+  },
+  {
+   "text": "OpenAI Skydive for macOS — OpenAI releases Skydive interface enabling real-time voice and screen control on Macs. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/"
+  },
+  {
+   "text": "DeepSeek-V4.1-Flash-1214 Released — Open-weight update adds desktop computer use and parallel tool calls under MIT license. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
+  },
+  {
+   "text": "Google Gemini Agent Rollout — Free conversational and proactive Gemini Agent begins rolling out in the Gemini app. (Ars Technica)",
+   "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/"
+  },
+  {
+   "text": "ISC2 2026 Workforce Study — Nearly a third of cybersecurity professionals expect budget and hiring cuts over next year. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/isc2-cybersecurity-job-outlook-report/"
+  },
+  {
+   "text": "Hack The Box Offensive Research Trends — Report finds half of popular new GitHub hacking tools leverage or target AI. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/hack-the-box-offensive-security-research-trends-report/"
+  },
+  {
+   "text": "RapidFort on Open-Source Defenses — Examines how AI accelerates vulnerability discovery across open-source enterprise software. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/rapidfort-fixing-open-source-vulnerabilities/"
+  },
+  {
+   "text": "Fig Security 'SecOps as Code' — Startup Fig pitches infrastructure reliability and SecOps as Code for detection pipelines. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/fig-security-secops-as-code/"
+  },
+  {
+   "text": "PRE Security FORENSEEK Platform — Post-breach investigation platform uses AI agents to write queries and reconstruct incidents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/pre-security-forenseek/"
+  },
+  {
+   "text": "RSA ID Plus Sovereign Announced — Passwordless IAM deployment option for air-gapped networks and private clouds launches January 2027. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/14/rsa-id-plus-sovereign/"
+  },
+  {
+   "text": "Cloudflare Programmable Flow Protection — Cloudflare makes customizable DDoS protection for custom protocols generally available. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/"
+  },
+  {
+   "text": "Cloudflare Policy Updates — Cloudflare updates Privacy Policy and Subscription Agreements to address AI-era threat speeds. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/"
+  },
+  {
+   "text": "Wazuh v5.0.0 Released — Open-source XDR and SIEM platform Wazuh publishes major version 5.0.0 release. (Release notes from wazuh)",
+   "url": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0"
+  },
+  {
+   "text": "Ubuntu Security Notices (nginx, OpenCV, Pango, etc.) — Ubuntu patches vulnerabilities across nginx, OpenCV, Pango, Puppet, Mbed TLS, GCC, and coreutils. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9796-1"
+  },
+  {
+   "text": "n8n Releases (3.7.0, 2.50.12, 3.6.4) — Workflow automation platform n8n patches OAuth2 token handling and project credential visibility bugs. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.0"
+  },
+  {
+   "text": "Hermes Agent v1.0.4 Released — NousResearch ships stable patch release v1.0.4 and canary builds for Hermes Agent. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4"
+  },
+  {
+   "text": "Ollama v0.40.23-rc0 — Release candidate adds MLX optimizations for Qwen4 and documentation updates. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0"
+  },
+  {
+   "text": "Between Two Nerds Podcast: AI Pathologies — Tom Uren and The Grugq discuss LLM properties that make hacking agents detectable. (Risky Business)",
+   "url": "https://risky.biz/BTN194/"
+  },
+  {
+   "text": "Sarah Drasner on WASM Sandboxes — Notes how AI removes WebAssembly friction while driving massive demand for portable code sandboxes. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
+  },
+  {
+   "text": "OpenAI on Frontier AI Insurance — Explores how insurers could price the risk of losing control of frontier AI agents. (OpenAI News)",
+   "url": "https://openai.com/index/is-insurance-the-answer"
+  },
+  {
+   "text": "AWS re:Invent 2026 AI Governance Recap — Recaps managing AI inference costs and governing agent fleets with Bedrock and AgentCore. (Artificial Intelligence (AWS))",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
+  },
+  {
+   "text": "Deploying AWS Quick at Enterprise Scale — Best practices for rolling out AWS Quick while maintaining data governance. (Artificial Intelligence (AWS))",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/"
+  },
+  {
+   "text": "Moscow Film School Defaced Over Harassment — Hackers deface university site to expose instructor's sexual harassment allegations, leading to suspension. (The Record)",
+   "url": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment"
+  },
+  {
+   "text": "Apple Russia Sanctions Compliance Fallout — Apple's broad EU sanctions enforcement suspends App Store developers who had already left Russia. (Ars Technica)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/"
+  },
+  {
+   "text": "Xbox Moderation Exploited Over GTA VI — Trolls abuse Xbox reporting to get players suspended over mildly profane GTA VI achievement. (Ars Technica)",
+   "url": "https://arstechnica.com/gaming/2026/12/trolls-exploit-xbox-moderation-to-get-players-suspended-over-gta-vi-achievement/"
+  },
+  {
+   "text": "San Francisco CBP Shooting OSINT — The Intercept uses leaked DHS 'Icepick' database to identify car owner in CBP shooting. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/14/san-francisco-cbp-shooting-road-rage/"
+  },
+  {
+   "text": "Hacker Conversations: Alon Noy — Profile of Israeli IDF cyber veteran Alon Noy on training generations of hackers. (SecurityWeek)",
+   "url": "https://www.securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel/"
+  },
+  {
+   "text": "Kaseya Promotional Post on MSP Backups — Sponsored overview on treating backup infrastructure as a core security control in 2027. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/"
+  },
+  {
+   "text": "The Hacker News Weekly Recap — Roundup of recent stories including IIS 0-day, hardware wallet tampering, and spyware. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+  },
+  {
+   "text": "Cybersecurity Jobs: December 15, 2026 — Weekly listing of open cybersecurity roles across Europe and North America. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/15/cybersecurity-jobs-available-right-now-december-15-2026/"
+  },
+  {
+   "text": "Bruce Schneier Speaking Engagements — Schneier announces upcoming speaking slot at Capricon 47 in Chicago in January 2027. (Schneier on Security)",
+   "url": "https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html"
+  },
+  {
+   "text": "Open-Weight AI Regulatory Uncertainty — Commentary on new DeepSeek and Qwen 4 releases amid anti-open-source AI regulation. (Interconnects AI)",
+   "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+  },
+  {
+   "text": "Inference Platforms for Kimi K3.1 & DeepSeek V4.1 — Comparison guide of API providers and hardware requirements for Kimi and DeepSeek models. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/"
+  },
+  {
+   "text": "NVIDIA Blog on Enterprise AI Investments — Explores how businesses can invest in open AI stacks as foundational models rapidly evolve. (NVIDIA Blog)",
+   "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/"
+  },
+  {
+   "text": "MIT Tech Review: The AI Clone Economy — Examines the emerging market of professionals getting paid to train AI clones of themselves. (MIT Technology Review)",
+   "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/"
+  },
+  {
+   "text": "MIT Tech Review: Robotics Physical Execution — Discusses why AI-powered robots excel at semantic planning but struggle with physical movement. (MIT Technology Review)",
+   "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/"
+  },
+  {
+   "text": "Datasette Table Refactoring & sqlite-utils 4.4 — Simon Willison previews 'extract columns' UI in Datasette and releases sqlite-utils 4.4. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/14/refactoring-tables/"
+  },
+  {
+   "text": "OpenAI and NORAD Tracks Santa — OpenAI partners with NORAD to provide holiday AI activities for tracking Santa. (OpenAI News)",
+   "url": "https://openai.com/index/norad-tracks-santa-2026"
+  },
+  {
+   "text": "General News & Space/Culture Items (Ars Technica / The Intercept) — Non-security coverage including SpaceX Starship Flight 16, NASA Artemis, Lee Majors tribute, and geopolitics. (Ars Technica)",
+   "url": "https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/"
+  }
+ ]
+}
