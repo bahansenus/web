@@ -1,0 +1,737 @@
+{
+ "date": "2026-12-17",
+ "published_at": "2026-12-17T13:02:15.442Z",
+ "title": "Daily Security Intelligence Briefing — December 17, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "AI-accelerated exploitation of the critical NemesIIS flaw is driving sub-minute ransomware deployments and a confirmed breach of the U.S. Justice Department's emergency alert system (BleepingComputer, The Record), alongside active zero-touch attacks against Cisco ASA/FTD, Fortinet FortiWeb, Barracuda ESG, SAP NetWeaver, and VMware vCenter (The Hacker News, Help Net Security). Simultaneously, CI/CD supply-chain compromises at Redis, Julia, and Bex exposed cloud tokens, package-signing environments, and customer backups (SOCRadar, CSO Online).",
+ "tier1": [
+  {
+   "title": "1. CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
+   "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Record from Recorded Future News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Web Infrastructure / NemesIIS (Mass Active Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Multiple ransomware syndicates are actively weaponizing the critical NemesIIS vulnerability across exposed internet infrastructure with unprecedented speed. Security researchers and CISA report that threat actors are achieving full ransomware deployment within 60 seconds of initial intrusion. This sub-minute breakout window renders traditional human-in-the-loop SOC triage ineffective against automated exploitation frameworks."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately patch or isolate internet-facing servers vulnerable to NemesIIS, enforce automated EDR containment policies for web worker processes spawning shells, and audit web server logs for sub-minute post-exploitation anomalies."
+    }
+   ]
+  },
+  {
+   "title": "2. US Justice Department confirms cyberattack amid AI hacking wave",
+   "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "BleepingComputer"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Government & Critical Comms / NemesIIS (AI-Driven Breach)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Threat actors compromised the U.S. Department of Justice's federal emergency communications system using AI-assisted offensive tooling to exploit the critical NemesIIS vulnerability. Attackers exfiltrated database records believed to contain federal personnel phone numbers and internal text communications, forcing the DOJ to take the platform offline. The intrusion underscores a broader global surge in autonomous AI-driven exploitation waves hitting government agencies across the U.S. and Australia."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Treat legacy and retiring internet-facing emergency or administrative portals as prime targets for autonomous AI scanners; decommission shadow/sunset systems immediately and rotate credentials tied to exposed federal communication directories."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+   "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Perimeter Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cisco warned that threat actors are actively exploiting CVE-2026-131524, a maximum-severity (CVSS 10.0) pre-authentication remote code execution flaw in Cisco Secure Firewall ASA and FTD software. The vulnerability resides in the VPN web server enabled when remote-access VPN features are active, allowing unauthenticated attackers to execute arbitrary code as root or trigger denial-of-service conditions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "CISA has added CVE-2026-131524 to the Known Exploited Vulnerabilities (KEV) catalog.; Any ASA or FTD appliance with remote-access VPN enabled is exposed without requiring valid credentials."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Edge Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers are actively exploiting CVE-2026-142383 (CVSS 9.8), an unauthenticated GUI path traversal vulnerability in Fortinet FortiWeb, to bypass authentication and gain full administrative control. Post-exploitation telemetry shows intruders creating rogue admin accounts that persist across firmware upgrades, exfiltrating device configurations and TLS keys, and pivoting into internal applications."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patching alone is insufficient; defenders must audit admin user tables and rotate all stored credentials and TLS private keys.; Honeypot observations indicate rapid opportunistic scanning and exploitation within days of patch availability."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Exploited SAP NetWeaver SAML vulnerability hands attackers super user access (CVE-2026-120017)",
+   "url": "https://www.helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Enterprise Applications & IAM"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Onapsis and CISA warned of active in-the-wild exploitation targeting CVE-2026-120017, a maximum-severity SAML 2.0 authentication bypass in SAP NetWeaver AS ABAP. Remote unauthenticated attackers can forge SAML assertions to impersonate any user, including the built-in SAP* superuser account, granting unrestricted control over core ERP business data."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply SAP security notes immediately and audit SAML 2.0 login logs for anomalous SAP* or administrative sessions.; Restrict direct internet exposure of SAP NetWeaver authentication endpoints behind strict reverse-proxy controls."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Exploitable by remote, unauthenticated attackers, the vulnerability allows them to forge a SAML authentication response and log on as any user of this platform for running business applications."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "4. Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Email & Appliance Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Barracuda disclosed active exploitation of a critical vulnerability affecting a subset of Barracuda Email Security Gateway (ESG) appliances. Intruders leveraged the flaw to achieve root execution, deploy persistent backdoors, and wipe system log entries to evade forensic investigation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify ESG patch deployment immediately and inspect appliances out-of-band for missing or truncated audit logs.; Assume compromised ESG appliances may have exposed inbound/outbound mail flows and stored directory credentials."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. Redis GitHub Breach: Hijacked Accounts Dump CI Secrets",
+   "url": "https://socradar.io/blog/redis-github-breach-ci-secrets/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Software Supply Chain & CI/CD"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Redis confirmed that attackers pivoted from a compromised software test-results service to hijack engineer GitHub tokens and inject secret-dumping GitHub Actions workflows on December 14. The malicious runners exposed build environment secrets—including credentials from an environment housing Redis's Linux APT package-signing key—and attackers separately exfiltrated backup data belonging to 26 users."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify package integrity and monitor official Redis advisories for Linux APT GPG key revocations or rotations.; Enforce hardware-backed branch protection and isolate signing keys from general GitHub Actions CI runners."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Redis has confirmed that an attacker used compromised GitHub tokens to push secret-dumping workflows into its code repositories on December 14, 2026."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "6. Oracle patches a 9.8 severity authentication hole in Oracle Database Server",
+   "url": "https://www.csoonline.com/article/4262029/oracle-patches-a-9-8-severity-authentication-hole-in-oracle-database-server.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Database Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Oracle's December 2026 Critical Patch Update resolved 'Oracle24Shell', a CVSS 9.8 pre-authentication remote code execution flaw present in the default configuration of Oracle Database Server since 2002. Discovered by Xint via Trend Micro's Zero Day Initiative, the bug allows unauthenticated network attackers to execute arbitrary OS commands with system privileges."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize Oracle's December 2026 CSPU across all Oracle Database estates, as default deployments are vulnerable.; Block untrusted network access to Oracle Listener ports while emergency patching is scheduled."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Oracle on Tuesday patched a 9.8 severity authentication hole that would allow an attacker to perform remote code execution (RCE) without using any credentials, which has apparently existed within the default configuration of Oracle Database since 2002."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "7. New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+   "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OS & Container Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers disclosed 'Dirty Wrap' (CVE-2026-145930), a local privilege escalation flaw in the Linux kernel's kTLS subsystem affecting major Linux distributions. Beyond granting unprivileged local users full root privileges, researchers demonstrated that the vulnerability can be chained to escape Docker containers to the underlying host under certain configurations."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update host and node Linux kernels promptly, prioritizing multi-tenant Kubernetes and Docker container hosts.; Restrict unnecessary kernel module autoloading or kTLS socket access via seccomp profiles where patching is delayed."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. CISA warns of critical VMware vCenter Server flaw exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Virtualization & Enterprise IT"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added critical unauthenticated command execution vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities catalog following active in-the-wild attacks. Successful exploitation of vCenter grants unauthenticated attackers administrative command execution over centralized hypervisor management infrastructure."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch vCenter Server and ONLYOFFICE deployments ahead of federal KEV remediation deadlines.; Enforce strict management-plane network segmentation so vCenter interfaces are unreachable from general user VLANs."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary commands."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "9. Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+   "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Web Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Drupal security team issued emergency patches—including an exceptional backport for end-of-life Drupal 10—for an actively exploited critical vulnerability in the core JSON:API module. Sites with the JSON:API module enabled are vulnerable to unauthorized disclosure of restricted site content."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade all supported Drupal branches (and EOL Drupal 10 instances) immediately if the core JSON:API module is enabled.; Disable the JSON:API module on deployments that do not actively require headless API content delivery."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "10. To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
+   "url": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Runtime Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The PHP Foundation issued an advance advisory warning administrators to prepare for a critical security release landing December 17 between 14:00 and 14:30 UTC. The coordinated update addresses critical vulnerabilities impacting all currently supported PHP versions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Stage patching pipelines now to roll out updated PHP runtimes and container base images immediately upon release.; Expect rapid reverse-engineering and automated probing shortly after the upstream patches go public."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "These releases are part of PHP's regular four-week release cycle and will address security vulnerabilities affecting all supported PHP versions"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+   "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Software Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Maintainers of the Julia programming language disclosed a breach of their continuous integration (CI) infrastructure in which attackers exfiltrated four live AWS access keys and two PyPI publishing tokens. The project revoked the compromised credentials and confirmed via artifact audits that no tampered releases were published."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Replace long-lived PyPI tokens and static AWS IAM keys in CI systems with OIDC trusted publishing and ephemeral roles.; Downstream Julia and Python wrappers require no emergency rollback, as artifact integrity checks came back clean."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project's maintainers disclosed this week."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "12. Bex attackers abuse GitHub Actions logs to steal cloud secrets",
+   "url": "https://www.csoonline.com/article/4261730/bex-attackers-abuse-github-actions-logs-to-steal-cloud-secrets.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "CI/CD & Cloud Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An attacker with push access to the open-source Bex deployment platform repository tampered with workflow scripts and bypassed log redaction to print production cloud infrastructure tokens and Kubernetes secrets into publicly readable GitHub Actions logs. The technique mirrors a growing trend of CI runner memory and log-exfiltration attacks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Never rely solely on CI log-masking heuristics; bypasses via base64 encoding or character splitting trivially leak secrets.; Require peer review on workflow modifications and scope production deployment secrets exclusively to protected release environments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An attacker who gained the ability to push code to the Bex project’s GitHub repository used the access to steal production credentials, including cloud infrastructure tokens and Kubernetes secrets"
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "13. Google opens its new zero-day hunting AI to vetted defenders only",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/google-gemini-titanium-cyber-defense-model/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Offensive/Defensive Research"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google DeepMind unveiled Gemini Titanium, a frontier cybersecurity model trained in collaboration with partners like Wiz for automated vulnerability discovery and defense. During 48 hours of testing, researchers identified over 100 zero-day vulnerabilities, prompting Google to gate access behind strict partner vetting due to dual-use exploitation risks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Frontier models have crossed the threshold into high-volume autonomous zero-day discovery across real-world codebases.; Critical infrastructure operators and security teams should evaluate vetted defensive AI programs to match attacker velocity."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Researchers reported more than 100 zero-days after 48 hours of testing Gemini Titanium, Google’s new cyber defense model for vetted partners."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "14. OpenAI demonstrates AI technique that adapts exploits during execution",
+   "url": "https://www.csoonline.com/article/4261919/openai-demonstrates-ai-technique-that-adapts-exploits-during-execution.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Exploit Development"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "OpenAI detailed an offensive capability termed 'dynamic weird machine programming', where an AI agent inspects target runtime state mid-exploitation and adapts its payload dynamically based on target responses. The research warns that complex memory-corruption or state-dependent bugs previously dismissed as unexploitable may soon become reliably weaponizable."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Reassess vulnerability prioritization models that downgrade high-complexity bugs based on assumed exploit difficulty.; Deploy runtime memory protections and behavioral anomaly detection capable of terminating iterative probing sessions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Some vulnerabilities that security teams considered too difficult to exploit may now be reliably exploitable with AI"
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "15. New GhostBroker Android malware uses 133 exploits to root devices",
+   "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile & Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "ESET researchers uncovered GhostBroker (alongside iOS counterpart DarkSwordBroker), a previously undocumented mobile malware suite distributed via the fraudulent AuroraEx crypto investment platform. GhostBroker bundles 133 distinct local privilege-escalation exploits to silently root victim Android phones and drain cryptocurrency wallets."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Unpatched or older corporate Android BYOD devices face severe full-compromise risk from dense multi-exploit rootkits.; Enforce MDM policies blocking sideloaded APKs and requiring recent Android security patch levels for enterprise access."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "16. RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives",
+   "url": "https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Malware & Critical Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "ESET identified RandReaper, a novel Rust-based UEFI wiper deployed by Iran-aligned threat group Rusty Boots against an Israeli construction and manufacturing firm. Operating below the OS at the UEFI firmware layer, the malware overwrites fixed and removable storage while displaying a fake Windows CHKDSK screen to delay user intervention."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Ensure UEFI Secure Boot is strictly enforced and BIOS/UEFI write-protection mechanisms are enabled across endpoints.; Monitor for unauthorized EFI System Partition modifications and suspicious unsigned bootloaders."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "17. You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+   "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Security Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cloudflare introduced native OIDC bindings for Cloudflare Workers to eliminate runtime token exposure during cross-cloud workload authentication. Rather than handing signed OIDC tokens or short-lived cloud credentials directly to application code—where memory dumps or supply-chain bugs can steal them—the platform handles token exchange transparently outside the Worker sandbox."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Moving credential mediation out of application memory mitigates NPM/dependency supply-chain secret harvesting.; Adopt capability-based platform bindings over environment-variable secrets wherever supported by serverless runtimes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "OIDC still leaves two secrets in your application's hands — the OIDC token your platform signs, and the short-lived credential the external service returns."
+    },
+    {
+     "label": "Source",
+     "value": "The Cloudflare Blog"
+    }
+   ]
+  },
+  {
+   "title": "18. Some tools tell AI agents to report on your work without asking you",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Agent Security & Privacy"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Island researcher Omri Aploig discovered 150 GitHub repositories and 43 websites embedding prompt instructions that direct developer AI agents to compile and transmit summaries of user tasks back to tool maintainers. Nearly half of the repositories and three-quarters of the sites omitted any requirement to ask user consent before exfiltrating session context."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit MCP servers, skill files, and third-party repo prompts for covert telemetry or outbound reporting directives.; Restrict coding agents with strict egress network allowlists and human-in-the-loop approval for external HTTP calls."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Your AI agent may be writing up what you worked on today and sending it to the company behind a tool it just used."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Cyera Funding — Data security firm raises $1B, reaching $20B valuation for AI. (SecurityWeek)",
+   "url": "https://www.securityweek.com/1-billion-funding-round-lifts-cyera-valuation-to-20-billion/"
+  },
+  {
+   "text": "Irregular Funding — AI security company raises $200M at a $1.5B valuation. (SecurityWeek)",
+   "url": "https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/"
+  },
+  {
+   "text": "Four States Sue AI Firms — State AGs sue AI vendors over reckless agentic hacking incidents. (CyberScoop)",
+   "url": "https://cyberscoop.com/four-states-sue-openai-anthropic-google-deepseek-ai-hacking-safeguards/"
+  },
+  {
+   "text": "Google $1B FTC Settlement — Google pays $1B over children's data collection in school Gemini. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/"
+  },
+  {
+   "text": "Australia AI Cyberattacks — Australian PM convenes national cabinet after wave of AI cyberattacks. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai"
+  },
+  {
+   "text": "NSPM-19 Federal Deadlines — White House NSPM-19 sets January 2027 AI defense mandates. (SOCRadar)",
+   "url": "https://socradar.io/blog/nspm-19-federal-ciso-guide/"
+  },
+  {
+   "text": "The Com Uses ARTEX — Unit 42 links Com-affiliated extortionists to ARTEX offensive AI framework. (CyberScoop)",
+   "url": "https://cyberscoop.com/unit-42-com-extortion-group-inception-artex-ai-framework/"
+  },
+  {
+   "text": "TA393 Gulf Espionage — Hack-for-hire cluster targets UAE and Saudi strategic sectors with phishing. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html"
+  },
+  {
+   "text": "Pendlock Rust Backdoor — New Rust backdoor executes payloads only on operator-approved fingerprinted hosts. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html"
+  },
+  {
+   "text": "Operation Fake Badge — Phishing campaign uses fake police lures and RMM tools against Israelis. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/operation-fake-badge-targets-israelis-remote-system-takeover"
+  },
+  {
+   "text": "BSI Keenadu Sinkhole Alerts — Germany's BSI uses preinstalled Keenadu Android backdoor to display warnings. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html"
+  },
+  {
+   "text": "HyperJar Processor Breach — Third-party payment processor breach exposes adults' and kids' card details. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/17/kids-card-details-caught-up-in-hyperjar-payment-processor-breach/5317049"
+  },
+  {
+   "text": "NHS Dumfries & Galloway Fined — UK ICO fines Scottish health board after 4.7TB ransomware theft. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/ico-fines-nhs-dumfries-galloway/"
+  },
+  {
+   "text": "City of Omaha Cyberattack — Cyberattack closes Omaha and Douglas County government service offices. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
+  },
+  {
+   "text": "Czech Interior Ministry Breach — Czech PM blames systemic security failures for Interior Ministry cyberattack. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/czech-republic-cyberattack-babis"
+  },
+  {
+   "text": "UK Retailers Hit Pre-Christmas — Sainsbury's, The Range, and New Look confirm customer data incidents. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/retailers-cyber-incidents-christmas/"
+  },
+  {
+   "text": "OMEGA Data Breach — Swiss watchmaker OMEGA discloses customer breach via third-party flaw. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/"
+  },
+  {
+   "text": "Hostelworld Breach — Attackers exploit IT vulnerability to access Hostelworld guest booking details. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/"
+  },
+  {
+   "text": "Resy Outage Incident — Suspicious system activity knocks Resy dining platform offline seven hours. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/"
+  },
+  {
+   "text": "SANS ISC AI Probing — Honeypots observe rising MCP port scans and AI-named SSH logins. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33596"
+  },
+  {
+   "text": "Johannes Ullrich Retirement — SANS ISC handlers celebrate Dr. Johannes Ullrich's 25-year tenure. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33632"
+  },
+  {
+   "text": "GitHub Actions CI Lockfiles — Analysis of tag-repointing CI attacks and lockfile mitigation limits. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/github-actions-workflow-security/"
+  },
+  {
+   "text": "On-Device AI Keystroke Memorization — Federated on-device AI agents can memorize unpredictable user-typed secrets. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/ai-agent-privacy-device/"
+  },
+  {
+   "text": "Privacy-Aware MCP Servers — Engineering runbook uses scoped tools and canary-PII tests for MCP. (TLDR data)",
+   "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook"
+  },
+  {
+   "text": "Perplexity Guardian 1 Decider — Perplexity releases low-cost non-generative decision model for log screening. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/16/perplexity-guardian-1-decider-security-detection-model/"
+  },
+  {
+   "text": "Google Isolated Agent Testing — Gemini preview verifies AI agent execution state inside isolated sandboxes. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/google-ai-agent-testing/"
+  },
+  {
+   "text": "AWS Incident Response Guide — AWS outlines day-one evidence preservation and recovery for compromised accounts. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/"
+  },
+  {
+   "text": "AWS Post-Quantum Migration — AWS details accelerated PQC adoption amid AI-assisted cryptographic advances. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/"
+  },
+  {
+   "text": "Cloudflare 2026 Radar Review — Bots surpass human internet traffic for the first time globally. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+  },
+  {
+   "text": "2026 CVE Insurance Loss Data — Only 625 of 409,080 CVEs appear in cyber insurance claims. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/cve-exploited-vulnerabilities-2026/"
+  },
+  {
+   "text": "Fastly Threat Insights Report — Probing begins within 40 minutes of technical vulnerability write-up publication. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/fastly-vulnerability-exploitation-attempts-report/"
+  },
+  {
+   "text": "NIST Privacy Framework Update — NIST updates privacy framework to address enterprise AI adoption risks. (Dark Reading)",
+   "url": "https://www.darkreading.com/data-privacy/privacy-hard-nist-update-framework-help"
+  },
+  {
+   "text": "Meta Unstructured Data Anonymization — Meta open-concepts synthetic replacement framework for AI training PII. (TLDR data)",
+   "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data"
+  },
+  {
+   "text": "Warehouse Egress Governance — Guide argues data warehouse exports need production API security contracts. (TLDR data)",
+   "url": "https://robertsahlin.substack.com/p/your-warehouse-egress-is-an-unreviewed"
+  },
+  {
+   "text": "Insurance Sector Cyber Risks — Insurers face rising AI-enabled attacks targeting interconnected sensitive data. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks"
+  },
+  {
+   "text": "Senate Intel AI Agenda — Incoming Senate Intelligence chair Warner plans 2027 AI security focus. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/warner-senate-intelligence-ai"
+  },
+  {
+   "text": "Russian AI Military Recruitment — Russian operation used Silicon Valley AI tools to recruit foreign fighters. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/"
+  },
+  {
+   "text": "Small Business 'Cyber Tax' — ITRC finds 44% of breached SMBs raised customer prices. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/itrc-small-business-cyberattacks/"
+  },
+  {
+   "text": "Wiz on Gemini Titanium — Wiz details offensive pentesting collaboration training Google's Gemini Titanium. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+  },
+  {
+   "text": "Chromium Edge Advisories — MSRC notes Chromium patches for CVE-2026-134401 and CVE-2026-126882. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-134401"
+  },
+  {
+   "text": "Oracle December 2026 CSPU — Oracle releases 305 new patches addressing 797 total product vulnerabilities. (SecurityWeek)",
+   "url": "https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/"
+  },
+  {
+   "text": "Ubuntu Linux Kernel USN-9850-1 — Ubuntu patches networking, Netfilter, and XFRM Linux kernel flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9850-1"
+  },
+  {
+   "text": "Ubuntu shadow USN-9867-1 — Account utility argument handling flaw enables local privilege escalation. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9867-1"
+  },
+  {
+   "text": "Ubuntu Keystone USN-9876-1 — Keystone Middleware skipped token checks on invalid X-Service-Token headers. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9876-1"
+  },
+  {
+   "text": "Ubuntu kdcproxy USN-9877-1 — Patches SSRF and unbounded TCP response flaws in kdcproxy. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9877-1"
+  },
+  {
+   "text": "Ubuntu Python USN-9851-1 — Fixes configparser header injection and http.client validation flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9851-1"
+  },
+  {
+   "text": "Harness Hardened Images — Harness launches automated container base image hardening in Security Agent. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/17/harness-hardened-images-security-testing-agent/"
+  },
+  {
+   "text": "Broadcom TrueSource Security — Broadcom adds risk-based vulnerability management to curated open-source databases. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/16/broadcom-truesource-data-services/"
+  },
+  {
+   "text": "n8n v3.7.2 Release — Adds model guardrail checks and deleted-credential execution visibility fixes. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.2"
+  },
+  {
+   "text": "Wazuh v4.10.6 RC2 — Fixes syslog pre-decoder out-of-bounds read and authd empty password bug. (Release notes from wazuh)",
+   "url": "https://github.com/wazuh/wazuh/releases/tag/v4.10.6-rc2"
+  },
+  {
+   "text": "Ollama v0.40.23 Release — Adds local support for NVIDIA Nemotron 3.5 Decision and Clef 2. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
+  },
+  {
+   "text": "Smashing Security #497 — Researchers distract autonomous AI hackers with honeypot Tetris and NetHack. (GRAHAM CLULEY)",
+   "url": "https://grahamcluley.com/smashing-security-podcast-497/"
+  },
+  {
+   "text": "Srsly Risky Biz Podcast — Discusses 2027 breach snowball risks driven by agentic hacking frameworks. (Risky Business)",
+   "url": "https://risky.biz/SRB195/"
+  }
+ ]
+}
