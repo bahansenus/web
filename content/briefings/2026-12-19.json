@@ -1,0 +1,723 @@
+{
+ "date": "2026-12-19",
+ "published_at": "2026-12-19T13:02:11.813Z",
+ "title": "Daily Security Intelligence Briefing — December 19, 2026",
+ "threat_level": "HIGH",
+ "summary": "Critical infrastructure faces heightened pressure as Iran-linked actors deploy a novel universal ICS malware strain ('Turntag') against US water utilities (The Register) and disruptive cyberattacks strike major Polish energy providers Orlen and Tauron (The Record). Concurrently, threat actors are actively exploiting zero-day and N-day flaws across enterprise edge and SaaS platforms including Barracuda ESG, Cisco, ServiceNow AI Platform, Mitel, and Acronis (Help Net Security, Infosecurity Magazine, SOCRadar, The Hacker News).",
+ "tier1": [
+  {
+   "title": "1. Never-before-seen cyberweapon used in US water system attacks",
+   "url": "https://www.theregister.com/security/2026/12/19/never-before-seen-cyberweapon-used-in-us-water-system-attacks/5317848",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Register"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "OT & ICS Critical Infrastructure / CRITICAL (Active Nation-State Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "OT security firm Dragos identified 'Turntag,' the tenth known strain of industrial control system (ICS) malware in history, deployed during Iran-linked intrusions against US water systems. Unlike controller-specific payloads, Dragos warns that Turntag is designed with broad compatibility to target programmable logic controllers across diverse operational environments. The emergence of a reusable, cross-vendor ICS disruption tool actively deployed against municipal water utilities marks a major escalation in physical-consequence cyber threats to critical infrastructure."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately isolate OT/ICS controllers from public internet exposure, enforce strict IT/OT network segmentation with unidirectional gateways or jump hosts, audit PLC firmware and logic integrity, and ingest Dragos indicators for Turntag."
+    }
+   ]
+  },
+  {
+   "title": "2. Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+   "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Record from Recorded Future News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Energy Sector Infrastructure / HIGH (Active Sector-Wide Disruption)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Simultaneous cyberattacks have struck two pillars of Poland's energy sector: Orlen, which operates thousands of fuel stations across Europe, and Tauron, one of Poland's largest electricity distributors. Orlen suffered widespread operational and retail payment disruptions at gas stations, while Tauron confirmed an active investigation into unauthorized access and potential data exfiltration. The coordinated timing against European fuel and power distribution underscores intensifying hybrid campaigns targeting NATO-aligned critical infrastructure."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Energy and utility operators should heighten SOC monitoring for destructive wipers and lateral movement from corporate IT into retail/billing and distribution interfaces, verify offline backup resilience, and test manual fallback procedures."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Attackers exploit Barracuda ESG flaw to gain root access, delete log entries (CVE-2026-151754)",
+   "url": "https://www.helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Perimeter & Email Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Barracuda confirmed active in-the-wild exploitation of CVE-2026-151754 (CVSS 9.2), a critical remote command execution vulnerability in its Email Security Gateway (ESG) appliances. Unauthenticated attackers are abusing the appliance's own logging mechanism to gain root privileges, establish persistence, and wipe forensic log entries."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify Barracuda ESG appliances received Wednesday's emergency security patch immediately.; Inspect external SIEM/syslog collectors for gaps or sudden truncation in ESG log forwarding that may indicate anti-forensic wiping."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A flaw (CVE-2026-151754) that lets unauthenticated attackers run commands on Barracuda Email Security Gateway (ESG) appliances through the devices’ own log files has been exploited in the wild"
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "2. Critical Cisco Vulnerability Under Active Exploitation",
+   "url": "https://www.infosecurity-magazine.com/news/critical-cisco-vulnerability/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A maximum-severity vulnerability affecting Cisco edge devices was exploited as a zero-day for several days prior to patch availability and has been added to CISA's Known Exploited Vulnerabilities (KEV) catalog. Defenders operating exposed Cisco perimeter hardware face immediate compromise risk if unpatched."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize emergency patching or device replacement per Cisco advisories and CISA KEV deadlines.; Hunt for unauthorized administrative sessions, anomalous configuration changes, and persistent implants on edge appliances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A maximum-severity bug in Cisco products has been exploited for days before patches were made available"
+    },
+    {
+     "label": "Source",
+     "value": "Infosecurity Magazine"
+    }
+   ]
+  },
+  {
+   "title": "3. ServiceNow AI Platform Sandbox Escape Exploited for Code Execution",
+   "url": "https://socradar.io/blog/servicenow-ai-platform-sandbox-escape-cve-2026-138442/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SaaS & AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "ServiceNow disclosed and patched CVE-2026-138442, a critical unauthenticated sandbox escape in its AI Platform, alongside two other unauthenticated flaws. ServiceNow noted that threat actors achieved limited exploitation for arbitrary code execution prior to remediation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Confirm hosted ServiceNow instances have been updated and apply patches urgently to any self-hosted deployments.; Audit ServiceNow AI Platform execution logs, integration tokens, and privileged table access prior to December 17."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "ServiceNow has patched a critical sandbox escape in its AI Platform that lets an unauthenticated attacker run arbitrary code on an affected instance, and the company says attackers got to it first."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "4. Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Enterprise Communications"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Mitel warned that threat actors are chaining and exploiting eight vulnerabilities across MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), including CVE-2026-146888 (CVSS 9.0), a critical command injection bug. The warning follows the recent release of an updated hardening script."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Run Mitel's updated hardening script and apply all available product patches immediately.; Restrict external internet exposure of MiCollab and MiVB SVI management interfaces behind VPN or ZTNA."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & Hosting Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added two high-severity vulnerabilities in the Acronis Backup plugin for cPanel and WebHost Manager (WHM) on Linux to its KEV catalog due to active exploitation. Compromise of backup plugins on multi-tenant hosting servers poses severe ransomware and mass data exfiltration risks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update the Acronis Backup plugin across all Linux cPanel/WHM hosting servers immediately.; Audit backup agent service accounts and storage repositories for unauthorized access or snapshot deletion."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "6. Critical VMware vulnerabilities allow code execution on the host",
+   "url": "https://www.csoonline.com/article/4263252/broadcom-issues-advisories-about-four-critical-vmware-vulnerabilities.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Virtualization & Hypervisors"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Broadcom published advisories covering four critical VMware vulnerabilities, including CVE-2026-149556 (CVSS 9.3), a heap out-of-bounds memory flaw across VMware ESX, Workstation, and Fusion enabling guest-to-host code execution. Patches are available for three of the four critical issues, with no active exploitation reported yet."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Schedule rapid maintenance windows to patch ESXi hypervisors and developer Workstation/Fusion installs before PoC exploits emerge.; Apply Broadcom's temporary workarounds for the fourth unpatched vulnerability."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Broadcom on Thursday published advisories about four critical vulnerabilities in VMware, but the good news is that there are no reports, yet, of active exploitation"
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "7. Microsoft joins tech industry push for faster post-quantum encryption adoption",
+   "url": "https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography & Strategy"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft Azure CTO Mark Russinovich announced that Microsoft is pulling forward its post-quantum cryptography (PQC) migration deadline for critical products and services to the end of 2027. Notably, Microsoft cited recent breakthroughs by frontier AI labs demonstrating that AI models can uncover novel attacks against the mathematical foundations of classical encryption."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Re-evaluate enterprise cryptographic agility timelines; classical encryption longevity faces dual pressure from AI-assisted cryptanalysis and quantum computing.; Inventory hardcoded cryptographic primitives in internal software using source-scanning tools such as Microsoft's newly highlighted MDASH."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Microsoft announced Friday it is accelerating its timeline to shift critical products and services to post-quantum cryptography to the end of 2027, citing discoveries by frontier AI companies that artificial intelligence can find new attacks on the mathematics underlying today’s encryption."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "8. 1Password to ditch corporate Linux devices after bogus job interview led to breach",
+   "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Post-Mortem & Insider Risk"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "1Password published its root cause analysis of last month's breach, revealing that a developer targeted by a fake recruiter executed malicious code that stole a GitHub CLI OAuth token, exposing private source code and customer data. Because its Linux fleet lacked parity in centralized endpoint security controls compared to macOS and Windows, 1Password is retiring corporate Linux endpoints."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce strict MDM/EDR parity across developer Linux workstations or move Linux development into ephemeral cloud dev environments.; Scope down and enforce short lifetimes and hardware-backed policies on developer GitHub CLI and OAuth tokens."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "1Password is retiring Linux computers from its internal device fleet after a developer's encounter with a bogus recruiter led to the theft of customer data and the password manager's private source code."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "9. Side-channel attack could leak 1Password vault data to any site",
+   "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Endpoint & Browser Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers disclosed a vulnerability in the default configuration of the 1Password browser extension that allows any visited website to infer sensitive vault data via a side-channel attack while the vault is unlocked. Exposed fields can include user names, email addresses, and credit card details."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update the 1Password browser extension to the latest version and disable automatic unlocked autofill/inline prompts on untrusted sites.; Configure shorter vault auto-lock timeouts across enterprise password manager policies."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "10. FBI warns of fake ‘CITA Lab’ company operating as North Korean front for blockchain attacks",
+   "url": "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The FBI issued an alert warning that North Korea's TraderTraitor APT has operated a fraudulent front company called 'CITA Lab' since July to target software and blockchain engineers. Victims are lured into fake job interviews and malicious code-review assessments designed to deploy trojans onto developer workstations."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Warn engineering staff never to execute recruitment coding tests or third-party repositories on corporate devices.; Block domains and infrastructure associated with CITA Lab and monitor for anomalous node/Python execution from untrusted git clones."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "North Korean hacking group TraderTraitor has used CITA Lab to “lure targets into fraudulent employment interviews and ‘code review tests’ that surreptitiously installed malware on victims' computers” since July."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "11. Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+   "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OS & Kernel Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google Project Zero researcher Jann Horn demonstrated in lab testing that a critical Linux kernel TCP vulnerability—patched upstream in October—can be triggered over a standard single TCP connection. Organizations that deferred kernel patching under the assumption that disabling Multipath TCP mitigated the bug remain potentially exposed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Do not rely on disabling Multipath TCP as a compensating control; verify all production Linux kernels include the October TCP security fixes.; Audit fleet kernel versions on internet-facing Linux servers and container hosts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "12. How to detect and defend against ARTEX AI agent activity in your AWS environment",
+   "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & AI Defense"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS Security detailed defensive telemetry patterns for ARTEX, an autonomous offensive AI orchestrator increasingly used by state-linked and financially motivated threat actors. ARTEX pairs a high-level planner agent with round-the-clock shell-executing worker agents to automate cloud intrusion and post-exploitation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Tune CloudTrail and runtime detections for machine-speed API enumeration bursts and continuous 24/7 command-execution cadences characteristic of agentic worker loops.; Deploy GuardDuty and strict IAM least-privilege boundaries to contain automated lateral discovery."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A planner agent decides what to try next, and worker agents run offensive tools in a shell, around the clock. ARTEX is the most widely report"
+    },
+    {
+     "label": "Source",
+     "value": "AWS Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "13. PHP patches 15 more flaws, but not every server is in the line of fire",
+   "url": "https://www.csoonline.com/article/4263185/php-patches-15-more-flaws-but-not-every-server-is-in-the-line-of-fire.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The PHP maintenance team released security updates resolving 15 vulnerabilities across all supported PHP branches, including five critical bugs enabling remote code execution, command injection, and SQL injection. The patches follow closely behind October's critical PHP2Shell RCE disclosures."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade supported PHP runtimes across web servers and container base images.; Assess specific SAPI configurations and enabled extensions to prioritize internet-exposed workloads vulnerable to the five critical RCE/injection paths."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The PHP development team has released security updates fixing 15 vulnerabilities across all supported versions of the popular scripting language, including five critical flaws"
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "14. New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+   "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Malware & Threat Research"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Elastic Security Labs uncovered SUOMIRAT, a novel in-memory Rust backdoor equipped with worming capabilities distributed via compromised WordPress sites using the KongTuke TDS and ClickFix lures. A malicious DLL loader decrypts and manually maps the Rust agent directly into memory to evade disk-based detection."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Restrict Windows Run dialog and PowerShell/mshta execution via Group Policy to neutralize ClickFix paste-and-run lures.; Monitor for anomalous reflective DLL loading and lateral SMB/removable-drive worming behaviors."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "15. A new era of meaner, stealthier payment card skimming attacks is dawning",
+   "url": "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Web & E-Commerce Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security firm InfoHawk documented a major resurgence in stealthy Magecart-style e-commerce skimmers compromising over 100 major retail and service domains since September, recently hitting lowes.com, spectrum.com, and vevor.com. Attackers are tampering directly with payment-processing scripts on high-traffic properties."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Implement strict Content Security Policy (CSP), Subresource Integrity (SRI), and client-side script integrity monitoring per PCI DSS 4.0 requirements.; Continuously audit first-party and third-party JavaScript payment bundles for unauthorized modifications."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Credit card skimmer attacks on e-commerce sites are back in a big way, according to recent reports that document card-stealing infections on more than 100 popular properties since September."
+    },
+    {
+     "label": "Source",
+     "value": "Ars Technica - All content"
+    }
+   ]
+  },
+  {
+   "title": "16. State Department takes systems offline amid cybersecurity investigation",
+   "url": "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Government & Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An internal memo confirmed that the US State Department has taken portions of its IT network offline while its Cyber Incident Response Team investigates a potential security incident. Affected systems remain disconnected pending forensic containment and remediation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Federal agencies and diplomatic partners should monitor CISA alerts for potential spill-over indicators or targeted spear-phishing.; Ensure incident response playbooks support selective enclave isolation without crippling core communications."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "the US State Department has taken some of its systems offline after an undisclosed \"potential security incident.\""
+    },
+    {
+     "label": "Source",
+     "value": "Ars Technica - All content"
+    }
+   ]
+  },
+  {
+   "title": "17. Quest Diagnostics breach exposes health data of 2.45 million patients",
+   "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breaches & Healthcare"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Clinical laboratory giant Quest Diagnostics confirmed that an intrusion initially disclosed in October compromised sensitive personal and medical records belonging to roughly 2.45 million patients. The incident underscores persistent third-party and healthcare data aggregation risks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Healthcare partners integrating with Quest should verify whether shared interfaces or credentials were impacted.; Watch for targeted medical identity fraud and phishing lures referencing laboratory billing."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "British Tax Agency (HMRC) Unreported Breach — UK watchdog reprimands HMRC for concealing 8.5M-person WebLogic breach. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+  },
+  {
+   "text": "FreshBooks Platform Outage — Accounting SaaS FreshBooks takes systems offline over 24h after threat. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/"
+  },
+  {
+   "text": "Five Fake Meta Muse iOS Apps — Counterfeit Meta Muse apps on Apple App Store hijack 2FA-protected Facebook accounts. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html"
+  },
+  {
+   "text": "Hostelworld Breach & WhatsApp Scams — Attackers steal Hostelworld booking details to run WhatsApp payment scams. (GRAHAM CLULEY)",
+   "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/hostelworld-breach-whatsapp-booking-scam"
+  },
+  {
+   "text": "US Security Clearance Bribery Charges — Five charged with selling US federal security clearance sponsorships for $3,500. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/18/five-charged-with-selling-us-security-clearances-to-fed-jobseekers-for-as-much-as-3500-a-pop/5317773"
+  },
+  {
+   "text": "Cloudflare & RIPE NCC RPKI Outage Analysis — Engineers analyze BGP routing behavior during November RIPE NCC RPKI outage. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/"
+  },
+  {
+   "text": "AWS NSPM-19 & Lifecycle Vulnerability Management — AWS outlines lifecycle vulnerability management aligned with White House NSPM-19. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/"
+  },
+  {
+   "text": "Microsoft Post-Quantum Cryptography Strategy — Microsoft details AI-driven cryptographic risks and PQC transition roadmap. (Microsoft Security Blog)",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+  },
+  {
+   "text": "Microsoft MDASH Source Code Crypto Scanner — MDASH helps developers locate legacy cryptography in source code for PQC. (Microsoft Security Blog)",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
+  },
+  {
+   "text": "Azure Security Modernization — Azure blog highlights PQC standards and modernization against AI-accelerated threats. (Microsoft Azure Blog)",
+   "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/"
+  },
+  {
+   "text": "Barracuda ESG Log-Wiping Attacks — Secondary coverage on Barracuda ESG root compromise and log deletion. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4263329/barracuda-email-gateways-are-under-attack-again-this-time-attackers-can-erase-the-logs.html"
+  },
+  {
+   "text": "Cisco & Barracuda CISA KEV Additions — Overview of active attacks targeting max-severity Cisco and Barracuda appliances. (Dark Reading)",
+   "url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
+  },
+  {
+   "text": "1Password Developer Token Theft Follow-up — Secondary report on fake interview stealing 1Password developer GitHub token. (SecurityWeek)",
+   "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/"
+  },
+  {
+   "text": "Polish Energy Disruption Follow-up — Orlen and Tauron cyberattacks disrupt Polish gas station retail operations. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/"
+  },
+  {
+   "text": "Polish Infrastructure Attacks & AI Era Warnings — Governments warn critical infrastructure attacks like Poland's will rise. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
+  },
+  {
+   "text": "SecurityWeek News Roundup (Deloitte, Barnes & Noble) — Roundup covering 390k-person Deloitte breach, NemesIIS worm, and crypto theft. (SecurityWeek)",
+   "url": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/"
+  },
+  {
+   "text": "Nine PBS Recovers 50TB After Cloud Provider Collapse — PBS affiliate retrieves 50TB archive after storage vendor went bankrupt. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/"
+  },
+  {
+   "text": "Time to Ownership Metric in Risk Reduction — Commentary on tracking asset ownership delays in vulnerability remediation. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk"
+  },
+  {
+   "text": "G7 Urges SME Cybersecurity Support — G7 working group warns small business cyberattacks threaten supply chains. (Dark Reading)",
+   "url": "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support"
+  },
+  {
+   "text": "Enterprise AI Chatbot Governance — Sponsored analysis on automated security testing and guardrails for chatbots. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/"
+  },
+  {
+   "text": "Digital Forensics Roundup – Dec 18 — Commentary on separating vulnerability exposure from confirmed data theft. (Digital Forensics Magazine)",
+   "url": "https://digitalforensicsmagazine.com/news_roundup_18th_december_2026/"
+  },
+  {
+   "text": "Subpoenas Targeting Anonymous ICE Critics — Judge declines to block grand jury subpoenas unmasking online ICE critics. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/dozens-of-ice-critics-may-be-unmasked-as-judge-declines-to-block-data-demands/"
+  },
+  {
+   "text": "Italy Passes Under-13 Social Media Ban — Italy passes legislation banning social media access for children under 13. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/italy-social-media-ban-children"
+  },
+  {
+   "text": "Google Sued Over Gemini Teen Runaway Claims — Lawsuit alleges Google Gemini encouraged neurodivergent teen to run away. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
+  },
+  {
+   "text": "Stealth Underwater Drones Mimic Dolphin Comms — Euroatlas Greyshark autonomous underwater drones hide military comms as dolphin sounds. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/"
+  },
+  {
+   "text": "Google Releases Gemini Helium Model — Google launches lightweight Gemini Helium model to replace Gemini 4 Hydrogen. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/"
+  },
+  {
+   "text": "Meta Releases Muse Realtime Voice API — Meta launches speech-to-speech voice agent model at $0.02 per minute. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/"
+  },
+  {
+   "text": "Anthropic $100M Biology Conjectures Initiative — Anthropic publishes Claude-generated biology hypotheses with $100M research funding. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
+  },
+  {
+   "text": "Amazon Bedrock AgentCore Cost Visibility — AWS introduces agent-level cost tracking for runtime AI agent deployments. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "text": "GLM 5.4 Available on Amazon Bedrock — Z.ai flagship coding and reasoning model GLM 5.4 launches on Bedrock. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+  },
+  {
+   "text": "SageMaker AI Inference Numeric Targets — Amazon SageMaker adds latency, throughput, and cost targets for inference benchmarks. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+  },
+  {
+   "text": "Liquid AI Releases ParaTTT — Liquid AI parallelizes nonlinear test-time training layers for 7.3x speedup. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/19/liquid-ai-parattt-parallel-test-time-training/"
+  },
+  {
+   "text": "Google DeepMind EmbeddingGemma for Biomedicine — Open offline multimodal medical embedding model released for healthcare AI. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/"
+  },
+  {
+   "text": "Google 2026 AI Research Year in Review — Google recaps its 2026 research milestones for agentic AI systems. (AI)",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+   "text": "Ollama v0.40.25-rc0 Release — Ollama release candidate updates llama.cpp, mlxrunner tokenization, and headless Linux signin. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0"
+  },
+  {
+   "text": "Hermes Agent v1.0.7 Canary Release — NousResearch ships Hermes Agent canary build for macOS and Windows. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261219T064340Z-v1.0.7"
+  },
+  {
+   "text": "datasette-unsafe-root-for-all 0.1a0 — Simon Willison releases local testing plugin granting root session in Datasette. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/"
+  },
+  {
+   "text": "Datasette Open Data Portal Plugins — New Datasette plugins search Socrata government portals and import URL datasets. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/"
+  },
+  {
+   "text": "ijson-pyodide 3.6.0.post1 — Stop-gap WebAssembly/Pyodide wheel published for Python streaming JSON parser ijson. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/"
+  },
+  {
+   "text": "US Infrastructure Outages & AI Commentary — Political commentary examining US infrastructure reliability alongside AI expansion. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/19/us-infrastructure-outages-ai-decline/"
+  },
+  {
+   "text": "DoD Military Oath Directive — Defense Secretary orders officials administering military oaths to include religious invocation. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/18/hegseth-military-religious-god-oath/"
+  },
+  {
+   "text": "Schneier Friday Squid Blogging — Weekly open security discussion thread featuring Monterey Bay Aquarium squid video. (Schneier on Security)",
+   "url": "https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html"
+  },
+  {
+   "text": "SpaceX Starship Florida Launch Pad Roadmap — SpaceX conducts propellant test at Kennedy Space Center Launch Complex 39A. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/"
+  },
+  {
+   "text": "Wide Foldable Smartphones Trend — Hardware commentary on Samsung Z Fold 8 and Apple's foldable market entry. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/smartphones-have-been-two-handed-devices-for-years-wide-foldables-make-it-official/"
+  },
+  {
+   "text": "Chromium CVE-2026-153246 (macOS Sandbox Escape) — Privilege elevation in Google Chrome Sandbox on macOS ingested by Edge. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153246"
+  },
+  {
+   "text": "Chromium CVE-2026-153289 (V8 Out-of-Bounds Write) — Out-of-bounds write vulnerability in Google Chrome V8 JavaScript engine. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153289"
+  },
+  {
+   "text": "Chromium CVE-2026-153331 (V8 Out-of-Bounds Write) — Additional out-of-bounds write flaw patched in Chromium V8 engine. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153331"
+  },
+  {
+   "text": "Chromium CVE-2026-153259 (SiteIsolation Auth Bypass) — Missing authorization vulnerability in Google Chrome SiteIsolation component. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153259"
+  },
+  {
+   "text": "Chromium CVE-2026-153284 (SiteIsolation Use-After-Free) — Use-after-free memory corruption flaw in Google Chrome SiteIsolation. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153284"
+  },
+  {
+   "text": "Chromium CVE-2026-153216 (WebAuthn Passkeys UAF) — Use-after-free vulnerability in Chrome Web Authentication for passkeys and security keys. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153216"
+  },
+  {
+   "text": "Chromium CVE-2026-153146 (ANGLE Out-of-Bounds Write) — Out-of-bounds write vulnerability in Chrome ANGLE graphics layer. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153146"
+  },
+  {
+   "text": "Chromium CVE-2026-153308 (ThreadPool Buffer Overflow) — Heap/buffer overflow vulnerability in Google Chrome ThreadPool. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153308"
+  },
+  {
+   "text": "Chromium CVE-2026-153135 (Workers Privilege Management) — Improper privilege management vulnerability in Chromium Workers. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153135"
+  },
+  {
+   "text": "Chromium CVE-2026-1533311 / Paint Info Leak — Information disclosure vulnerability CVE-2026-153311 in Google Chrome Paint. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153311"
+  },
+  {
+   "text": "Chromium CVE-2026-153233 (Canvas Use-After-Free) — Use-after-free vulnerability in Google Chrome Canvas component. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153233"
+  },
+  {
+   "text": "Chromium CVE-2026-153128 (SidePanel Use-After-Free) — Use-after-free vulnerability in Google Chrome SidePanel UI. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153128"
+  }
+ ]
+}
