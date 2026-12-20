@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-20",
+ "published_at": "2026-12-20T13:00:50.390Z",
+ "title": "Daily Security Intelligence Briefing — December 20, 2026",
+ "threat_level": "HIGH",
+ "summary": "Active exploitation of eight Mitel MiCollab vulnerabilities has prompted an urgent three-day CISA KEV patching mandate (SecurityWeek), while threat actors target developers via malicious PowerShell 'fixes' in OpenAI and Anthropic GitHub issues (BleepingComputer). Meanwhile, Konami disclosed a legacy store breach exposing up to 2.24 million accounts (BleepingComputer) alongside new research demonstrating cryptographic bribery risks in EU Digital Identity Wallets (Help Net Security).",
+ "tier1": [],
+ "tier2": [
+  {
+   "title": "1. Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
+   "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management / Enterprise Communications"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Mitel has disclosed eight vulnerabilities in its MiCollab collaboration platform that are currently seeing active exploitation in the wild. In response to the severity and active threat, CISA added all eight flaws to its Known Exploited Vulnerabilities (KEV) catalog with an unusually aggressive three-day remediation deadline for federal agencies."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Inventory all internet-facing and internal Mitel MiCollab deployments immediately.; Apply Mitel's latest security patches within CISA's accelerated three-day window and audit logs for signs of prior compromise."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "2. Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+   "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security / Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively targeting developers by posting tailored, convincing responses to open bug reports across dozens of popular GitHub repositories, including OpenAI Codex and Anthropic Claude Code. These fraudulent comments instruct users to execute a PowerShell command disguised as a workaround, resulting in malware installation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Warn engineering teams against executing untrusted shell or PowerShell snippets sourced from GitHub issue threads.; Monitor endpoint telemetry for suspicious PowerShell execution chains originating from developer workstations."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "3. Konami breach impacts up to 2.24 million accounts dating back to 2003",
+   "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breach / Identity Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Japanese gaming publisher Konami announced that unauthorized actors compromised systems tied to its Konami Style online retail platform. The intrusion exposed historical customer account records spanning more than two decades, potentially affecting up to 2.24 million accounts created since 2003."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce strict data retention and archival policies to prevent decades-old customer records from magnifying breach blast radii.; Advise potentially affected users to rotate credentials and watch for targeted phishing leveraging legacy account details."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "4. Week in review: Deloitte breach exposes staff data, NemesIIS attacks escalate to ransomware",
+   "url": "https://www.helpnetsecurity.com/2026/12/20/week-in-review-deloitte-breach-exposes-staff-data-nemesiis-attacks-escalate-to-ransomware/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence / Digital Identity"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "This weekly security synthesis covers a Deloitte breach exposing employee records, the escalation of NemesIIS web server attacks into full ransomware deployments, and novel cryptographic identity research. Notably, researchers constructed four working proof-of-concept attacks showing how signed attestations from the EU Digital Identity Wallet can be weaponized to verify automated bribes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Review IIS web server hardening and detection rules against NemesIIS tooling before intrusions escalate to ransomware.; Architect digital identity and verifiable credential systems to resist unintended oracle and proof-of-action abuse."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Signed credentials from digital identity systems like the EU Digital Identity Wallet can be turned into proof for automated bribes."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "5. Anthropic’s guardrails against open science will rapidly increase AI risk",
+   "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security & Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Following an update from Anthropic Responsible Scaling Officer Sam McCandlish regarding expanded safeguards on frontier AI research, this analysis critiques closed-knowledge safety paradigms. The author argues that restricting open scientific publication around frontier model capabilities concentrates control while blinding the broader security community, ultimately increasing systemic AI risk."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Evaluate how vendor restrictions on frontier AI research affect internal red-teaming and independent threat modeling.; Balance responsible disclosure guardrails with transparent peer review when establishing organizational AI safety policies."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI research."
+    },
+    {
+     "label": "Source",
+     "value": "Interconnects AI"
+    }
+   ]
+  },
+  {
+   "title": "6. v0.40.25",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Infrastructure / Patch Notes"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ollama has released version 0.40.25, introducing updates to its MLX runner, headless Linux CLI authentication behavior, and an upgrade to llama.cpp. From a security and prompt-integrity perspective, the patch fixes an issue where user message text spelling out a control token could be mishandled rather than tokenized strictly as plain text."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade local and headless Ollama deployments to v0.40.25 to ensure proper control-token sanitization against prompt injection.; Leverage the updated headless Linux sign-in handling to streamline automated server deployments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in #20661"
+    },
+    {
+     "label": "Source",
+     "value": "Release notes from ollama"
+    }
+   ]
+  },
+  {
+   "title": "7. Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning",
+   "url": "https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Architecture & Engineering"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google Research introduced Model Specializer, an experimental autonomous agent designed to adapt foundation models to domain-specific datasets using natural language instructions. The system automatically validates input data, selects evaluation metrics, and determines whether prompt optimization or parameter fine-tuning will yield better performance, achieving held-out gains in 76% of test runs."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Compare automated prompt optimization against full fine-tuning before committing compute budgets to custom security models.; Incorporate strict data-validation gates into automated LLM adaptation pipelines to prevent training data poisoning."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The agent checks data, picks metrics, and chooses between fine-tuning and prompt optimization."
+    },
+    {
+     "label": "Source",
+     "value": "MarkTechPost"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Hermes Agent v1.0.8 — Patch release merging 416 PRs across CLI, desktop, and cloud. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8"
+  },
+  {
+   "text": "Hermes Agent Canary v1.0.8 — Automated canary desktop build for macOS and Windows architectures. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261220T080916Z-v1.0.8"
+  },
+  {
+   "text": "Hermes Agent Canary v1.0.7 — Pre-release canary build artifacts for Hermes Desktop installers. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261220T064359Z-v1.0.7"
+  },
+  {
+   "text": "Hermes Agent rc.1-v1.0.8 — Release candidate tag metadata for Hermes Agent version 1.0.8. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.1-v1.0.8"
+  },
+  {
+   "text": "Datasette.io Architecture — Behind-the-scenes look at running datasette.io using Baked Data patterns. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/19/datasette-io/"
+  },
+  {
+   "text": "AI Coding Divide — Maciej Ceglowski notes sharp perception divide over AI coding assistants. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/"
+  },
+  {
+   "text": "Mixture of Experts Explained — Technical overview of how 1.1T MoE models activate 55B parameters. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/19/mixture-of-experts-explained/"
+  },
+  {
+   "text": "Inworld AI Realtime STT-1.5 — Streaming speech-to-text model launches with 58ms latency for voice agents. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/"
+  },
+  {
+   "text": "Dune Part III Review — Film review praising Denis Villeneuve's conclusion to the Dune trilogy. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/"
+  },
+  {
+   "text": "Richard Glossip Case Concludes — Legal report on the resolution of Richard Glossip's three-decade case. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/19/death-penalty-richard-glossip-final-sentence/"
+  }
+ ]
+}
