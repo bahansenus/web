@@ -1,0 +1,518 @@
+{
+ "date": "2026-12-21",
+ "published_at": "2026-12-21T13:01:15.031Z",
+ "title": "Daily Security Intelligence Briefing — December 21, 2026",
+ "threat_level": "HIGH",
+ "summary": "Active exploitation of a critical Keycloak authentication bypass threatens enterprise IAM environments alongside DPRK-linked TraderTraitor social engineering targeting crypto DevOps teams (BleepingComputer, The Hacker News). Meanwhile, newly disclosed cross-browser GPU side-channel attacks, unrevoked third-party credential breaches, and a near-doubling of exploited vulnerabilities underscore persistent identity and patching gaps (Help Net Security, Infosecurity Magazine).",
+ "tier1": [],
+ "tier2": [
+  {
+   "title": "1. Critical Keycloak flaw reportedly exploited to hijack accounts",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Access Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are reportedly exploiting a critical authentication bypass vulnerability in Keycloak in the wild. The flaw enables attackers to hijack both standard user and administrator accounts without valid passwords or multi-factor authentication completion."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit Keycloak deployments immediately for anomalous login sessions and unexpected administrator privilege escalations.; Apply latest vendor security patches and restrict external exposure of Keycloak administrative interfaces."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or completing multi-factor authentication (MFA)."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "2. FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+   "url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The FBI issued a warning detailing a social engineering campaign by North Korea-linked TraderTraitor (UNC4899/Jade Sleet) tied to the $6.3 billion Binance heist. The threat group operates fake companies to target DevOps engineers at blockchain and cryptocurrency organizations in order to compromise infrastructure and steal virtual assets."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Harden DevOps workstations and enforce strict verification protocols before executing external code or recruitment assessments.; Isolate production signing keys and deployment pipelines from developer endpoints exposed to untrusted communications."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations (DevOps) employees of blockchain and cryptocurrency companies with an aim to steal virtual assets."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. VulnCheck Flags Sharp Rise in Exploited Bugs, Exceeding CISA Figures",
+   "url": "https://www.infosecurity-magazine.com/news/vulncheck-rise-kev-cve-2026-cisa/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "VulnCheck reports that the volume of vulnerabilities exploited in the wild nearly doubled over the course of 2026. The observed exploitation footprint significantly outpaces the count tracked in CISA's Known Exploited Vulnerabilities (KEV) catalog."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Supplement CISA KEV prioritization with broader threat intelligence feeds to avoid blind spots in patch management.; Accelerate remediation SLAs for internet-facing appliances and identity infrastructure even prior to federal catalog inclusion."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "VulnCheck reports a near-doubling of exploited vulnerabilities in 2026, outpacing figures from the US federal cybersecurity agency"
+    },
+    {
+     "label": "Source",
+     "value": "Infosecurity Magazine"
+    }
+   ]
+  },
+  {
+   "title": "4. Your browser tabs can spy on each other through the GPU",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/research-gpu-side-channel-attack/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Browser & Side-Channel Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Academic researchers demonstrated GPUScope, a JavaScript-based side-channel attack allowing a malicious web tab to infer websites or videos open in adjacent tabs via shared GPU usage. Google, Mozilla, and Apple have acknowledged the cross-browser vulnerability affecting Chrome, Firefox, and Safari."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Isolate sensitive administrative and financial sessions into dedicated browser profiles or separate virtualized browsers.; Track upcoming browser engine updates from Google, Apple, and Mozilla addressing GPU side-channel leakage."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Researchers have built a browser attack called GPUScope that lets one web page work out which site or video you have open in another tab. It runs on JavaScript, and it works in Chrome, Safari, and Firefox."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "5. Washington Post, Mayo Clinic, PepsiCo, Generali, WinRAR Zero-Day, Police Accounts, and CMS Energy",
+   "url": "https://socradar.io/blog/washington-post-mayo-clinic-pepsico-winrar-zero-day/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Dark Web Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Underground forum monitoring revealed multiple high-profile dark web listings this week, including an alleged $60,000 WinRAR zero-day exploit, compromised law enforcement accounts used for fraudulent data requests, and an Okta credential listing. Threat actors also advertised datasets allegedly tied to Generali France (7.1M records), PepsiCo (420K employee records), and Mayo Clinic."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Scrutinize emergency law enforcement data requests (EDRs) with out-of-band callback verification to prevent social engineering via hijacked police accounts.; Monitor file-archiving software execution and third-party employee credential leaks across dark web telemetry."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The SOCRadar Dark Web Team observed several notable underground posts this week, including reposted leaks naming The Washington Post, Logitech and Broadcom, a claimed Mayo Clinic blood-donor data leak, 420,000 alleged PepsiCo employee records, a 7.1-million-record Generali France sale, a $60,000 WinRAR zero-day, compromised law enforcement accounts for fraudulent data requests"
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "6. Native Instruments discloses customer data breach caused by an unrevoked credential",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/native-instruments-data-breach/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Access Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Music technology firm Native Instruments disclosed a customer data breach stemming from an unrevoked technical access credential assigned to a related third party. Attackers leveraged the lingering credential to copy customer account data before the intrusion was identified on December 1, 2026."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce automated lifecycle expiration and time-bound rotation for all third-party and affiliate technical credentials.; Audit dormant service accounts and external partner tokens across production data stores."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "On 1 December 2026, Native Instruments identified that a technical access credential belonging to a related party had been used to copy a limit"
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "7. Konami Data Breach May Affect 2.2 Million Records",
+   "url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breaches"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors breached the Konami Style online retail platform, potentially exposing up to 2.2 million user records containing personal and account details. Affected users face elevated risks of credential stuffing and targeted phishing."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Monitor consumer-facing e-commerce portals for credential stuffing attacks resulting from large-scale retail leaks.; Advise users reusing credentials across gaming and retail services to rotate passwords immediately."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hackers compromised the Konami Style online service and potentially leaked account data, including personal information."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "8. GitHub AI Scan now flags weak cryptography by default",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/github-ai-scan-cryptography-default/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "GitHub has enabled weak and classical cryptography detection by default within its AI Scan code-scanning feature. Beyond simple keyword matching, the scanner evaluates context to determine how cryptographic algorithms are implemented and recommends remediation steps."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Review newly surfaced cryptographic alerts in GitHub repositories to build an accurate cryptographic bill of materials (CBOM).; Begin phasing out deprecated and classical algorithms as part of post-quantum cryptography readiness."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "GitHub added weak and classical cryptography alerts to AI Scan, a feature of GitHub code scanning, and turned them on by default for repositories that already use it."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "9. Anthropic releases Rattle, a Rust-like language, for when AI writes most code",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/anthropic-rattle-language-available/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Anthropic open-sourced Rattle as a research preview, introducing a Rust-like programming language accompanied by a proof assistant and formal x86 processor model. Rattle is designed to mathematically prove program correctness down to the compiled x86 executable bytes as AI-generated code scales, though it is not yet intended for production verification of untrusted code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Evaluate formal verification toolchains for high-assurance components where AI code generation introduces subtle logic flaws.; Heed Anthropic's research preview warning and avoid deploying Rattle in untrusted production environments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Anthropic has released Rattle, a Rust-like programming language designed so that a program’s correctness can be proved all the way down to the bytes of its compiled x86 executable."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "10. Signs of sensitive data keep turning up in workplace AI prompts",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/employee-ai-use-sensitive-data/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Governance & DLP"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An analysis of 280,000 workplace AI interactions by NROC Security found that employees route 25% of their AI file uploads through free or personal accounts. Roughly one-quarter of employees now use AI tools weekly, frequently exposing sensitive corporate data outside sanctioned enterprise tenants."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Deploy browser-level DLP controls and CASB policies to block corporate file uploads to personal generative AI accounts.; Provide sanctioned, friction-free enterprise AI workspaces paired with practical prompt security training."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Employees send a quarter of their workplace AI file uploads through free or personal accounts, and fewer than one in 20 meet the bar for using the tools effectively."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "11. Your compromised AI agent may look like a productive one",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/ankita-gupta-akto-ai-agent-monitoring/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security & SecOps"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Akto CEO Ankita Gupta highlights why traditional user behavior analytics and dwell-time metrics fail when investigating autonomous AI agents. Because compromised agents operate at machine speed without human behavioral tells, defenders must assign distinct agent identities and correlate agent execution logs directly to downstream system mutations."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Provision unique, non-shared service identities for every autonomous AI agent rather than inheriting broad user tokens.; Ensure telemetry pipelines correlate agent reasoning and tool-call logs directly with target system state changes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Gupta covers what agent logs should record, why each agent needs its own identity, and how to match an agent’s log to the system it changed."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "12. RedAmon: Open-source AI penetration testing",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/redamon-open-source-ai-penetration-testing/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Offensive Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "RedAmon has been released as an MIT-licensed, Dockerized penetration testing framework powered by configurable local or cloud AI models. Rather than merely listing theoretical vulnerabilities, the agent actively attempts exploitation to validate findings and proposes remediation patches."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Test agentic offensive tools like RedAmon in isolated staging environments to validate exploitability before attackers do.; Use local LLM backends when running AI pentesting tools against proprietary source code or sensitive internal networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Most security scanners hand you a list of problems and wish you luck. RedAmon goes further: it looks for a weakness, tries to exploit it, and can then propose the code change that closes it."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "13. From privilege creep to cyber breach",
+   "url": "https://www.csoonline.com/article/4263163/from-privilege-creep-to-cyber-breach.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Access Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Accumulated file and system permissions significantly amplify blast radius when legitimate user accounts are compromised. Organizations often rely solely on perimeter authentication while neglecting routine entitlement reviews that strip obsolete access rights."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Implement automated quarterly access reviews and role-transition workflows to revoke unneeded legacy permissions.; Pair strong MFA with strict least-privilege data access controls to contain post-compromise lateral movement."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Granted, additional authentication and restrictions can limit the scope for exposure, but permissions are a significant factor in determining what the attacker can reach."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "14. Senate approves FISA renewal, sending it to Trump",
+   "url": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Policy & Surveillance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The U.S. Senate voted 73-25 to reauthorize Section 702 of the Foreign Intelligence Surveillance Act before adjourning for the year. The short-term extension sends the bill to the White House ahead of the incoming Congress taking office next month."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Multinational enterprises handling EU-US data transfers should track upcoming June legislative debates over Section 702 reforms.; Expect continued regulatory scrutiny around federal electronic communications surveillance authorities."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Lawmakers voted 73-25 to reauthorize Section 702 of the Foreign Intelligence Surveillance Act in a final flurry of legislating before Democrats retake control of Congress next month."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "15. Congress Forces Release of Secret FISA Court Opinion on Domestic Spying Abuses",
+   "url": "https://theintercept.com/2026/12/20/fisa-surveillance-court-opinion/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Policy & Privacy"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "As part of the short-term Section 702 reauthorization through June, lawmakers mandated the public release of a classified FISA Court opinion detailing serious privacy abuses within an NSA surveillance program. The disclosure requirement sets up a major transparency battle when Congress revisits surveillance authorities next year."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Monitor the declassified FISA Court opinion for technical details regarding domestic query compliance failures.; Assess potential downstream impacts on international data privacy frameworks once the court findings become public."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The Trump administration will be forced to publish a secret court opinion detailing “serious abuses” of privacy rights in a National Security Agency spying program, after the Senate voted in the early morning hours of Sunday to grant the program a short reprieve."
+    },
+    {
+     "label": "Source",
+     "value": "The Intercept"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Meta Muse AI — Meta introduces optional Interests connector sharing AI chats across apps. (Schneier on Security)",
+   "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html"
+  },
+  {
+   "text": "November 2026 Breach Recap — SOCRadar reviews third-party breaches affecting PLAID, Nitori, and French banks. (SOCRadar)",
+   "url": "https://socradar.io/blog/major-cyber-attacks-november-2026/"
+  },
+  {
+   "text": "UK ICO Breach Statistics — UK regulator records record 3,270 cyber-related personal data breach incidents. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/ico-record-year-cyberrelated-data/"
+  },
+  {
+   "text": "AI Chip Export Controls — Congress moves to tighten AI export rules following Nvidia China probes. (SecurityWeek)",
+   "url": "https://www.securityweek.com/congress-rushes-to-tighten-ai-export-controls-in-aftermath-of-nvidia-investigations/"
+  },
+  {
+   "text": "Cybersecurity Hiring Gaps — CISOs highlight severe talent shortages in senior cloud security engineering roles. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4262226/the-hardest-cybersecurity-roles-to-fill-and-how-to-shore-up-hiring-gaps.html"
+  },
+  {
+   "text": "Account Takeover Fraud Trends — Customer account takeovers surpass synthetic identities as top financial fraud vector. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/customer-account-takeover-fraud/"
+  },
+  {
+   "text": "National Cyber Director Nomination Stalled — Senate adjourns without confirming Kirsten Davies, effectively ending her nomination. (CyberScoop)",
+   "url": "https://cyberscoop.com/senate-adjourns-without-vote-kirsten-davies-national-cyber-director/"
+  },
+  {
+   "text": "Cyber Czar Confirmation Limbo — Lawmakers adjourn for 2026 leaving National Cyber Director post vacant. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns"
+  },
+  {
+   "text": "U.S. Energy Sector Hacker Sentenced — Attacker gets 100 months in prison for Russian-backed oil infrastructure breaches. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/"
+  },
+  {
+   "text": "Wazuh v4.14.12 — Wazuh publishes maintenance release v4.14.12 for its open-source security platform. (Release notes from wazuh)",
+   "url": "https://github.com/wazuh/wazuh/releases/tag/v4.14.12"
+  },
+  {
+   "text": "n8n v2.50.17 — Workflow automation tool n8n fixes API execution streaming and credential UI. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17"
+  },
+  {
+   "text": "Hermes Agent Canary v1.0.8 — NousResearch ships canary build v1.0.8 of Hermes Desktop across macOS/Windows. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261221T065238Z-v1.0.8"
+  },
+  {
+   "text": "Prime Intellect INTELLECT-4 — Prime Intellect releases MIT-licensed 284B Mixture-of-Experts open-weight agent model. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/"
+  },
+  {
+   "text": "2026 AI Agent Frameworks — Comparison of LangGraph, OpenAI Agents SDK, Pydantic AI, and Mastra. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/"
+  },
+  {
+   "text": "Datasette Lite Web Component — Simon Willison releases npm package for self-hosting browser-based Datasette Lite. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"
+  },
+  {
+   "text": "PostgreSQL eBPF Production Tracing — Guide to tracing stripped production PostgreSQL binaries using eBPF and DWARF. (TLDR data)",
+   "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html"
+  },
+  {
+   "text": "PostgreSQL Container PID 1 Risks — Why running PostgreSQL as PID 1 causes orphaned scripts to reset connections. (TLDR data)",
+   "url": "https://stormatics.tech/blogs/postgresql-pid-1-container-signals-part-2"
+  },
+  {
+   "text": "LLM Production Evals to SLOs — Honeycomb outlines turning sampled AI agent production trace scores into SLOs. (TLDR data)",
+   "url": "https://www.honeycomb.io/blog/turn-llm-evals-in-production-into-slos"
+  },
+  {
+   "text": "Databricks Unity Ontology — Databricks launches open-source governed context layer for MCP-compatible enterprise AI. (TLDR data)",
+   "url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"
+  },
+  {
+   "text": "Figma Data OS for Agents — Figma shares Git-backed hierarchical context architecture for enterprise AI agents. (TLDR data)",
+   "url": "https://www.figma.com/blog/how-we-built-a-data-ecosystem-for-ai-agents"
+  },
+  {
+   "text": "Walmart BigQuery Cost Forensics — Walmart publishes SQL queries auditing BigQuery metadata to prune unused tables. (TLDR data)",
+   "url": "https://medium.com/walmartglobaltech/a-practical-playbook-for-bigquery-cost-forensics-part-1-whats-in-your-project-3fad89bd05e4"
+  },
+  {
+   "text": "Apache DataFusion Comet Benchmarks — Native columnar execution accelerates Apache Spark Iceberg ETL jobs by 3.7x. (TLDR data)",
+   "url": "https://datafusion.apache.org/blog/2026/12/14/comet-spark-comparison"
+  },
+  {
+   "text": "Rust Apache Hudi Variant Support — Hudi Rust implementation optimizes semi-structured data queries via typed Parquet columns. (TLDR data)",
+   "url": "https://hudi.apache.org/blog/2026/12/17/variant-in-hudi-rs"
+  },
+  {
+   "text": "Airbnb Search Filter Sequence Modeling — Airbnb boosts bookings by ranking search filters on sequential user behavior. (TLDR data)",
+   "url": "https://airbnb.tech/ai-ml/beyond-the-mlp-sequence-modeling-for-search-filter-ranking"
+  },
+  {
+   "text": "Netflix Semantic ID Recommendations — Netflix improves cold-start title recommendations using LLM-compatible semantic IDs. (TLDR data)",
+   "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4"
+  },
+  {
+   "text": "Replacing Vector Databases with Outlines — Swapping vector search for outline navigation cuts P99 document latency. (TLDR data)",
+   "url": "https://www.techtarget.com/news/what-removing-a-vector-database-taught-me-about-ai/886073"
+  },
+  {
+   "text": "Factory Floor Telemetry Modeling — Best practices for preserving event timing and downtime codes in industrial data. (TLDR data)",
+   "url": "https://hackernoon.com/what-software-engineers-get-wrong-about-factory-floor-data"
+  },
+  {
+   "text": "Military Court-Martial Sentencing Investigation — Investigation finds retirement-eligible U.S. troops receive lighter sentences in sex crime convictions. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/21/military-sexual-assault-retirement-hegseth/"
+  },
+  {
+   "text": "EEOC Nominee Vote Withdrawn — Senate adjourns without voting on Equal Employment Opportunity Commission nominee Matthew Zandi. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/20/trump-abortions-eeoc-matt-zandi-vote/"
+  }
+ ]
+}
