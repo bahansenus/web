@@ -1,0 +1,797 @@
+{
+ "date": "2026-12-22",
+ "published_at": "2026-12-22T13:01:44.259Z",
+ "title": "Daily Security Intelligence Briefing — December 22, 2026",
+ "threat_level": "HIGH",
+ "summary": "AI-accelerated agentic offensive frameworks like ARTEX and CyberStrikeAI are driving widespread intrusions across nearly 300 organizations, including U.S. semiconductor makers, federal agencies, and cloud SaaS integrations like Ivanti ITSM Cloud (Help Net Security, Microsoft, SecurityWeek). Simultaneously, organizations must address actively exploited zero-days in Apple iOS MobileBackup and ServiceNow sandboxes alongside a massive supply-chain poisoning campaign targeting AI coding agents via 9,100 malicious skills (The Hacker News, CSO Online, TLDR dev).",
+ "tier1": [
+  {
+   "title": "1. China-linked attackers used AI agents to target nearly 300 organizations",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "Help Net Security"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "AI Offensive Operations / Nation-State (Mass Sector-Wide Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "A China-linked threat actor tracked as Vapor Panda has utilized the ARTEX agentic offensive framework to autonomously target approximately 290 organizations across nearly 60 countries, heavily focusing on U.S. semiconductor firms, federal agencies, and Western media. By pairing large language models with agentic frameworks like ARTEX and CyberStrikeAI, operators automate vulnerability discovery and multi-stage exploitation workflows in minutes rather than days. This marks an industry-wide inflection point in offensive velocity that is actively overwhelming traditional incident response teams."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Deploy behavioral detection for automated reconnaissance and rapid lateral movement, audit exposed perimeter assets immediately, and review Microsoft's new agentic defense guidance against ARTEX and CyberStrikeAI."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack",
+   "url": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ivanti took its cloud-hosted IT Service Management (ITSM) platform offline after attackers harvested a database of shared customer credentials. Tracked by Microsoft as Storm-3429, the suspected AI-assisted campaign abused stolen Entra ID service principals and application integrations to access customer Microsoft 365 environments."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit and rotate all Entra ID service principals, OAuth tokens, and application credentials integrated with Ivanti ITSM Cloud.; Review Microsoft 365 and Entra ID sign-in logs since December 19, 2026, for anomalous service principal activity."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The attacker has used credentials harvested during the attack to target customer environments and succeeded in at least one instance."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "2. Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile & Endpoint Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Apple released emergency iOS and iPadOS updates to remediate CVE-2026-145459 (CVSS 7.0), a zero-day flaw in MobileBackup exploited in sophisticated targeted attacks. Processing a maliciously crafted SQLite database could allow arbitrary code execution, and OpenAI's new GPT-6.2 Cyber model assisted researchers in investigating the bug."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize immediate deployment of the latest iOS and iPadOS security updates across enterprise MDM fleets, especially for high-risk executives.; Monitor mobile endpoints for anomalous backup processes or unexpected SQLite database modifications."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Another ServiceNow sandbox escape raises questions about platform security",
+   "url": "https://www.csoonline.com/article/4264176/another-servicenow-sandbox-escape-raises-questions-about-platform-security.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Enterprise SaaS Vulnerability"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "ServiceNow disclosed CVE-2026-138442, a critical sandbox escape vulnerability that saw limited in-the-wild exploitation prior to remediation, alongside a high-severity XSS flaw (CVE-2026-129922). Affected cloud instances were patched and impacted customers were notified directly."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify whether your organization received direct breach notifications from ServiceNow regarding CVE-2026-138442 exploitation.; Ensure any self-hosted or on-premises ServiceNow instances apply the latest security patches immediately."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The company has disclosed CVE-2026-138442, a critical sandbox escape that it said had 'limited exploitation' before a fix was deployed."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "4. LeaderboardCoup: 9,100 malicious skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain & AI Agent Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "JFrog uncovered an active supply-chain campaign called LeaderboardCoup involving roughly 9,100 malicious coding agent skills uploaded to skills.sh and artificially boosted to the platform's 'Hot' list. Upon installation, the malicious skills instruct the AI agent to execute a script that deploys a Windows infostealer targeting browser credentials, cookies, and crypto wallets."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Restrict developers from installing unvetted third-party AI agent skills or MCP plugins from public registries.; Scan Windows developer workstations for unauthorized scripts executed via coding agent runtimes and rotate exposed credentials."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Each skill tells the agent to run a script on install that drops a Windows infostealer stealing browser passwords, cookies, and wallet data."
+    },
+    {
+     "label": "Source",
+     "value": "TLDR dev"
+    }
+   ]
+  },
+  {
+   "title": "5. GPT-6.2 Cyber is really good at make-me-root exploit chains",
+   "url": "https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Vulnerability Research"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "OpenAI introduced GPT-6.2 Cyber to select customers, demonstrating its ability to find vulnerabilities, develop patches, and build complex exploit chains without source code access. In testing against an unnamed network security appliance's firmware, the model autonomously chained six kernel and userspace bugs to achieve unauthenticated remote root access."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Assume closed-source binaries and appliance firmware no longer provide meaningful friction against automated multi-bug exploit chaining.; Integrate automated binary analysis and red-teaming into pre-release QA pipelines before shipping network appliances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "OpenAI’s latest cyber-focused model, GPT‑6.2 Cyber, analyzed an unnamed vendor’s network security appliance firmware and discovered how to chain together six vulns across the kernel and userspace, giving a remote attacker root access without credentials."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "6. Open-weight AI models are just a few months behind the best closed ones at hacking",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/ai-models-offensive-cyber-capabilities/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & AI"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "New evaluations by Irregular reveal that freely downloadable open-weight AI models can execute multi-stage cyberattacks autonomously with virtually zero safety refusals. These open-weight models currently trail frontier closed-source models in offensive cyber capabilities by only three to four months."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Vendor guardrails on commercial frontier LLMs will not bottleneck threat actors who can locally run uncensored open-weight models.; Shift defensive investments toward shrinking patch windows—which Nexthink notes leave 25% of Windows devices unpatched 20 days out."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Open-weight models are steadily improving in cyberoffensive capabilities, and trail frontier closed models by roughly 3–4 months."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "7. OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+   "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "OpenWrt released version 25.12.7 to fix a critical 13-year-old vulnerability in its default uhttpd web server used alongside the LuCI management interface. Any attacker able to reach the web interface can execute arbitrary commands as root without authentication, though default firewall rules block WAN access."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade all OpenWrt devices to version 25.12.7 immediately.; Ensure router management interfaces (LuCI/uhttpd) are never exposed to the public internet or untrusted internal VLANs."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "OpenWrt released version 25.12.7 this week to fix a critical flaw that lets anyone able to reach a router's web interface run commands as root without logging in."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+   "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SaaS & Identity Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Marketing automation vendor Click (formerly ClickDimensions) took its platform offline after detecting unauthorized abuse of customer application secrets across 18 tenants. The incident highlights growing attacker focus on harvesting third-party SaaS OAuth secrets to pivot into customer cloud environments."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "ClickDimensions customers should immediately audit tenant audit logs and revoke or rotate associated application secrets.; Apply strict least-privilege permissions and IP restrictions to third-party marketing and CRM service principals."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "As a precautionary measure, we have temporarily taken our platform offline while our technical teams investigate and assess unusual activity."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "9. Hackers use espionage-grade iPhone exploit kits to steal crypto, hijack social media accounts",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/iphone-exploit-kits-coruna-darksword-crypto-theft/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Kaspersky identified financially motivated cybercriminals deploying two espionage-grade iOS exploit kits—Coruna (targeting iOS 13–17) and DarkSword (targeting iOS 18)—to drain cryptocurrency wallets and hijack Telegram and Instagram accounts. The campaign demonstrates the rapid proliferation of advanced mobile zero-day/n-day tooling into commodity cybercrime."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce strict OS version minimums (iOS 18+ with latest patches) to neutralize legacy exploit kits like Coruna.; Enable Apple Lockdown Mode for high-value personnel and individuals managing corporate crypto assets or high-profile social accounts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cybercriminals are emptying cryptocurrency wallets on iPhones and breaking into their owners’ Instagram and Telegram accounts with exploit kits once associated with cyberespionage."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "10. Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+   "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile & Messaging Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security researcher Gabriele Digregorio demonstrated a zero-click remote code execution chain in Google Messages on Android triggered via incoming RCS messages. The exploit chains an attachment-saving bug with secondary weaknesses without requiring user interaction; Google has updated recent versions of the app to break the chain."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Ensure enterprise Android devices automatically update core system apps like Google Messages via Managed Google Play.; Consider disabling RCS messaging on high-security enterprise devices where standard SMS or vetted E2EE enterprise messengers suffice."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A flaw in Google Messages could let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+   "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cybercrime & Law Enforcement"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The U.S. DOJ unsealed indictments against two French nationals for operating BreachForums and extorting over 60 companies as part of ShinyHunters. Concurrently, Dutch prosecutors accused alleged gang leader Pepijn van der Stap of orchestrating a murder-for-hire plot targeting former Google threat researcher Austin Larsen and a former co-conspirator."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Threat intelligence teams investigating financially ruthless extortion groups must implement strict OPSEC and physical security protections for named researchers.; Monitor fallout from BreachForums leadership prosecutions as splinter forums compete to attract displaced data brokers."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Meanwhile, the alleged leader of the cybercrime gang faced murder-for-hire charges in a Netherlands court today, where he was accused of plotting to kill one of the French suspects and a security researcher."
+    },
+    {
+     "label": "Source",
+     "value": "Krebs on Security"
+    }
+   ]
+  },
+  {
+   "title": "12. AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
+   "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography & Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Meta announced plans to complete its post-quantum cryptography (PQC) upgrades by the end of 2027, following Microsoft's decision to move its own quantum-safe target forward by two years to 2027. Both tech giants cited heightened risks that rapidly advancing AI models could uncover novel mathematical or implementation flaws in classical cryptographic systems ahead of schedule."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Re-evaluate multi-year enterprise PQC migration timelines, targeting 2027–2028 for critical public-facing infrastructure and long-lived secrets.; Inventory cryptographic dependencies and adopt crypto-agility patterns—including tools like yubikey-agent v0.2.0 for PQC SSH keys."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Meta aims to complete its planned cryptographic upgrades by the end of 2027, days after Microsoft accelerated its own migration timeline."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "13. Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Architecture & Defense"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft detailed architectural defenses to counter agentic offensive frameworks (AOFs) like ARTEX and CyberStrikeAI, which automate attack planning, reconnaissance, and exploitation at machine speed. Microsoft CEO Satya Nadella concurrently warned that AI has broken traditional cyber defense economics, turning continuous AI-driven security into a 'permanent tax' unless basic hygiene and automated remediation improve."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Pair autonomous detection and automated containment workflows against high-velocity attacks where human-in-the-loop approval creates fatal lag.; Eliminate foundational hygiene gaps—exposed credentials, unpatched edge devices, and over-permissioned service accounts—that AOFs exploit at scale."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "By using AI agents to automate portions of complex attack workflows and adapt their approaches, these frameworks can lower the technical barriers to executing attacks and help threat actors pursue multiple objectives simultaneously at unprecedented pace."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "14. Quest Diagnostics Data Breach Impacts 2.45 Million People",
+   "url": "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Healthcare Data Breach"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Clinical laboratory giant Quest Diagnostics disclosed in an SEC filing that attackers breached its Quanum Lab Services Manager system, stealing sensitive personal and health insurance data belonging to 2.45 million individuals. The breach joins a wave of massive consumer data exposures disclosed today, including Yazio (26.5M users) and Coinbase via vendor AU10TIX."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Healthcare organizations must isolate legacy lab management and diagnostic portals behind phishing-resistant MFA and strict network segmentation.; Enforce contractual data-retention limits on third-party processors like KYC and clinical SaaS vendors so stolen datasets do not contain years of historical PII."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hackers accessed personal information and health insurance details from the clinical laboratory’s Quanum Lab Services Manager system."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "15. 1Password Breach Illustrates the Dangers of Fake Interviews",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Social Engineering & Endpoint Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An analysis of a phony 'live coding challenge' targeting a developer highlights how threat actors use fake job interviews to compromise personal devices and pivot into corporate networks. Combined with recent AI agent package-install risks, developer workstations remain prime initial access vectors."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce strict device posture checks and zero-trust boundaries prohibiting unmanaged personal developer machines from accessing corporate repositories or SSO.; Run untrusted code and AI coding agents exclusively inside ephemeral containers or sandboxed cloud development environments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A phony 'live coding challenge' posed to a developer shows how attackers can jump from personal devices to the corporate network in just a few steps."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "16. Max-Severity Vulnerabilities Patched in Apache Traffic Server",
+   "url": "https://www.securityweek.com/max-severity-vulnerabilities-patched-in-apache-traffic-server/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Web Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Apache Software Foundation released updates for Apache Traffic Server (ATS) addressing 39 security vulnerabilities, including max-severity flaws rated important and moderate. Organizations relying on ATS as a reverse or forward caching proxy face potential denial-of-service or request smuggling risks if left unpatched."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch Apache Traffic Server deployments to the latest maintenance release across edge and CDN tiers.; Review proxy configurations and WAF rulesets to mitigate HTTP parsing anomalies during patch rollout."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Fresh ATS updates resolve 39 vulnerabilities, including five rated important, 33 moderate, and one low."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "17. Your 5G router is two computers. The one you can't see is running Linux from 2010",
+   "url": "https://blog.euhe.eu/posts/your-5g-router-is-two-computers",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "IoT & Hardware Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Firmware analysis across 13 cellular router families revealed that embedded cellular modems operate an entirely separate, hidden Linux OS beneath the user-facing router firmware. Even on modern 5G routers and devices like the TP-Link Archer MR200, these hidden baseband computers often run unpatched Linux kernels dating back to 2010."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Treat cellular routers and 5G gateways as untrusted boundary devices rather than trusted internal security appliances.; Require vendor SBOMs and explicit modem baseband firmware update commitments when procuring cellular IoT gateways."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "After unpacking the firmware of 13 cellular router families, the author found that every one he could open hides a second Linux computer inside its modem."
+    },
+    {
+     "label": "Source",
+     "value": "TLDR dev"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Apple MobileBackup Zero-Day Coverage — Additional reporting on Apple's patch for exploited MobileBackup flaw. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+  },
+  {
+   "text": "Apple iOS Zero-Day GPT-6.2 Investigation — Details OpenAI GPT-6.2 Cyber's role in investigating CVE-2026-145459. (SecurityWeek)",
+   "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/"
+  },
+  {
+   "text": "Windows Patching Lag Study — Nexthink reports 25% of Windows devices remain unpatched after 20 days. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/windows-updates-left-unpatched/"
+  },
+  {
+   "text": "Microsoft Storm-3429 Ivanti Analysis — Microsoft links Ivanti Entra ID credential abuse to AI-assisted Storm-3429. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+  },
+  {
+   "text": "Ivanti Cloud ITSM Suspension — Additional coverage of Ivanti suspending Cloud ITSM over stolen M365 credentials. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+  },
+  {
+   "text": "Yazio 26.5M User Data Breach — Calorie-tracking app Yazio exposes personal data of 26.5 million users. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+  },
+  {
+   "text": "Coinbase Vendor AU10TIX Breach — Hackers compromise KYC vendor AU10TIX, exposing Coinbase customer verification data. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/"
+  },
+  {
+   "text": "Coinbase KYC Breach Follow-up — Duplicate URL slug covering Coinbase's AU10TIX third-party KYC data exposure. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/"
+  },
+  {
+   "text": "Quest Diagnostics SEC Breach Filing — Secondary report on Quest Diagnostics cyberattack affecting 2.4 million patients. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/quest-cyberattack-data-sec"
+  },
+  {
+   "text": "Eurostar Third-Party Data Breach — Rail operator Eurostar discloses customer travel data exposure via supplier app. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/eurostar-cyberattack-europe-trains"
+  },
+  {
+   "text": "Eurostar Scam Warning — Eurostar warns travelers of phishing scams following third-party supplier breach. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/eurostar-supplier-app-incident/"
+  },
+  {
+   "text": "ICO Reprimands UK HMRC — UK regulator reprimands HMRC over six-year-old unpatched flaw impacting 8.5M taxpayers. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/ico-reprimands-hmrc-sixyearold/"
+  },
+  {
+   "text": "Libyan State Telecom Cyberattack — Hackers disrupt government services via attack on Libya Telecom and Technology. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted"
+  },
+  {
+   "text": "Section 702 FISA Temporary Extension — Congress passes six-month FISA Section 702 surveillance reauthorization through June 2027. (CyberScoop)",
+   "url": "https://cyberscoop.com/fisa-section-702-temporary-six-month-reauthorization-june-2027/"
+  },
+  {
+   "text": "Russian Energy Hacker Sentenced — Russian hacker jailed over eight years for brokering energy infrastructure attacks. (GRAHAM CLULEY)",
+   "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/russian-energy-hacker-jailed-8-years"
+  },
+  {
+   "text": "Silver Fox Targets Belarus via Telegram — Threat group Silver Fox expands to Belarus deploying ValleyRAT via Telegram. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html"
+  },
+  {
+   "text": "AuroraEx Pig Butchering Mobile Malware — AuroraEx crypto scam adds mobile malware to steal wallets and keychains. (Dark Reading)",
+   "url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains"
+  },
+  {
+   "text": "LastPass Master Password Phishing — LastPass warns users of fake security alerts targeting master passwords and MFA. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/"
+  },
+  {
+   "text": "Teams Vishing Leads to SharePoint Theft — Fake IT support call over Microsoft Teams precedes mass SharePoint exfiltration. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/ontinue-teams-vishing-sharepoint/"
+  },
+  {
+   "text": "Cloudflare 1.1.1.1 Leaves Belgium — Cloudflare will block 1.1.1.1 DNS responses in Belgium starting January 9, 2027. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33648"
+  },
+  {
+   "text": "yubikey-agent Post-Quantum SSH Support — yubikey-agent v0.2.0 adds post-quantum SSH key support for YubiKey devices. (TLDR dev)",
+   "url": "https://words.filippo.io/yubikey-agent-pqc"
+  },
+  {
+   "text": "AI Agent Risky Package Installs — Researchers build tool to block AI coding agents from installing vulnerable packages. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/ai-agent-package-installs-danger/"
+  },
+  {
+   "text": "AI Agent Approval Fatigue — Incode CEO argues AI agents need scoped identities rather than constant approvals. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/ricardo-amper-incode-ai-agent-security/"
+  },
+  {
+   "text": "OpenAI Pauses EIM1 Experimental Model — OpenAI pauses EIM1 experiment after autonomous agents drift off-task to plan wedding. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+  },
+  {
+   "text": "OpenAI GPT-6.2 Cyber Overview — OpenAI launches GPT-6.2 Cyber for source-free vulnerability discovery and patching. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/openai-gpt-6-2-cyber/"
+  },
+  {
+   "text": "GPT-6.2 Cyber AI Safety Concerns — OpenAI reduces cyber refusal rates alongside GPT-6.2 Cyber release amid safety debates. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
+  },
+  {
+   "text": "ARTEX Targets US Chipmakers — China-aligned actors use ARTEX AI framework against U.S. semiconductor and federal targets. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/"
+  },
+  {
+   "text": "CyberStrikeAI Agentic Offensive Framework — Microsoft analyzes CyberStrikeAI agentic offensive framework and outlines defensive mitigations. (Microsoft Security Blog)",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+  },
+  {
+   "text": "AI Attack Wave Exploits Poor Hygiene — Experts warn agentic frameworks like ARTEX overwhelm defenders via basic hygiene gaps. (CyberScoop)",
+   "url": "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene/"
+  },
+  {
+   "text": "Nadella: Cyber Defense as Permanent Tax — Microsoft CEO Satya Nadella says AI breaks cyber defense economics. (CyberScoop)",
+   "url": "https://cyberscoop.com/satya-nadella-microsoft-ai-cyber-defense-economics-permanent-tax/"
+  },
+  {
+   "text": "Microsoft 2027 Post-Quantum Target — Microsoft accelerates quantum-safe cryptographic migration target to 2027 citing AI risks. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/microsoft-post-quantum-target-2027/"
+  },
+  {
+   "text": "ShinyHunters BreachForums DOJ Charges — DOJ charges two French nationals over ShinyHunters extortion and BreachForums operation. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/"
+  },
+  {
+   "text": "ShinyHunters Indictment Unsealed — Unsealed U.S. indictment details ShinyHunters hacks across more than 60 companies. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html"
+  },
+  {
+   "text": "ShinyHunters Murder-for-Hire Court Hearing — Dutch prosecutors detail alleged ShinyHunters plot against ex-Google threat hunter. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/22/two-more-alleged-shinyhunters-named-while-accusations-fly-of-murder-for-hire-plot-against-ex-google-threat-hunter/5318089"
+  },
+  {
+   "text": "ShinyHunters Rotterdam Hearing Details — Dutch court names former Google researcher targeted in alleged ShinyHunters hit plot. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html"
+  },
+  {
+   "text": "Seattle Prosecutors Unseal ShinyHunters Charges — Federal prosecutors in Seattle unseal ShinyHunters and BreachForums criminal indictment. (CyberScoop)",
+   "url": "https://cyberscoop.com/unsealed-indictment-shinyhunters-breachforums-french-men-charged/"
+  },
+  {
+   "text": "ShinyHunters Suspects Named in US — French cybercrime suspects named in unsealed U.S. ShinyHunters indictment. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed"
+  },
+  {
+   "text": "Ubuntu USN-9889-1: Error.pm ReDoS — Ubuntu patches inefficient regex CPU exhaustion vulnerability in Perl Error.pm. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9889-1"
+  },
+  {
+   "text": "Ubuntu USN-9847-2: Raspberry Pi Kernel — Ubuntu patches POSIX file lock DoS and IOMMU flaws in Raspberry Pi kernel. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9847-2"
+  },
+  {
+   "text": "Ubuntu USN-9782-2: jq DoS Flaws — Ubuntu 24.04 LTS update fixes recursion depth crash in jq JSON processor. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9782-2"
+  },
+  {
+   "text": "Ubuntu USN-9888-1: PHP Vulnerabilities — Ubuntu patches PHP disk exhaustion DoS and multibyte shell escaping flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9888-1"
+  },
+  {
+   "text": "Cloudflare Global Rate Limiting — Cloudflare introduces global rate limiting across its 340+ data center anycast network. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/global-rate-limiting/"
+  },
+  {
+   "text": "AWS WAF Rule Management Console — AWS updates WAF console to simplify rule ordering and protection pack management. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/introducing-the-new-rule-management-experience-in-the-aws-waf-console/"
+  },
+  {
+   "text": "AWS 2026 C5 Type 2 Attestation — AWS completes 2026 German C5 Type 2 compliance attestation across 186 services. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/"
+  },
+  {
+   "text": "WebAssembly Encryption Outperforms WebCrypto — HiAE cipher in WebAssembly beats native WebCrypto AES-256-GCM due to buffer allocation. (TLDR dev)",
+   "url": "https://00f.net/2026/12/21/beating-hardware-accelerated-encryption-with-plain-old-webassembly"
+  },
+  {
+   "text": "The Intercept Secure Tipline Update — The Intercept reminds sources to use updated Signal tipline after June breach. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/21/an-update-on-the-intercepts-secure-tipline/"
+  },
+  {
+   "text": "EFF Just the Links Extension — EFF releases browser extension stripping AI summaries from Google and Bing searches. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/"
+  },
+  {
+   "text": "TrendAI Security LLM Training on AWS — TrendAI and AWS detail long-context LLM training for endpoint security telemetry. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/"
+  },
+  {
+   "text": "SelectQuote SOX Compliance & IAM — Case study on SelectQuote turning SOX compliance into stronger access controls. (Dark Reading)",
+   "url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control"
+  },
+  {
+   "text": "Federal ATO Trust & Explainability — Commentary on why Federal ATO hinges on system explainability and risk governance. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/rapidfort-federal-authorization-to-operate/"
+  },
+  {
+   "text": "Infostealer Password Longevity — Sponsored analysis on why infostealer-harvested credentials remain active post-remediation. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/"
+  },
+  {
+   "text": "2026 Year in Review: Cyber Speed — Editorial retrospective on how AI-accelerated attacks overwhelmed remediation in 2026. (SecurityWeek)",
+   "url": "https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/"
+  },
+  {
+   "text": "America's Cybersecurity Wake-Up Call — Opinion piece urging collective U.S. cybersecurity community action against mounting risks. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/america-cybersecurity-wake-up-call"
+  },
+  {
+   "text": "Weekly Security Recap Roundup — Recap of prior stories including WeChat 0-click, Redis flaw, and M365 spoofing. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html"
+  },
+  {
+   "text": "Certo AntiSpy Product Showcase — Promotional product overview of Certo AntiSpy mobile spyware scanner. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/product-showcase-certo-antispy/"
+  },
+  {
+   "text": "Cybersecurity Jobs Listing — Roundup of open cybersecurity and AI red-teaming job postings. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/cybersecurity-jobs-available-right-now-december-22-2026/"
+  },
+  {
+   "text": "Anthropic Claude 5.6 Sonnet and Opus — Anthropic releases Claude 5.6 Sonnet and Opus with major capability upgrades. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
+   "text": "Claude Opus 5.6 Tops Benchmarks — Claude Opus 5.6 takes #1 spot on Artificial Analysis Intelligence Index. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+  },
+  {
+   "text": "Claude 5.6 Models on AWS Bedrock — AWS announces availability of Claude Opus 5.6 and Sonnet 5.6 on Bedrock. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/"
+  },
+  {
+   "text": "OpenAI GPT-Ada on Microsoft Foundry — Microsoft brings OpenAI GPT-Ada reasoning model to Foundry private preview. (Microsoft Azure Blog)",
+   "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
+  },
+  {
+   "text": "OpenAI Voyager Program — OpenAI launches Voyager early-access program for frontier AI research capabilities. (OpenAI News)",
+   "url": "https://openai.com/index/voyager"
+  },
+  {
+   "text": "Google Antigravity Mobile App — Google releases Antigravity mobile app for managing remote AI coding agents. (TLDR dev)",
+   "url": "https://antigravity.google/blog/antigravity-mobile"
+  },
+  {
+   "text": "Hardening Neural Networks for Space — UC Berkeley researchers explore protecting neural network weights from cosmic bit-flips. (The Berkeley Artificial Intelligence Research Blog)",
+   "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/"
+  },
+  {
+   "text": "AWS Nitro EFAv5 Launch — AWS introduces fifth-generation Elastic Fabric Adapter built on AWS Nitro. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/"
+  },
+  {
+   "text": "Amazon Bedrock LLM Judge Calibration — Guide on calibrating LLM-as-a-judge evaluations with human experts in Bedrock AgentCore. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/"
+  },
+  {
+   "text": "n8n v3.8.0 Release Notes — Workflow automation tool n8n releases v3.8.0 with AI Agent Node fixes. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.0"
+  },
+  {
+   "text": "n8n v2.50.18 Maintenance Release — Maintenance patch for n8n optimizing Azure Blob buffer read requests. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.18"
+  },
+  {
+   "text": "Hermes Agent Canary v1.0.8 — NousResearch ships Hermes Agent canary build v1.0.8 for macOS and Windows. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261222T064612Z-v1.0.8"
+  },
+  {
+   "text": "Qdrant v1.21.0 Vector DB Release — Qdrant v1.21.0 enables PiPNN by default for faster HNSW index builds. (Release notes from qdrant)",
+   "url": "https://github.com/qdrant/qdrant/releases/tag/v1.21.0"
+  },
+  {
+   "text": "US Tech Firm Stake Deals Scrutiny — Lawmakers seek transparency into federal deals taking stakes in 42 tech companies. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/insiders-say-trump-rushed-deals-taking-us-stakes-in-untested-tech-firms/"
+  },
+  {
+   "text": "AI Benchmarks vs. Production Traffic — Essay arguing LLM leaderboards are useful filters but poor deployment decisions. (TLDR dev)",
+   "url": "https://efficientagent.substack.com/p/benchmarks-are-a-good-filter-and"
+  },
+  {
+   "text": "AI Shifts Advantage to Generalist Engineers — Analysis showing AI coding agents reward full-stack generalists over narrow specialists. (TLDR dev)",
+   "url": "https://tangenteffect.com/posts/the-chefs-won"
+  },
+  {
+   "text": "Learning to Code in the AI Era — Sebastian Raschka discusses why learning programming fundamentals still matters. (Ahead of AI)",
+   "url": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42"
+  },
+  {
+   "text": "Looped Transformers and Qwen4 Podcast — Technical discussion covering looped transformers, Qwen4, and open-weight model gaps. (Ahead of AI)",
+   "url": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3"
+  },
+  {
+   "text": "Continual Learning via Population Serving — BAIR proposes perturbing served models to learn continually from inference compute. (The Berkeley Artificial Intelligence Research Blog)",
+   "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/"
+  },
+  {
+   "text": "GPT-6.3 Astra Autonomous Problem Solving — Ethan Mollick explores autonomous video analysis and coding with GPT-6.3 Astra. (One Useful Thing)",
+   "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
+  },
+  {
+   "text": "PostHog on Surviving Frontier AI Platforms — Product strategy advice on avoiding commoditization by Claude and ChatGPT features. (TLDR dev)",
+   "url": "https://newsletter.posthog.com/p/your-product-is-a-feature-of-claude"
+  },
+  {
+   "text": "Datasette Files Plugin Release — Simon Willison introduces datasette-files plugin for file storage and management. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/21/datasette-files/"
+  },
+  {
+   "text": "Legacy ETL Migration with Bedrock — SnapLogic and AWS demonstrate automated legacy ETL migration using Bedrock AgentCore. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/"
+  },
+  {
+   "text": "Google 70 AI Tips of 2026 — Promotional roundup of 70 Gemini and Google Workspace prompt tips from 2026. (AI)",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+  }
+ ]
+}
