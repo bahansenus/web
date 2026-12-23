@@ -1,0 +1,725 @@
+{
+ "date": "2026-12-23",
+ "published_at": "2026-12-23T13:02:04.372Z",
+ "title": "Daily Security Intelligence Briefing — December 23, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Agentic offensive frameworks (AOFs) like ARTEX have triggered a 3,000% December surge in incident response calls and enabled Storm-3429 to breach Ivanti's ITSM cloud and pivot into downstream Microsoft Entra ID tenants (Cloudflare, Microsoft Security Blog). Defenders also face active zero-day exploitation across ServiceNow AI Platform, Apple iOS MobileBackup, and Trellix HX appliances alongside sprawling AI developer supply-chain compromises in PyMilvus, Vercel skills, and GitHub (SecurityWeek, CyberScoop, CSO Online, BleepingComputer).",
+ "tier1": [
+  {
+   "title": "1. Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "Microsoft Security Blog"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cloud Identity & Supply Chain / CRITICAL (Active Downstream Exploitation)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Threat actor Storm-3429 leveraged agentic offensive frameworks (AOFs) to compromise Ivanti's commercial ITSM cloud database, forcing Ivanti to take its entire hosted ITSM service offline indefinitely. Using stolen customer integration credentials and service principals, the attackers pivoted into downstream enterprise Microsoft Entra ID tenants to conduct Microsoft Graph reconnaissance and access corporate mailboxes. Crucially, Microsoft discovered that the intruders minted new client secrets on other Entra ID applications within victim tenants, establishing backdoor persistence that survives standard credential rotation."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately rotate all credentials, certificates, and service principals integrated with Ivanti Cloud ITSM, audit Microsoft Entra ID audit logs for newly created application client secrets or key IDs since December 17, and revoke unauthorized OAuth app consents."
+    }
+   ]
+  },
+  {
+   "title": "2. Lessons from the front lines: Defending against AI-powered cyber attacks",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Cloudflare Blog"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Threat Landscape / CRITICAL (3,000% IR Surge)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Cloudflare's REACT Incident Response Unit reports a 3,000% increase in incident response engagements since December 1, driven by widespread operationalization of agentic offensive frameworks (AOFs) such as ARTEX. Both nation-state actors targeting government networks and financially motivated groups are deploying autonomous offensive agents to compress reconnaissance, exploitation, and lateral movement to machine speed. Concurrent AOF-driven disruptions at Ivanti, Duke University, and Carnegie Mellon University confirm an industry-wide inflection point requiring immediate shifts toward automated containment and tighter identity boundaries."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Transition defensive detection from static single-request signatures to behavioral pattern blocking, enforce phishing-resistant MFA and strict workload identity scoping, and pre-stage automated credential revocation playbooks for machine-speed intrusions."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+   "url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Enterprise SaaS / Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "ServiceNow and CISA issued urgent warnings regarding a critical sandbox escape vulnerability in the ServiceNow AI Platform that is actively exploited in the wild. Successful exploitation enables unauthenticated remote attackers to achieve arbitrary code execution on vulnerable instances."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Unauthenticated attackers can trigger a sandbox escape for full remote code execution.; Organizations running self-hosted or delayed-patch ServiceNow AI Platform instances must apply emergency updates immediately."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "2. Apple patches iPhone flaws, including one suspected in targeted attacks",
+   "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Apple released iOS 27.3.1 to remediate three security flaws, headlined by CVE-2026-145459, a zero-day vulnerability in the MobileBackup component. Apple noted the flaw was likely leveraged in highly sophisticated attacks against targeted individuals via maliciously crafted SQLite databases."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "CVE-2026-145459 targets device backup processing via malformed SQLite databases.; Enterprise MDM administrators should enforce rapid upgrades to iOS 27.3.1, especially for high-risk executives and journalists."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The exploited flaw, tracked as CVE-2026-145459, resides in MobileBackup, which handles device backups."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "3. Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+   "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors compromised nine high-traffic news websites across six countries, including the Gulf's Khaleej Times, to serve the Coruna and DarkSword iOS exploit chains. Visitors to these watering holes risk silent theft of iPhone credentials, messages, and cryptocurrency wallets."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Major regional media outlets remain prime watering-hole vectors for mobile exploit kits.; Enabling iOS Lockdown Mode and maintaining current OS patch levels mitigates exposure to web-delivered exploit chains."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A cluster of nine news sites in the U.A.E., Turkey, Argentina, Venezuela, Nigeria, and Georgia has been observed serving the Coruna and DarkSword exploit chains."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. PyMilvus release hijacked to target cloud and AI developer credentials",
+   "url": "https://www.csoonline.com/article/4264866/pymilvus-release-hijacked-to-target-cloud-and-ai-developer-credentials.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Software Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers compromised the official release pipeline of PyMilvus, the Python SDK for Zilliz's Milvus vector database, publishing a trojanized version 3.0.6 to PyPI. Although the embedded stealer contained bugs, it was designed to harvest AWS, Azure, Kubernetes, source code, and AI tooling credentials from developer environments."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit Python dependency trees and CI/CD build logs for any ingestion of PyMilvus 3.0.6.; Rotate cloud, Kubernetes, and AI API credentials on developer workstations or build runners that pulled the tainted release."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A malicious version of PyMilvus, the official Python SDK for Zilliz’s open-source Milvus vector database, put cloud, source code and AI tool credentials at risk after attackers published it through the project’s own release pipeline, security researchers have warned."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "5. Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+   "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Vercel purged 9,100 rogue AI agent skills after attackers gamed the skills.sh popularity rankings to push malicious packages to the top of trending lists. Developers instructing coding agents to install these skills inadvertently deployed Windows infostealers targeting browser cookies, crypto wallets, and gaming sessions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Treat third-party AI agent skills and MCP plugins as untrusted executable code requiring formal vetting.; Hunt for Windows infostealer indicators across engineering endpoints where developers use autonomous coding assistants."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "6. Shai-Hulud-like worm targeting AI agents via GitHub",
+   "url": "https://www.csoonline.com/article/4264509/shai-hulud-like-worm-targeting-ai-agents-via-github.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security / Malware"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers uncovered an active, self-propagating campaign dubbed 'AI Hulud' that has infected over 400 repositories across roughly 50 hijacked GitHub accounts. Modeled after the Shai-Hulud worm, the malware abuses stolen GitHub tokens to spread loaders specifically engineered to compromise AI coding agents."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Restrict GitHub personal access token scopes and enforce short expiration windows for developer environments.; Isolate AI coding agents inside ephemeral sandboxes without direct access to host-level Git credentials."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "More than 400 repositories across about 50 hijacked GitHub accounts now carry the AI Hulud kit, up from the 385 first reported by researchers from AIR Security."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "7. Defending against a critical JSON.parse vulnerability in Node.js",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft published defensive guidance for CVE-2026-143945, a critical memory corruption flaw in the core JSON.parse() implementation of Node.js 26. Unauthenticated attackers supplying crafted JSON payloads can crash Node.js services or potentially trigger deeper memory corruption exploits."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize patching all production workloads and container base images running Node.js 26.; Deploy WAF payload validation and strict input size limits in front of unauthenticated Node.js endpoints until patched."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "On December 17, 2026, the Node.js project disclosed CVE-2026-143945 , a critical memory corruption vulnerability affecting the JSON.parse() function in Node.js 26."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "8. An 8-year-old Linux kernel flaw gives attackers root access",
+   "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OS & Kernel Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers disclosed 'Dirty Wrap' (CVE-2026-145930, CVSS 7.8), an eight-year-old Linux kernel vulnerability with a publicly available exploit. Unprivileged local users or escaped container processes can trigger the flaw to escalate to full root privileges within seconds."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Roll out updated Linux distribution kernels promptly across multi-tenant servers and Kubernetes worker nodes.; Monitor for anomalous local privilege escalation behavior following the December 16 public exploit release."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The vulnerability, known as Dirty Wrap, has been designated as CVE-2026-145930 and given a CVSS severity rating of 7.8 (high)."
+    },
+    {
+     "label": "Source",
+     "value": "Ars Technica - All content"
+    }
+   ]
+  },
+  {
+   "title": "9. Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+   "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Appliance Vulnerability"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Trellix released patches for three critical vulnerabilities affecting its Endpoint Security (HX) appliances after linking them to zero-day exploitation activity. Because security appliances hold elevated visibility across enterprise fleets, unpatched HX deployments pose severe lateral movement risk."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Immediately patch Trellix HX appliances and ensure management interfaces are never exposed to untrusted networks.; Review HX appliance logs and configuration integrity for signs of pre-patch tampering."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The cybersecurity firm has patched three HX appliance flaws, but it’s unclear how many of them were exploited before fixes arrived."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "10. Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+   "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response / Web Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The World Wide Web Consortium (W3C) reset all user passwords and rotated internal infrastructure credentials after an attacker exploited a critical flaw in its public HTML validator. The intruder maintained unauthorized access across internal W3C systems for 32 hours and exfiltrated hashed account passwords."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Public-facing parsing and validation utilities must be strictly network-isolated from internal corporate infrastructure.; W3C contributors and member organizations should rotate passwords and check for credential reuse elsewhere."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The attacker got in late last week and moved through internal systems for 32 hours before being cut off."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+   "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Security & IAM"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Incident responders at NebuSec revealed that the threat actor behind last week's Scylla Cloud intrusion regained access on Saturday using credentials ScyllaDB had deleted from Jenkins. While removed from the build server, the tokens were never revoked at the issuing cloud services, allowing seamless re-entry."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Deleting stored secrets from CI/CD servers does nothing unless the underlying tokens are explicitly invalidated at the identity provider.; Incident response checklists must verify upstream revocation of every exposed API key, OAuth token, and service account."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The attacker who broke into Scylla Cloud last week got back in on Saturday, using stolen credentials that ScyllaDB had already deleted from its Jenkins build server, according to NebuSec, the incident response firm the database company hired to investigate."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "12. Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Major Australian IT distributor Dicker Data disclosed a breach of its Microsoft Cloud Solution Provider (CSP) management portals, allowing attackers to access multiple downstream customer tenancies. The incident highlights persistent partner-channel risk for organizations delegating administrative privileges to resellers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit and minimize Granular Delegated Admin Privileges (GDAP) granted to external Microsoft CSP partners.; Dicker Data customers should inspect Microsoft Entra sign-in and audit logs for unauthorized partner-initiated changes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "13. New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+   "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Email Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "ZeroBEC researchers documented 'Demon Cookies,' a novel Adversary-in-the-Middle (AiTM) phishing toolkit bypassing MFA on Microsoft 365 accounts. Campaigns combine fake Adobe Sign lures with calendar invitations to keep malicious phishing links persistent in victims' schedules outside standard email quarantine sweeps."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Migrate from push/OTP MFA to FIDO2/WebAuthn passkeys and enforce token binding via Conditional Access.; Configure mail protection rules to inspect external calendar `.ics` invitations for embedded phishing URLs."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts even with multi-factor authentication (MFA) enabled."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "14. Zero-Click RCE Chain Opens Devices to Takeover via Google Messages",
+   "url": "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Vulnerability Research"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security researchers demonstrated a zero-click remote code execution exploit chain targeting Android devices through Google Messages. By chaining a path traversal bug with secondary flaws, an attacker can compromise a target phone without any user interaction."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Messaging clients remain critical zero-click attack surfaces due to complex automatic media and metadata parsing.; Ensure Android enterprise fleets receive automatic Google Play System and app updates without delay."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A researcher chained a path traversal flaw with a number of issues in Google Messages to achieve remote code execution without any user interaction."
+    },
+    {
+     "label": "Source",
+     "value": "Dark Reading"
+    }
+   ]
+  },
+  {
+   "title": "15. USPS confirms cyberattack after extortion group claims theft of customer, employee data",
+   "url": "https://cyberscoop.com/usps-confirms-cyberattack-the-cabal-extortion-group-data-theft/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector / Data Breach"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The U.S. Postal Service confirmed it detected and contained an intrusion on its servers following extortion claims by a threat group calling itself 'The Cabal.' The attackers allege they exfiltrated customer, employee, and financial records prior to containment."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Federal logistics and postal infrastructure remain high-value targets for double-extortion cybercrime groups.; USPS partners and employees should watch for targeted spear-phishing leveraging potentially exposed directory data."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Postal Service said it investigated and contained a cyberattack after a data theft extortion group calling itself “The Cabal” claimed to have stolen customer, employee and financial data from the agency."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "16. Google DeepMind adds security checks between AI agents and their actions",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/google-deepmind-oversight-agent/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Security Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google DeepMind introduced an architectural security oversight agent designed to intercept and evaluate tool calls proposed by autonomous AI agents prior to execution. Rolling out initially in Antigravity Auto mode and Gemini code execution, the layer blends deterministic security policies with contextual reasoning to block prompt injection."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Decoupling action planning from policy enforcement via an independent oversight boundary reduces prompt-injection blast radius.; Enterprise AI architects should adopt similar policy-evaluating proxy patterns before granting agents write or execution privileges."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The system combines predefined security policies, environmental checks, and AI reasoning to defend against prompt injection attacks and unauthorized operations."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "17. OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+   "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Offensive/Defensive Tooling"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "OpenAI unveiled GPT-6.2 Cyber, a specialized model capable of reverse-engineering compiled binaries and firmware without source code access. The model autonomously identifies vulnerabilities, validates exploitability, and generates binary or source-level remediation patches."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Automated binary reverse-engineering dramatically lowers the barrier to discovering zero-days in closed-source appliances and OT firmware.; Product security teams should integrate binary-level AI auditing into pre-release assurance before adversaries run equivalent scans."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "18. Attackers breach Yodeck cloud, push malware to devices running customers’ screens",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "IoT & Cloud Infrastructure"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Digital signage vendor Yodeck confirmed an intrusion into its cloud control plane that allowed attackers to push unauthorized code and a malicious widget down to customer playback devices. Affected Yodeck Players exhibited blank screens or anomalous behavior following the December 19 breach."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Segment IoT and digital signage endpoints onto isolated VLANs with zero access to internal corporate networks.; Disconnect and re-image or update affected Yodeck Players per vendor remediation advisories."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "On Saturday, December 19, an unauthorized party gained access to Yodeck’s cloud infrastructure. As a result, additional code was sent to Yodeck Players, which is why screens may show a blank display or behave unexpectedly."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Sompo Third-Party Breach — Scala Communications breach exposes up to 27.57 million Sompo customer records. (SecurityWeek)",
+   "url": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/"
+  },
+  {
+   "text": "Yazio Data Breach — Hackers breach Yazio internal systems, accessing 26.5 million user profiles. (SecurityWeek)",
+   "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/"
+  },
+  {
+   "text": "Guitar Center Card Breach — Black Friday e-commerce breach exposes 4.3 million mostly expired payment cards. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach"
+  },
+  {
+   "text": "Voya Financial Breach — Portal intrusion exposes SSNs and personal data of thousands of advisors. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/"
+  },
+  {
+   "text": "Duke and CMU AI Attacks — Duke and Carnegie Mellon restrict online access following AI-assisted cyberattacks. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/duke-university-cmu-restrict/"
+  },
+  {
+   "text": "ShinyHunters & BreachForums Indictment — US unseals indictment charging two French nationals behind ShinyHunters and BreachForums. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/shinyhunters-breachforums-suspects-charged/"
+  },
+  {
+   "text": "UK Labour Party Cyber Incident — UK Labour Party confirms member and supporter personal data accessed. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/uk-labor-party-data-breach"
+  },
+  {
+   "text": "Russian Pharmacy Chains Disrupted — Suspected cyberattack forces four major Russian pharmacy chains offline. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/russia-pharmacies-cyberattack-outage"
+  },
+  {
+   "text": "Australian Cyberattack Wave Attribution — Australia attributes recent attacks, including Woolworths disruption, to cybercriminals. (SecurityWeek)",
+   "url": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/"
+  },
+  {
+   "text": "WhatsApp Hybrid Post-Quantum Encryption — Meta rolls out hybrid post-quantum end-to-end encryption for one-on-one WhatsApp chats. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html"
+  },
+  {
+   "text": "WebRTC Card Skimmer Technique — E-commerce card skimmer abuses WebRTC channels to evade network logs and CSP. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/jscrambler-webrtc-card-skimmer/"
+  },
+  {
+   "text": "Cloudflare Autonomous WAF — Cloudflare launches pattern-based Autonomous WAF to detect multi-request attack sequences. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/autonomous-waf/"
+  },
+  {
+   "text": "Cloudflare Realtime UDP Flood Protection — Engineering breakdown of DDoS and UDP flood defenses for STUN/TURN servers. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/dos-protection-stun-turn/"
+  },
+  {
+   "text": "AWS Continuum Penetration Testing — Inside AWS Continuum's automated architecture for validating role boundary bypasses. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing/"
+  },
+  {
+   "text": "PortSwigger AI XSS Golfing — Researcher uses AI to discover compact parenthesis-free JavaScript XSS vectors. (PortSwigger Research)",
+   "url": "https://portswigger.net/research/xss-golfing-with-ai"
+  },
+  {
+   "text": "datasette-export-database 0.3a3 Patch — Fixes malicious filename code execution flaw spotted by Claude Opus 5.6. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+  },
+  {
+   "text": "Wireshark Process Metadata Capture — SANS ISC highlights Wireshark's new local process metadata capture feature. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33650"
+  },
+  {
+   "text": "Bidirectional Helpdesk Verification — Best practices for mutual verification to stop external Teams helpdesk social engineering. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html"
+  },
+  {
+   "text": "AI Compounding Enterprise Security Debt — LLM-driven vulnerability discovery outpaces enterprise patching as attackers adopt autonomous agents. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4263346/ai-is-compounding-security-debt-and-orgs-will-pay-for-it-in-breaches.html"
+  },
+  {
+   "text": "UK PM Urges Faster AI Cyber Defense — Prime Minister Andy Burnham presses Cabinet committee to accelerate AI cyber defenses. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development"
+  },
+  {
+   "text": "US States Facing Agentic Cyberattacks — State CISOs assess resource gaps as AI agents accelerate attacks on governments. (CyberScoop)",
+   "url": "https://statescoop.com/ai-agents-are-accelerating-cyberattacks-against-states-can-they-keep-up/"
+  },
+  {
+   "text": "AI-Built Darkweb Drug Market Suspect — German police identify teenager suspected of building Prime Market using AI agents. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/"
+  },
+  {
+   "text": "Archetyp Dark Web Founder Sentenced — Germany sentences Archetyp Market founder to nine years and confiscates €176 million. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/archetyp-market-founder-sentenced-nine-years-prison/"
+  },
+  {
+   "text": "Nomad Bridge Crypto Money Laundering Plea — Man pleads guilty to laundering nearly $3 million from 2022 Nomad Bridge hack. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/"
+  },
+  {
+   "text": "FTC Sues Roblox Over Child Safety — FTC lawsuit alleges Roblox chat features failed to protect children from predators. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/ftc-sues-roblox-arguing-it-failed-to-protect-children"
+  },
+  {
+   "text": "US Congress Passes AI Chip Export Controls — Unanimous bipartisan AI chip export package threatens US-China trade truce. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/"
+  },
+  {
+   "text": "Backup Recovery Failures Rise — Apricorn survey finds 54% of US organizations achieved only partial backup restores. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/data-backup-recovery/"
+  },
+  {
+   "text": "AI Agent Security Incident Accountability — Gravitee survey shows half of orgs running AI agents experienced security incidents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/gravitee-report-ai-agent-security-incidents-accountability/"
+  },
+  {
+   "text": "CMU GHOSTS User Simulation Framework — Open-source NPC framework simulates realistic network user behavior for cyber ranges. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/ghosts-free-npc-framework/"
+  },
+  {
+   "text": "Vulnerability Prioritization Economics — Commentary on rising triage costs as AI makes vulnerability discovery cheap. (SecurityWeek)",
+   "url": "https://www.securityweek.com/game-over-continue/"
+  },
+  {
+   "text": "Handling Confidential Data in Unapproved Chatbots — Guidance on internal forensic triage when employees paste sensitive data into chatbots. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/chris-newton-smith-io-unapproved-ai-tools/"
+  },
+  {
+   "text": "90-Day Enterprise AI Security Plan — Video overview addressing shadow AI, data leakage, prompt injection, and agents. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/securing-enterprise-ai-video/"
+  },
+  {
+   "text": "Defending Against Agentic Attacks — Promotional overview on adapting existing security stacks for autonomous threats. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/sola-security-defending-against-agentic-cyberattacks/"
+  },
+  {
+   "text": "Abstract Agentic Detection and Response — Abstract launches real-time stream detection and automated containment for AI-driven threats. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/abstract-agentic-detection-and-response/"
+  },
+  {
+   "text": "Airia AI Agent Identity Controls — Airia adds verified agent identities and delegation controls to its AI control plane. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/airia-ai-agent-identity/"
+  },
+  {
+   "text": "Brava Voyage SecOps CTF Platform — Brava launches CTF arena incorporating AI assistants and real-world SecOps workflows. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/brava-security-voyage/"
+  },
+  {
+   "text": "AWS Fall 2026 SOC Reports — AWS publishes Fall 2026 SOC 1, 2, and 3 compliance reports covering 188 services. (AWS Security Blog)",
+   "url": "https://aws.amazon.com/blogs/security/fall-2026-soc-1-2-and-3-reports-are-now-available-with-188-services-in-scope/"
+  },
+  {
+   "text": "Bedrock AgentCore Dogwood Policy Authoring — AWS guide on authoring Dogwood enforcement policies for Bedrock AgentCore tool calls. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/"
+  },
+  {
+   "text": "Ubuntu USN-9892-1 NVIDIA BaseOS Kernel Patch — Ubuntu patches multiple Linux kernel subsystem vulnerabilities for NVIDIA BaseOS. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9892-1"
+  },
+  {
+   "text": "Ubuntu USN-9890-1 libcaca Advisory — Patches integer overflow and out-of-bounds read vulnerabilities in libcaca. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9890-1"
+  },
+  {
+   "text": "Chromium CVE-2026-153237 V8 Race Condition — MSRC advisory for Chromium V8 improper synchronization vulnerability ingested by Edge. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153237"
+  },
+  {
+   "text": "Chromium CVE-2026-141858 WebRTC Use-After-Free — MSRC publishes advisory for use-after-free flaw in Google Chrome WebRTC. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141858"
+  },
+  {
+   "text": "OpenAI ChatGPT for Financial Services — OpenAI updates financial services offering with GPT-6.3 Astra reasoning model. (OpenAI News)",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates"
+  },
+  {
+   "text": "Claude Code Authorship Milestone at Anthropic — Boris Cherny notes Claude Code now writes nearly 100% of merged Anthropic code. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/"
+  },
+  {
+   "text": "llm-anthropic 0.32 Release — CLI plugin adds support for claude-opus-5.6 and claude-sonnet-5.6 models. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/"
+  },
+  {
+   "text": "n8n 3.8.1 Maintenance Release — Workflow automation update fixes sub-workflow credential visibility and sandbox env overrides. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.1"
+  },
+  {
+   "text": "Smart Glasses Surveillance Privacy Backlash — Analysis of wearable camera proliferation and privacy risks from smart glasses. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/pervert-glasses-are-just-the-start-of-the-wearable-surveillance-nightmare/"
+  },
+  {
+   "text": "Digital Forensics News Roundup — Daily digest covering HMRC security gaps, Queensland Health incidents, and UK evidence tech. (Digital Forensics Magazine)",
+   "url": "https://digitalforensicsmagazine.com/news_roundup_23rd_december_2026/"
+  },
+  {
+   "text": "Demystifying AI Sentience Claims — Holiday explainer debunking misconceptions about LLM consciousness and sentience. (The Register)",
+   "url": "https://www.theregister.com/ai-and-ml/2026/12/22/if-someone-you-love-is-freaking-out-about-ai-have-them-read-this-article/5318208"
+  },
+  {
+   "text": "SpaceX Starship Tower Catch Milestone — SpaceX catches returning Starship upper stage after orbital reentry in South Texas. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/"
+  }
+ ]
+}
