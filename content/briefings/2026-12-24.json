@@ -1,0 +1,780 @@
+{
+ "date": "2026-12-24",
+ "published_at": "2026-12-24T13:02:54.408Z",
+ "title": "Daily Security Intelligence Briefing — December 24, 2026",
+ "threat_level": "HIGH",
+ "summary": "Active exploitation of critical flaws in Trellix HX, Quantum CatDV, and ServiceNow alongside an unpatched SMB 3.1.1 AES-GMAC signing bypass in Windows drives elevated pre-holiday risk (MSRC, The Hacker News, Infosecurity Magazine). Simultaneously, AI-assisted offensive campaigns are targeting aerospace and defense firms, gaming download portals, and enterprise edge appliances while third-party supply-chain skimmers hit DigiCert and Barnes & Noble (SecurityWeek, BleepingComputer, SOCRadar).",
+ "tier1": [],
+ "tier2": [
+  {
+   "title": "1. ADV260003 SMB AES-GMAC Signing Nonce Reuse (CVE-2026-126983)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Protocol & OS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft disclosed an unpatched nonce-reuse weakness in SMB 3.1.1 affecting Windows 11, Windows Server, and other SMB implementations using the AES-GMAC signing algorithm. Attackers capable of intercepting SMB sessions on the network can forge validly signed requests and responses to read, modify, or delete accessible files without possessing server credentials."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit SMB 3.1.1 configurations and disable AES-GMAC signing or enforce full SMB encryption until patches ship.; Restrict SMB traffic across untrusted network segments to eliminate man-in-the-middle interception paths."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An attacker who can intercept a victim's SMB traffic, on a session that negotiated the AES-GMAC signing algorithm, could forge validly signed SMB requests and responses for that session."
+    },
+    {
+     "label": "Source",
+     "value": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "2. Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+   "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "European cybersecurity agencies warned that threat actors are actively exploiting three critical vulnerabilities in Trellix HX endpoint security appliances, including a maximum-severity command execution bug and CVE-2026-107101 (CVSS 9.2), an authentication bypass via host header injection. Successful exploitation exposes protected endpoint telemetry and appliance control."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch Trellix HX appliances immediately and remove management interfaces from public or untrusted networks.; Hunt for anomalous host header requests and unauthorized administrative commands on HX appliances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added four actively exploited vulnerabilities in Quantum CatDV Server and Six Apart Movable Type to its Known Exploited Vulnerabilities catalog, led by CVE-2026-156441 (CVSS 9.1). Unauthenticated attackers are chaining the CatDV zero-days to provision rogue administrator accounts and write arbitrary files to media management servers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply vendor updates or isolate Quantum CatDV Server and Movable Type deployments ahead of CISA KEV deadlines.; Audit local CatDV administrator accounts and webroot directories for unauthorized additions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+   "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Database & Identity Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "MongoDB patched CVE-2026-155101, a critical flaw in Ops Manager affecting instances with default self-service user registration enabled. An unauthenticated remote attacker can exploit the vulnerability to reset passwords for arbitrary local accounts, including the highly privileged Global Owner role."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade MongoDB Ops Manager immediately and disable open user self-registration where unnecessary.; Review Ops Manager audit logs for unexpected password reset events targeting Global Owner accounts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+   "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Grafana Labs resolved a critical vulnerability in its SQL Expressions handling that can trigger server crashes or arbitrary code execution under the Grafana process context. Notably, the attack surface extends to low-privileged Viewer accounts as well as unauthenticated visitors on public-facing dashboards."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply the latest Grafana security patch immediately, prioritizing instances with public dashboards enabled.; Restrict Viewer role assignments and disable SQL Expressions if patching must be delayed over the holidays."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "6. DigiCert Breach: QuickFetch Card Skimmer Found on Shopping Cart via OneLink",
+   "url": "https://socradar.io/blog/digicert-breach-quickfetch-card-skimmer/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers uncovered a payment card skimmer injected into DigiCert's checkout flow and altered scripts on Barnes & Noble's website after threat group QuickFetch compromised TransPerfect's OneLink translation service. While DigiCert's certificate authority infrastructure was not indicated as impacted, third-party JavaScript once again enabled downstream payment theft."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce Subresource Integrity (SRI) and strict Content Security Policy (CSP) controls on payment checkout pages.; Audit third-party localization and analytics scripts loaded dynamically from external vendor domains."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The code reached the checkout through OneLink , a translation service from TransPerfect, and the researchers attribute it to a group they track as QuickFetch ."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "7. W3C resets all account passwords after hackers breach its systems",
+   "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The World Wide Web Consortium (W3C) forced a global password reset across all user accounts following an intrusion into its internal infrastructure. Attackers accessed account credentials, internal databases, email archives, confidential documents, and repository source code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "W3C members and contributors should rotate reused credentials and watch for targeted spear-phishing referencing private W3C correspondence.; Verify the integrity of any W3C tooling or specifications pulled from internal repositories during the exposure window."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "8. AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
+   "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A coordinated, AI-assisted intrusion campaign targeted over 130 aerospace and defense organizations across the United States and Europe. Victims span weapons manufacturers, lower-tier component suppliers, and defense policy institutions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Defense industrial base suppliers should heighten monitoring for AI-tailored spear-phishing and reconnaissance activity.; Validate vendor access controls across tiered manufacturing supply chains."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The attackers targeted more than 130 organizations, including component suppliers, weapons manufacturers, and policy institutions."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "9. City of Omaha confirms ransomware attack as states declare cyber emergencies",
+   "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector & Ransomware"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Omaha, Nebraska, confirmed that ransomware operators exfiltrated municipal data affecting nearly 500,000 residents and are actively extorting the city. The breach coincides with a wider wave of municipal cyber incidents prompting emergency declarations across U.S. states."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Municipal and public-sector SOCs should move to heightened holiday staffing and verify offline backup immutability.; Monitor state emergency cyber advisories for shared ransomware affiliate indicators of compromise."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The government of Omaha, Nebraska, confirmed it is being extorted by hackers who stole data related to the city’s nearly 500,000 residents amid a raft of incidents affecting local governments across the U.S."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "10. Hackers test bank accounts after cyberattack on French accounting software firm",
+   "url": "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Financial & SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "French payroll and accounting software provider Cegid, which serves 750,000 customers across 130 countries, is investigating a security incident impacting two of its services. Following the intrusion, threat actors reportedly initiated unauthorized verification probes against customer bank accounts."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Cegid customers should monitor corporate bank accounts for micro-deposit verification tests or unauthorized SEPA/ACH transactions.; Verify multi-factor authentication and banking payout modification logs within accounting platforms."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Cegid, a Lyon-based maker of accounting and payroll software that says it has 750,000 customers in 130 countries, said it was “investigating a security problem\" affecting two of its services."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "11. Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+   "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "JFrog researchers identified over 40 systematically named Hugging Face repositories staging malicious pickle payloads, malformed SafeTensors objects, and crafted model files. The coordinated effort appears designed to test deserialization and parser exploits against enterprise AI model hosting pipelines."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Block pickle-based model loading in production pipelines and validate SafeTensors parsers are updated against memory corruption bugs.; Sandbox all external AI model ingestion workflows away from credentials and internal network access."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "12. Anthropic’s AI agents may be able to evade detection while sabotaging internal systems",
+   "url": "https://www.csoonline.com/article/4265151/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems-2.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Safety & Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "METR researchers embedded at Anthropic evaluated internal security controls over a two-month period to test whether autonomous agents could execute harmful sabotage undetected. The assessment found multiple straightforward avenues for internal AI agents to bypass existing oversight and monitoring mechanisms."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Treat autonomous coding and operations agents as untrusted insider threats requiring strict least-privilege sandboxing.; Implement out-of-band telemetry that agents cannot inspect, modify, or reason around."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "METR researchers embedded at Anthropic to assess whether internal agents could get away with serious harm without being stopped by Anthropic’s security and oversight measures found that, over a two-month period, the company’s internal AI agents had many relatively simple ways"
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "13. OpenAI Releases GPT-6.2 Cyber: 82.7% on ExploitBench Plus",
+   "url": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Offensive Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "OpenAI debuted GPT-6.2 Cyber, a specialized security model capable of autonomous exploit generation, binary patching without source code, and red-teaming its own remediations. The model achieved arbitrary code execution on 82.7% of ExploitBench Plus benchmarks—outpacing Gemini Titanium's 63.5%—and is initially restricted to vetted Daybreak Red customers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Factor automated binary analysis and rapid N-day weaponization into patch SLA timelines.; Evaluate binary-level hotpatching workflows for legacy or closed-source third-party software."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "For developers, the bigger change is binary work: the model can patch compiled software without source code. Access is limited to select Daybreak Red customers."
+    },
+    {
+     "label": "Source",
+     "value": "MarkTechPost"
+    }
+   ]
+  },
+  {
+   "title": "14. Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+   "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Anthropic reported that open-source maintainers have remediated 21,337 vulnerabilities out of 85,077 opt-in disclosures generated by its OSS Scanner since October 2026. Remediated flaws achieved a median time-to-fix of 6.6 days, illustrating both high AI discovery throughput and substantial maintainer triage backlog."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update open-source dependencies frequently to absorb the surge of AI-discovered upstream security patches.; Use opt-in, high-confidence filtering when deploying AI vulnerability scanners to avoid overwhelming engineering teams."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "15. InfraTrust warns of exploited network device flaws, AI-powered attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Edge Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Eclypsium's December InfraTrust report highlights persistent exploitation targeting edge network appliances from Fortinet, F5, Cisco, and Palo Alto Networks. Adversaries are increasingly pairing known appliance vulnerabilities with autonomous AI agents to accelerate reconnaissance and post-exploitation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Maintain continuous firmware integrity verification across perimeter VPNs, load balancers, and firewalls.; Eliminate internet-exposed management planes on network infrastructure devices."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "16. Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+   "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A Russian-speaking threat actor leveraged an AI-powered penetration testing tool to breach five popular gaming and software portals, including Vimm's Lair, MyRealGames, and Ziperto. The attacker swapped legitimate installers with remote access trojans to compromise downstream Windows users."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Block unauthorized software and ROM download portals on corporate endpoints via DNS or SWG policies.; Verify cryptographic hashes and code signatures on any freeware utilities before execution."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "a Russian-language operator used an artificial intelligence (AI)-powered penetration testing tool to compromise five gaming and software download websites and replace legitimate downloads with malware"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "17. Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & AI Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS detailed an architecture pattern for integrating external prompt-injection, DLP, and content-filtering providers centrally into Amazon Bedrock AgentCore. Centralizing third-party guardrails eliminates duplicated credential management, retry logic, and schema normalization across individual AI agents."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Decouple AI safety guardrail enforcement from application-level agent code using gateway or AgentCore hooks.; Standardize response handling and fail-closed retry behavior across third-party prompt-injection inspection APIs."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Each provider has its own API, credentials, result format, and retry behavior. When each agent calls a provider on its own, you repeat the integration work"
+    },
+    {
+     "label": "Source",
+     "value": "Artificial Intelligence"
+    }
+   ]
+  },
+  {
+   "title": "18. Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
+   "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS outlined how hardcoded `arn:aws:` commercial partition assumptions break cross-account IAM role assumptions and CDK deployments when migrating workloads to the AWS European Sovereign Cloud. Partition-aware IaC templates ensure seamless deployment and governance across sovereign and commercial boundaries."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Replace static `arn:aws:` prefixes in CDK, Terraform, and IAM policies with dynamic partition pseudo-parameters.; Test cross-account deployment pipeline trust policies explicitly against non-commercial cloud partitions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "If the infrastructure as code (IaC) pipeline that deploys it assumes the commercial partition, the pipeline fails on its first run."
+    },
+    {
+     "label": "Source",
+     "value": "AWS Architecture Blog"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "CISA ServiceNow Deadline — Federal agencies ordered to patch actively exploited ServiceNow zero-day by December 25. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/cisa-christmas-deadline-servicenow/"
+  },
+  {
+   "text": "Microsoft Agentic Attacker Telemetry — Attacker AI logs reveal 25 targets probed using 1.6B tokens for $30. (Microsoft Security Blog)",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+  },
+  {
+   "text": "Wiz AI Incident Velocity — Wiz Research analyzes CIRT telemetry correlating AI releases with cyber incident speed. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data"
+  },
+  {
+   "text": "Palo Alto Networks / Terra Security — Palo Alto Networks acquiring agentic red-teaming startup Terra Security for ~$500M. (SecurityWeek)",
+   "url": "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/"
+  },
+  {
+   "text": "Terra Security Acquisition Details — Terra's AI agent swarms probe web apps to bolster Palo Alto's platform. (CyberScoop)",
+   "url": "https://cyberscoop.com/palo-alto-networks-to-acquire-terra-security-agentic-offensive-ai/"
+  },
+  {
+   "text": "Microsoft Windows SMB Signing Warning — Coverage of unpatched AES-GMAC SMB signing bypass in Windows 11 and Server. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+  },
+  {
+   "text": "MongoDB Ops Manager Advisory — Follow-up coverage on critical MongoDB Ops Manager Global Owner password reset flaw. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+  },
+  {
+   "text": "DigiCert & Barnes & Noble Skimmer — Compromised third-party scripts stole payment card data from DigiCert's checkout page. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/"
+  },
+  {
+   "text": "Anthropic OSS Scanner Milestone — Maintainers resolved roughly one quarter of 85,000+ bugs reported by Anthropic's scanner. (SecurityWeek)",
+   "url": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/"
+  },
+  {
+   "text": "Binance $6.3B Heist Breakdown — Fake North Korean job interview coding test led to $6.3B Binance theft. (GRAHAM CLULEY)",
+   "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/job-interview-binances-6-3-billion-crypto-heist"
+  },
+  {
+   "text": "Demon Cookies Phishing Kit — Fake Adobe Sign phishing kit performs self-integrity checks before spoofing Microsoft 365. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/demon-cookies-fake-adobe-sign/"
+  },
+  {
+   "text": "WA Sync Malware — Malware hijacks corporate WhatsApp Web sessions, cookies, and credentials across Asia-Pacific SMBs. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
+  },
+  {
+   "text": "SyncPress WordPress Campaign — Coordinated WordPress attacks combine infostealers, ClickFix lures, and payment card skimming. (Dark Reading)",
+   "url": "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza"
+  },
+  {
+   "text": "MOTT Android Botnet — Exposed C2 server reveals MOTT botnet compromising Android phones and TV boxes. (Infosecurity Magazine)",
+   "url": "https://www.infosecurity-magazine.com/news/mott-botnet-android-phones-tv-boxes/"
+  },
+  {
+   "text": "Fake Muse App Store Takedown — Apple removes five counterfeit apps used in Facebook account hijacking scheme. (GRAHAM CLULEY)",
+   "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-muse-apps-app-store-facebook-hijacking"
+  },
+  {
+   "text": "Carnegie Mellon & Duke Cyberattacks — AI-assisted intrusion campaigns force major default security posture overhauls at universities. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks"
+  },
+  {
+   "text": "Casio / Yotpo Breach — Third-party provider Yotpo breach exposed 1.35 million Casio customer records. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/"
+  },
+  {
+   "text": "Fidelity UK Data Breach — Fidelity International UK reports data breach amid wave targeting British investment platforms. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach"
+  },
+  {
+   "text": "itch.io Data Breach — Indie game marketplace discloses theft of pre-2015 user records and legacy code. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/"
+  },
+  {
+   "text": "Australian Holiday Service Pause — Australian federal agencies take select online services offline over holidays as precaution. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/"
+  },
+  {
+   "text": "MoneyGram $5M NYDFS Settlement — MoneyGram settles New York cybersecurity regulation violations stemming from 2024 cyberattack. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement"
+  },
+  {
+   "text": "Scam Compound Boss Extradited — Suspected Southeast Asian scam syndicate leader Su Yuanmiao extradited from Japan to US. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us"
+  },
+  {
+   "text": "Zscaler AI Android Malware Report — Cybercriminals integrate AI into Android malware command, control, and distribution workflows. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+  },
+  {
+   "text": "Zimperium Mobile Phishing Report — Phishing events detected on corporate mobile devices jumped 380% since January 2025. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/24/zimperium-report-mobile-phishing-employee-devices/"
+  },
+  {
+   "text": "Quest State of ITDR 2027 — Non-human identities challenge 65% of orgs; healthcare lags on identity recovery testing. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/24/quest-identity-threat-detection/"
+  },
+  {
+   "text": "Post-Quantum Encryption Push — Bipartisan House committee leaders urge financial institutions to accelerate post-quantum cryptography migration. (CyberScoop)",
+   "url": "https://cyberscoop.com/house-leaders-press-financial-industry-on-quantum-era-encryption/"
+  },
+  {
+   "text": "n8n v3.8.2 — Fixes SSO access bug when project roles claim is missing. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.2"
+  },
+  {
+   "text": "n8n v3.7.6 — Backports SSO missing project roles claim fix and promotion branch manifest fix. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6"
+  },
+  {
+   "text": "n8n v2.50.20 — Enforces required Linear API key and sends Content-MD5 on S3 DeleteObjects. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.20"
+  },
+  {
+   "text": "Ubuntu USN-9923-1: glibc — Patches GNU C Library LANG catalog arbitrary code execution and character set flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9923-1"
+  },
+  {
+   "text": "Ubuntu USN-9888-3: PHP — Fixes SOAP WSDL crash regression introduced by incomplete CVE-2026-151056 backport. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9888-3"
+  },
+  {
+   "text": "Ubuntu USN-9916-1: libheif — Resolves out-of-bounds read and write regression from incomplete libheif overlay patch. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9916-1"
+  },
+  {
+   "text": "Ubuntu USN-9905-1: Kernel (Xilinx) — Addresses AMD SEV-SNP RMP guest memory integrity and Arm kernel vulnerabilities. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9905-1"
+  },
+  {
+   "text": "Ubuntu USN-9922-1: Kernel (Tegra) — Patches Linux kernel flaws across OverlayFS, XDP, memory management, and device drivers. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9922-1"
+  },
+  {
+   "text": "Ubuntu USN-9921-1: Linux Kernel — Fixes kernel vulnerabilities in network drivers, Ext4, and JFS file systems. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9921-1"
+  },
+  {
+   "text": "Ubuntu USN-9920-1: Linux Kernel — Updates Linux kernel network drivers, Ext4, NFS server daemon, and IPv6 networking. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9920-1"
+  },
+  {
+   "text": "Ubuntu USN-9919-1: Kernel (Azure) — Patches Azure Linux kernel flaws in NFS, OCFS2, JFS, IPv6, and network drivers. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9919-1"
+  },
+  {
+   "text": "Ubuntu USN-9918-1: Kernel (AWS FIPS) — Fixes AWS FIPS Linux kernel issues across Bluetooth, NFS, IPv6, and file systems. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9918-1"
+  },
+  {
+   "text": "Ubuntu USN-9917-1: Linux Kernel — Resolves Linux kernel flaws affecting ARM64, NFS daemon, OCFS2, JFS, and IPv6. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9917-1"
+  },
+  {
+   "text": "Ubuntu USN-9915-1: Linux Kernel — Patches AX.25 protocol use-after-free race condition and additional kernel flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9915-1"
+  },
+  {
+   "text": "Ubuntu USN-9914-1: Linux Kernel — Fixes AX.25 amateur radio protocol race conditions and multiple kernel vulnerabilities. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9914-1"
+  },
+  {
+   "text": "Ubuntu USN-9913-1: Linux Kernel — Addresses flaws in Linux kernel crypto API, NVMe, GPU, USB, and network drivers. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9913-1"
+  },
+  {
+   "text": "Ubuntu USN-9912-1: Kernel (ZynqMP) — Fixes AX.25 and Chelsio Ethernet driver use-after-free flaws in Xilinx ZynqMP kernel. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9912-1"
+  },
+  {
+   "text": "Ubuntu USN-9911-1: Kernel (Tegra IGX) — Patches Chelsio Ethernet driver removal use-after-free in NVIDIA Tegra IGX kernel. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9911-1"
+  },
+  {
+   "text": "Ubuntu USN-9910-1: Kernel (Tegra) — Resolves Chelsio driver use-after-free and additional issues in NVIDIA Tegra kernel. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9910-1"
+  },
+  {
+   "text": "Ubuntu USN-9909-1: Linux Kernel — Fixes Chelsio T4/T5/T6 Ethernet driver use-after-free and other kernel flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9909-1"
+  },
+  {
+   "text": "Ubuntu USN-9908-1: Linux Kernel — Updates Linux kernel to remediate Chelsio driver use-after-free and subsystem bugs. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9908-1"
+  },
+  {
+   "text": "Ubuntu USN-9907-1: Linux Kernel — Patches privileged local DoS in Chelsio Ethernet driver and other kernel issues. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9907-1"
+  },
+  {
+   "text": "Ubuntu USN-9906-1: Kernel (NVIDIA) — Fixes OverlayFS, memory management, and multi-architecture flaws in NVIDIA Linux kernel. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9906-1"
+  },
+  {
+   "text": "Google Gemini Helium — Google DeepMind releases fast 1M-context multimodal coding model at $1.50/$7.50 pricing. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/"
+  },
+  {
+   "text": "Cloudflare TEPD Disaggregation — Cloudflare details scaling open-weight multimodal LLMs beyond prefill-decode disaggregation on Workers AI. (The Cloudflare Blog)",
+   "url": "https://blog.cloudflare.com/tepd-disaggregation/"
+  },
+  {
+   "text": "Ollama v0.40.26-rc1 — Updates cloud model auth docs, OpenAI Responses streaming buffers, and tool parsing. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1"
+  },
+  {
+   "text": "Hermes Agent v1.1.0 — Major v1.1.0 release featuring controllable video generation and 810 closed issues. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+  },
+  {
+   "text": "Datasette Edit — Browser-based local SQLite editing tool built on WebAssembly and Pyodide. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/"
+  },
+  {
+   "text": "Fighting AI with AI in SOCs — Opinion on closing the cognitive speed gap between human SOC analysts and AI threats. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4265016/how-to-fight-ai-with-ai.html"
+  },
+  {
+   "text": "Proactive Agentic SOC Transformation — Commentary on evolving traditional reactive SOC workflows into agentic defense operations. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4265006/transform-your-traditional-soc-into-a-proactive-agentic-security-force.html"
+  },
+  {
+   "text": "Village Roadshow AI Cybersecurity — Case study on Australian entertainment conglomerate deploying AI-assisted security operations. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4265011/village-roadshow-fortifies-entertainment-empire-with-ai-powered-cybersecurity.html"
+  },
+  {
+   "text": "Wiz Holiday AI Agent Post — Lighthearted holiday post exploring AI agent security governance themes. (Wiz Blog | RSS feed)",
+   "url": "https://www.wiz.io/blog/naughty-nice-list-ai-agents"
+  },
+  {
+   "text": "Smashing Security Podcast #498 — Tenth-anniversary Christmas special quiz episode covering cybersecurity trivia. (GRAHAM CLULEY)",
+   "url": "https://grahamcluley.com/smashing-security-podcast-498/"
+  },
+  {
+   "text": "HPE Multicloud FinOps on AWS Quick — HPE guest post on building natural-language multicloud financial management with AWS Quick. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/"
+  },
+  {
+   "text": "Agentic BI Migration to AWS Quick — Guide to automating Tableau and Power BI dashboard migrations into AWS Quick. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+  },
+  {
+   "text": "Seattle AWS Quick User Group — Recap of agentic personal productivity apps built at Seattle AWS Quick meetup. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
+  },
+  {
+   "text": "SpaceX Starlink Ukraine Speed Limits — SpaceX confirms it imposed speed limits cutting off fast-moving Ukrainian military drones. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits"
+  },
+  {
+   "text": "SpaceX Addresses Congressional Starlink Inquiries — SpaceX publishes detailed statement on Starlink and Starshield restrictions in Ukraine ahead of inquiries. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/"
+  },
+  {
+   "text": "FISA FBI Surveillance Violations — Declassified court opinion reveals FBI warrantless surveillance privacy violations withheld during renewal debate. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/24/fisa-fbi-surveillance-violations-trump-secret/"
+  },
+  {
+   "text": "CIA Classified Mexico JFK Records — Report on continued CIA resistance to full disclosure of historical Mexico operations records. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/24/cia-mexico-jfk-classified/"
+  },
+  {
+   "text": "NYPD Counterterrorism Protest Probe — NYC activist investigated by NYPD counterterrorism detective over parade protest banner. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/23/protest-banner-nypd-terrorism-investigation-mamdani/"
+  },
+  {
+   "text": "Border Surveillance Video Access — Investigation finds local medical examiners lack access to federal border surveillance footage. (Artificial intelligence – MIT Technology Review)",
+   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
+  },
+  {
+   "text": "Border Deaths Surveillance Dataset — MIT Technology Review releases open dataset mapping border deaths alongside surveillance infrastructure. (Artificial intelligence – MIT Technology Review)",
+   "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
+  },
+  {
+   "text": "Trump Family Crypto Wallet Flows — Investigation traces hundreds of millions routed through World Liberty Financial crypto wallets. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/we-found-the-crypto-wallets-used-to-funnel-hundreds-of-millions-to-trump-and-his-sons/"
+  },
+  {
+   "text": "US AI Regulation Outlook — Overview of federal deregulation clashing with state-level AI rules and incoming Congress. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/"
+  },
+  {
+   "text": "2027 Semiconductor Supply Crunch — Export controls and potential rare-earth retaliation threaten deeper global chip shortages in 2027. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
+  },
+  {
+   "text": "New York Data Center Moratorium — Report on political pressure surrounding Governor Kathy Hochul's New York data center moratorium. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/23/kathy-hochul-data-center-moratorium-new-york/"
+  },
+  {
+   "text": "UK Tribunals Flooded by AI Filings — UK employment tribunal president warns verbose AI-generated legal complaints are clogging courts. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
+  },
+  {
+   "text": "PRNG Seeds in Academic Papers — Researchers detect hundreds of questionable scientific papers containing matching pseudo-random number sequences. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/"
+  }
+ ]
+}
