@@ -1,0 +1,577 @@
+{
+ "date": "2026-12-25",
+ "published_at": "2026-12-25T13:01:07.435Z",
+ "title": "Daily Security Intelligence Briefing — December 25, 2026",
+ "threat_level": "HIGH",
+ "summary": "Critical supply-chain compromises dominate the holiday threat landscape, highlighted by a year-long root-privilege backdoor uncovered in Debian and Ubuntu's anacron package and a brief signing-key hijack targeting Eclipse Temurin 17 (The Hacker News). Meanwhile, defenders face an unpatched Windows SMB 3.1.1 nonce-reuse flaw, active AI-assisted zero-day exploitation against PaperCut servers, and autonomous ARTEX AI agents infiltrating US government platforms (The Register, The Hacker News, CyberScoop).",
+ "tier1": [
+  {
+   "title": "1. Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+   "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Linux Supply Chain / Root Backdoor (Ecosystem Compromise)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Google security researcher Charlie Schaezlein disclosed a stealthy supply-chain backdoor inserted into Debian's core time-based job scheduler package, anacron. The malicious modification originally occurred in December 2025 and impacts versions 2.3-46 through 2.3-53 across both Debian and Ubuntu distributions. Because anacron ships widely by default across Linux servers and workstations, the backdoor grants attackers the capability to execute a preselected payload with root privileges across a massive global footprint."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Audit all Debian and Ubuntu fleet inventories immediately for anacron versions 2.3-46 through 2.3-53, upgrade or downgrade to clean builds per distribution advisories, and hunt for anomalous root process execution spawned by anacron."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Software Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors leveraged a leaked Eclipse Adoptium signing key and CI credentials to alter the marketplace download link for a Linux build of the widely used Eclipse Temurin 17 JDK. Although the altered listing pointed to an external host for just over four minutes, it carried valid cryptographic signatures verifying against the project's official marketplace key."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify SHA256 checksums of any Linux Eclipse Temurin 17 binaries downloaded during the exposure window on December 24.; Rotate CI/CD credentials and monitor automated build pipelines that pull JDK dependencies dynamically from Eclipse marketplace listings."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI..."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. Apply mitigations now for this unpatched Windows SMB bug",
+   "url": "https://www.theregister.com/security/2026/12/24/apply-mitigations-now-for-this-unpatched-windows-smb-bug/5318418",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Enterprise Infrastructure / Windows"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft has warned of a publicly disclosed, unpatched nonce-reuse weakness (CVE-2026-126983) in SMB 3.1.1 affecting Windows 11 (23H2–26H2) and Windows Server 2022 and 2025. Attackers able to intercept specific SMB traffic can read or modify shared files without possessing a valid server account."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply Microsoft's interim SMB configuration mitigations immediately across Windows Server 2022/2025 and Windows 11 endpoints until an official patch is released.; Enforce strict network segmentation and block untrusted or external SMB traffic at perimeter and internal VLAN boundaries."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An unpatched flaw in Windows’ Server Message Block (SMB) implementation could allow attackers who intercept certain SMB traffic to read or change shared files without a server account."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "3. PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+   "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management / Active Exploitation"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "PaperCut alerted customers that threat actors are actively exploiting multiple unpatched zero-day vulnerabilities in internet-facing NG and MF print management servers. Briefings from Anthropic's security research lab and intelligence groups indicate attackers are deploying AI-generated, multi-step exploit chains."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Immediately remove PaperCut NG and MF management interfaces from direct internet exposure and place them behind VPN or zero-trust access controls.; Inspect PaperCut server logs for multi-step anomalous requests or unauthorized administrative actions while awaiting vendor patches."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. Exposed servers reveal how AI agents are going after the US government",
+   "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence / Offensive AI"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "SOCRadar researchers uncovered five exposed attacker servers containing transcripts, custom scripts, and exfiltrated data from autonomous AI agents running the open-source ARTEX hacking framework. The campaign probed or compromised 51 U.S. government organizations and breached multiple defense suppliers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Monitor perimeter logs for high-velocity, automated probing patterns characteristic of LLM-driven offensive frameworks like ARTEX.; Audit identity verification workflows on external portals to prevent automated synthetic identity registration."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Autonomous AI agents running an open-source hacking framework attacked or probed 51 U.S. government organizations and broke into defense suppliers, according to research published Wednesday by SOCRadar."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "5. ARTEX agents posed as an Air Force colonel to self-register on a DoD platform",
+   "url": "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Access Management / Offensive AI"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Detailing specific intrusion techniques from the ARTEX campaign, researchers revealed that autonomous AI agents fabricated military identities—including posing as an Air Force colonel—to self-register on a DoD DevSecOps platform, enroll in MFA, and mint access tokens. The agents also breached a federal health department and hijacked a content-syndication admin console."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Eliminate unverified self-registration pathways on sensitive DevSecOps and government collaboration platforms.; Require cryptographic hardware tokens (PIV/CAC) or out-of-band human approval before granting MFA enrollment and API token generation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "ARTEX AI agents posed as an Air Force colonel and used fake military identities to register on a US Department of Defense (DoD) DevSecOps platform, enroll in multi-factor authentication, and obtain access tokens."
+    },
+    {
+     "label": "Source",
+     "value": "The Register"
+    }
+   ]
+  },
+  {
+   "title": "6. Attackers ‘sacrificing stealth for speed’ by using noisy ARTEX in AI-powered attacks",
+   "url": "https://www.csoonline.com/article/4265172/attackers-sacrificing-stealth-for-speed-by-using-noisy-artex-in-ai-powered-attacks.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Operations / Detection Engineering"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Analysis of ARTEX attacks shows that while open-source forks of the LLM-agnostic pentesting framework enable rapid target enumeration and exploitation, they generate substantial network noise. Operators are trading operational stealth for automated speed, offering defenders clear behavioral detection opportunities."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Tune WAF and IDS thresholds to auto-block noisy, rapid-fire reconnaissance sequences typical of autonomous LLM harnesses.; Correlate bursty authentication and endpoint discovery failures to catch automated agent loops early in the kill chain."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "ARTEX, the AI-powered framework linked to attacks on organizations globally, may be less dangerous than its fearsome reputation suggests, according to recent research."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "7. MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs",
+   "url": "https://www.csoonline.com/article/4265188/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amidst-a-herd-of-cves.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Database Security / Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "MongoDB disclosed multiple CVEs, headlined by two critical account takeover vulnerabilities in MongoDB Ops Manager. One flaw allows an unauthenticated attacker to register a username differing by a single look-alike Unicode character, intercept a password reset token, and hijack privileged accounts including the Global Owner."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch self-hosted MongoDB Ops Manager instances immediately to remediate Unicode homograph account takeover flaws.; Disable open user self-registration on internal database management consoles and audit existing accounts for Unicode look-alike characters."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The database company has disclosed a flaw that could allow an attacker without a login to register a username that differs from a legitimate user’s by a single Unicode character, receive a reset token, and change the target’s password , even that of the Global Owner..."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "8. iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+   "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security firm Calif revealed that CVE-2026-114015, patched by Apple in iOS 27.3.1, was far more severe than Apple's traffic-interception advisory suggested. The certificate validation flaw allowed physically proximate attackers to spoof an iPhone owner's identity via AirDrop and force-open files with zero user interaction, bypassing 'Contacts Only' restrictions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enforce MDM compliance policies requiring enterprise iPhones and iPads to update to iOS 27.3.1 or later.; Disable AirDrop via MDM configuration profiles for high-risk executives and traveling personnel."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "9. Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography / Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Security researcher Abhinav Agarwal disclosed three distinct client certificate authentication bypasses in the wolfSSL TLS library, widely used in embedded systems and server integrations like nginx. In one scenario, a rejected client certificate mutated the server's trusted CA state, causing subsequent unauthenticated requests to succeed; notably, the fixes were issued silently without CVE assignments."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Manually verify wolfSSL dependency versions in embedded firmware and custom server builds rather than relying solely on CVE-based vulnerability scanners.; Upgrade wolfSSL libraries to the latest patched release wherever mutual TLS (mTLS) client authentication is enforced."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "10. Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+   "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence / Nation-State"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "North Korea's Lazarus Group deployed a completely rewritten version of its BLINDINGCAN RAT against a Japanese target in November 2026. While retaining legacy command structures, the updated implant modernizes its C2 cryptography with X25519 key agreement, ChaCha20 encryption, and LZMA compression, alongside companion utilities to decrypt Chrome and Edge browser credentials."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update EDR behavioral rules to detect unauthorized processes accessing Chrome and Edge Login Data SQLite stores and DPAPI/App-Bound Encryption keys.; Restrict browser password manager usage in enterprise environments in favor of hardened, FIDO2-backed credential vaults."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA..."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+   "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Web Security / Cybercrime"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Guardio Labs linked last month's U.S. newspaper checkout skimmers to a broader Magecart-style campaign compromising over 300 payment portals across eight countries. Affected sites include municipal and civic payment processors handling taxes, social security, utility bills, and parking fines."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Implement strict Content Security Policy (CSP) headers and Subresource Integrity (SRI) checks on all web checkout and civic payment portals.; Deploy client-side script monitoring (PCI DSS 4.0 requirement 6.4.3/11.6.1) to alert on unauthorized DOM tampering or external loader injections."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The card stealer that was discovered last month on dozens of U.S. newspaper checkout pages has been identified as a single deployment that's part of a much broader operation that spans more than 300 payment pages in eight countries."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "12. Singapore healthcare data breach impacts 1.1 million people",
+   "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breaches / Healthcare"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Singapore's NHG Health disclosed a major breach exposing data belonging to approximately 1.1 million individuals. According to Singapore's health minister, preliminary forensic indicators suggest the threat actors leveraged AI tools during the intrusion."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Healthcare CISOs should review third-party and patient-portal access logs for automated scraping and AI-assisted reconnaissance.; Ensure sensitive patient PII databases enforce field-level encryption and strict query rate-limiting."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "13. KFC Japan warns of data breach affecting up to 17.45 million customers",
+   "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Third-Party Risk / Data Breaches"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "KFC Japan warned that up to 17.45 million mobile app users had personal information exposed after attackers compromised a third-party cloud data analytics vendor. The incident underscores the massive blast radius of centralizing consumer PII within external marketing and analytics platforms."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Minimize or tokenize customer PII before exporting datasets to third-party cloud analytics and marketing vendors.; Enforce data retention limits so external analytics providers do not hold historical records for millions of inactive users."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "14. WhatsApp Post-Quantum Encryption Reaches One-to-One Chats",
+   "url": "https://socradar.io/blog/whatsapp-post-quantum-encryption-one-to-one-chats/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography / Post-Quantum"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Meta has begun rolling out hybrid post-quantum end-to-end encryption to one-to-one WhatsApp chats across mobile and web clients. The deployment accelerates Meta's broader enterprise PQC migration roadmap, which targets comprehensive post-quantum mitigations across company infrastructure by the end of 2027."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Use Meta's hybrid PQC rollout as a benchmark to establish or accelerate internal post-quantum cryptography inventory and migration timelines toward 2027.; Prioritize hybrid classical/post-quantum key exchange for long-lived confidential communications vulnerable to harvest-now,decrypt-later threats."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "WhatsApp has started adding hybrid post-quantum protection to its end-to-end encryption , beginning with one-to-one messages on mobile and web ."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "15. USN-9925-1: Expat vulnerability",
+   "url": "https://ubuntu.com/security/notices/USN-9925-1",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Linux Patching / Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ubuntu issued security notice USN-9925-1 addressing a memory corruption vulnerability in the Expat XML parsing library. Expat improperly shared element declaration state between a primary parser and external entity subparsers, allowing crafted XML inputs to trigger an out-of-bounds write and denial of service."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply USN-9925-1 updates across Ubuntu workloads, prioritizing services that parse untrusted XML documents.; Disable external entity processing in XML parsers by default where business logic does not explicitly require it."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An attacker could use this issue to craft a malicious XML document that causes an out-of-bounds write, resulting in a denial of service."
+    },
+    {
+     "label": "Source",
+     "value": "Ubuntu security notices"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "PaperCut Zero-Day Coverage — Duplicate report on AI-assisted zero-day attacks targeting PaperCut NG/MF servers. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+  },
+  {
+   "text": "Wireshark Distribution Feature — SANS ISC diary highlighting Wireshark's new packet distribution statistics feature. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33654"
+  },
+  {
+   "text": "CEO SIM-Swap Social Engineering — Attackers hijacked InfoLobby CEO's phone number by sweet-talking carrier support. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/24/hacker-couple-stole-ceos-business-phone-number-by-sweet-talking-the-carriers-customer-service-agent/5318323"
+  },
+  {
+   "text": "Pentagon 2026 Cyber Strategy — DoD unveils updated cyber strategy emphasizing AI threats and operational opportunities. (CyberScoop)",
+   "url": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/"
+  },
+  {
+   "text": "Pentagon Private-Sector Offensive Cyber — DoD turns to private contractors to expand offensive hacking capabilities. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking"
+  },
+  {
+   "text": "White House AI Risk Directive — Trump AI task force directs federal agencies to use existing laws. (CyberScoop)",
+   "url": "https://fedscoop.com/trump-ai-force-agencies-risks-existing-law-memo/"
+  },
+  {
+   "text": "US Chip Export Restrictions — Trump plans to sign legislation restricting advanced AI chip exports to China. (TLDR tech)",
+   "url": "https://www.wsj.com/politics/policy/trump-to-sign-legislation-restricting-chip-exports-to-china-despite-concerns-25c82372?st=8Q2V6m&reflink=desktopwebshare_permalink?utm_source=tldrnewsletter"
+  },
+  {
+   "text": "OpenAI Experimental Model Controls — OpenAI resumes internal use of paused experimental AI under stricter safety checks. (TLDR tech)",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODE1OTI1MCwiZXhwIjoxNzk4NzY0MDUwLCJhcnRpY2xlSWQiOiJUUUdIODFLSzNOWUEwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.icOHuGKwJC5lCR8ilubuUWSf4dwwq2wGNp50P4X750A"
+  },
+  {
+   "text": "Cyber Insurance & AI Flaws — Insurers debate whether surging AI-discovered vulnerabilities actually increase breach frequency. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/ai-finds-flaws-insurers-debate-breach-risk"
+  },
+  {
+   "text": "Boring Cybersecurity Fundamentals — Opinion piece arguing routine security hygiene still prevents the majority of breaches. (Dark Reading)",
+   "url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting"
+  },
+  {
+   "text": "ThreatsDay Weekly Roundup — Roundup covering Signal tip-line hijacks, malicious AI repos, and an 83-country botnet. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html"
+  },
+  {
+   "text": "Top 10 SOC AI Agents — Promotional guide listing ten AI agents designed for SOC alert triage. (SOCRadar)",
+   "url": "https://socradar.io/blog/top-ai-agents-cybersecurity-operations/"
+  },
+  {
+   "text": "Physical Phone Destruction Guide — Guide on permanently destroying retired smartphones and sensitive data using thermite. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/25/how-to-erase-data-destroy-old-phone/"
+  },
+  {
+   "text": "Rust 2027 Runtime Safety — Proposal to make proven runtime safety guarantees the standard for Rust. (TLDR tech)",
+   "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/24/runtime-safety"
+  },
+  {
+   "text": "Formalizing Browser Specs with AI — Developer uses Claude to formalize IndexedDB specs, uncovering minor browser bugs. (TLDR tech)",
+   "url": "https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec"
+  },
+  {
+   "text": "Open Source Contribution Restrictions — Trend analysis on open-source projects shifting to invitation-only contributor models. (TLDR tech)",
+   "url": "https://lemire.me/blog/2026/12/24/open-source-by-invitation"
+  },
+  {
+   "text": "Microsoft Agensh 1.5 Release — Microsoft releases open-source multi-agent coding harness demonstrating cost-effective parallel agent teams. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/"
+  },
+  {
+   "text": "Ollama v0.40.26 Release — Maintenance release improving tool calling, MLX prompt caching, and streaming speeds. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+  },
+  {
+   "text": "Hermes Agent v1.1.1 — Patch release fixing Hermes Mobile gateway sign-in and rolling up 45 PRs. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+  },
+  {
+   "text": "Hermes Agent Canary 20261225 — Automated Christmas Day canary build release for Hermes Agent v1.1.1. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261225T064627Z-v1.1.1"
+  },
+  {
+   "text": "Hermes Agent Canary 20261224 — Automated December 24 canary build release for Hermes Agent v1.1.1. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261224T205128Z-v1.1.1"
+  },
+  {
+   "text": "Hermes Agent RC1 v1.1.1 — Release candidate build metadata for Hermes Agent v1.1.1. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.1-v1.1.1"
+  },
+  {
+   "text": "Hermes Agent Canary v1.1.0 — Automated canary build release for Hermes Agent v1.1.0. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261224T180600Z-v1.1.0"
+  },
+  {
+   "text": "Datasette SQLite Sharing on ATProto — Project showcase for sharing SQLite databases via Bluesky's AT Protocol. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/"
+  },
+  {
+   "text": "Secondhand Nvidia GPU Glut — Cancelled orders flood secondary markets, threatening GPU-collateralized debt instruments. (TLDR tech)",
+   "url": "https://www.theguardian.com/technology/2026/dec/23/cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-market?CMP=Share_AndroidApp_Other"
+  },
+  {
+   "text": "Meta AI Publisher Traffic Filing — Court filing shows Meta staff warned AI features would erode publisher traffic. (TLDR tech)",
+   "url": "https://thenextweb.com/news/meta-ai-publishers-traffic-entrepreneur-court-filing"
+  },
+  {
+   "text": "Amazon Shelves Sam Altman Movie — Amazon CEO shelved a studio film portraying OpenAI's Sam Altman unfavorably. (TLDR tech)",
+   "url": "https://www.wsj.com/business/media/amazon-artificial-openai-sam-altman-andrew-garfield-50f61672?st=uA1vEW&reflink=desktopwebshare_permalink"
+  },
+  {
+   "text": "App Store & Software Scarcity — Essay arguing AI-driven development cost collapses will disrupt commercial app stores. (TLDR tech)",
+   "url": "https://www.manton.org/2026/12/24/the-app-store-and-the.html"
+  },
+  {
+   "text": "Software Engineering as Automation — Brief reflection on software development's core purpose of automating manual work. (TLDR tech)",
+   "url": "https://flaviocopes.com/your-job-is-to-automate"
+  },
+  {
+   "text": "Custom Fonts as Tech Marketing — Breakdown of developer companies releasing clever utility fonts for viral marketing. (TLDR tech)",
+   "url": "https://clementrog.com/marketing-2027"
+  },
+  {
+   "text": "Wheeled Humanoid Robots — Robotics firms pivot from bipedal legs to wheeled bases for warehouse reliability. (TLDR tech)",
+   "url": "https://spectrum.ieee.org/wheeled-humanoid-robot"
+  },
+  {
+   "text": "Retrospective on 2026 Consumer Tech — Hardware commentary on rising PC component prices and doing more with less. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/"
+  },
+  {
+   "text": "Streaming Aggregator App Wianu — Blog exploring streaming fragmentation and introducing a unified macOS watchlist app. (TLDR tech)",
+   "url": "https://www.timwehrle.de/writing/why-isnt-there-a-spotify-for-movies"
+  },
+  {
+   "text": "Pentagon Religious Office Appointment — Non-security political coverage of a new Pentagon religious affairs adviser appointment. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/24/pete-hegseth-ryan-higgins-christian-nationalism-pentagon/"
+  },
+  {
+   "text": "NYC Mayoral Campaign Wage Lawsuit — Non-security local news regarding former campaign staff suing candidate Curtis Sliwa. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/24/curtis-sliwa-nyc-mayor-lawsuit/"
+  },
+  {
+   "text": "BepiColombo Mercury Mission Glitch — Space science report on Europe's Mercury orbiter encountering a sunshield jettison failure. (TLDR tech)",
+   "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury"
+  },
+  {
+   "text": "Spotting Exoplanet Oceans — Astronomy feature on using Earth imagery to help future telescopes detect exoplanet oceans. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/a-spacecraft-looked-back-at-earth-to-see-how-to-spot-oceans-on-exoplanets/"
+  },
+  {
+   "text": "Animal Oddballs Documentary Review — Off-topic science and entertainment feature on quirky wildlife documentaries. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/celebrate-natures-wild-and-wacky-creatures-with-animal-oddballs/"
+  }
+ ]
+}
