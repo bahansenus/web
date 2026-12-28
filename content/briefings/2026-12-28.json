@@ -1,0 +1,446 @@
+{
+ "date": "2026-12-28",
+ "published_at": "2026-12-28T13:01:08.908Z",
+ "title": "Daily Security Intelligence Briefing — December 28, 2026",
+ "threat_level": "HIGH",
+ "summary": "Active zero-day exploitation against PaperCut servers and a public pre-auth RCE chain forcing HaloPSA to take its hosted MSP platform offline lead today's operational threats, alongside unauthenticated RCE/auth-bypass disclosures in Apache ActiveMQ and Cacti (SecurityWeek, The Hacker News). Major SaaS and telecom disruptions also hit Blackboard's global and US government clouds, Mistral AI's coding sandboxes, Vodafone UK, and Rogers Communications (SecurityWeek, The Hacker News, BleepingComputer).",
+ "tier1": [],
+ "tier2": [
+  {
+   "title": "1. Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+   "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "MSP / Supply Chain Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Halo took its hosted HaloPSA platform offline after a security researcher published a working proof-of-concept exploit chain allowing unauthenticated remote code execution. Because MSPs and IT teams rely on HaloPSA to manage client environments, ticketing, and billing, exposed on-premises and hosted instances face high-priority downstream compromise risk."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Restrict network exposure of self-hosted HaloPSA servers immediately and monitor for unauthorized command execution.; Watch for emergency vendor patches and audit MSP integration tokens connected to HaloPSA instances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+   "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management / Active Exploitation"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively exploiting zero-day vulnerabilities in PaperCut NG and MF print management servers using AI-assisted attack workflows. PaperCut has urged administrators to sever internet access to affected servers until patches ship on December 28."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Disconnect internet-facing PaperCut NG and MF servers immediately and restrict management ports to internal admin subnets.; Apply the December 28 vendor patches upon release and hunt for anomalous child processes spawned by print services."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "3. Blackboard Breach Triggers Global Learning Platform Outage",
+   "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SaaS / Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A security breach at education technology provider Blackboard triggered a widespread platform outage affecting institutional customers across the Americas, EMEA, and Asia Pacific. The disruption also impacted Blackboard's dedicated US government cloud environment."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Organizations and agencies using Blackboard should activate continuity plans and monitor vendor advisories for indicators of data exfiltration.; Review SSO logs and API integrations tied to Blackboard tenants for anomalous token or session activity."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "4. Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+   "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Middleware Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Apache disclosed a critical vulnerability in Apache ActiveMQ Classic that enables unauthenticated remote code execution on message brokers with an accessible WebSocket connector enabled. Patched versions 5.19.13 and 6.4.1 are available, released alongside 11 security advisories for Apache Airflow provider packages."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade Apache ActiveMQ Classic deployments to versions 5.19.13 or 6.4.1 immediately.; Disable unused WebSocket connectors and ensure message broker endpoints are segmented away from untrusted networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+   "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cacti versions 1.2.0 through 1.2.31 contain a critical authentication bypass allowing unauthenticated attackers to create permanent administrator accounts. The exploit specifically impacts deployments where Nginx forwards requests to PHP-FPM without first verifying that the target file exists on disk."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update Cacti installations past 1.2.31 and harden Nginx PHP-FPM configurations using try_files checks.; Audit existing Cacti user tables for unauthorized administrator accounts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "6. Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+   "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Cloud Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Mistral AI notified customers that an unidentified intruder accessed a limited number of temporary Vibe cloud sandboxes in early November. Because Vibe executes coding and office tasks, impacted sandboxes may have contained uploaded files, secrets, and source code pulled from connected GitHub repositories."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Rotate credentials, API keys, and GitHub tokens that were exposed to Mistral Vibe workspaces during or prior to November.; Avoid passing long-lived production secrets into ephemeral third-party AI coding sandboxes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe,"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+   "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Endpoint & Developer Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Tracked as CVE-2026-160591 (CVSS 8.5), a high-severity flaw in terminal Vim allows specially crafted text files to execute arbitrary OS commands under the user's privileges upon opening. Notably, the exploit bypasses Vim's strict modeline security protections and requires upgrading to patch 9.2.1608."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update developer workstations and server images to Vim 9.2.1608 or later.; Do not rely solely on strict modeline settings to sanitize untrusted files until patched binaries are deployed."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. Vodafone data breach exposes banking details of some UK customers",
+   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Telecom / Data Breach"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Vodafone confirmed a cyberattack on its UK digital business that exposed customer data for fewer than 25,000 subscribers. Compromised records potentially include personal details, bank account numbers, and partial payment card data."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Impacted UK customers should monitor bank statements for fraudulent direct debits and beware of targeted phishing emails.; Segregate billing and payment metadata from digital customer engagement portals to limit breach blast radius."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "9. Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+   "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Telecom / Data Breach"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Rogers Communications disclosed its second data breach of 2026 after attackers compromised an internal system storing customer records. The intrusion exposed data belonging to internet and television subscribers across three Canadian provinces."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Audit internal support and CRM systems for excessive data retention and weak authentication controls.; Prepare customer support channels against social engineering attacks leveraging leaked subscriber details."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "10. Free open-source scanner finds AWS roles that can make themselves admin",
+   "url": "https://www.helpnetsecurity.com/2026/12/28/pathbreak-audit-aws-privilege-escalation/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud IAM Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Pathbreak released pathbreak-audit, a free open-source auditing tool designed to detect AWS IAM users and roles holding privilege-escalation paths to administrative access. The utility evaluates IAM policy grants by severity and outputs concrete least-privilege remediation diffs."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Incorporate automated IAM privilege-escalation scanning into cloud CI/CD pipelines and periodic account reviews.; Restrict policy-editing permissions (such as iam:PutRolePolicy and iam:AttachRolePolicy) using IAM permission boundaries."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The tool reads an account’s IAM policies, ranks each risky grant by severity, and pairs every finding with the least-privilege change that would remove it."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "11. Companies give AI agents human-level access, often without a key security control",
+   "url": "https://www.helpnetsecurity.com/2026/12/28/ory-report-firms-ai-agent-permissions/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Identity & Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A new survey from identity provider Ory reveals that organizations granting AI agents human-equivalent or broader permissions are over twice as likely to lack critical oversight controls. More than half of respondents running high-privilege agents lacked at least one core capability required to trace or halt agent actions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Assign distinct non-human identities with scoped, task-specific tokens rather than human-equivalent entitlements to AI agents.; Implement real-time action logging and emergency kill-switches before deploying autonomous agents into production."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Of the participants whose agents hold human-level permissions or more, 51% answered “no” for at least one of five security capabilities."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "12. Security teams need AI tools — but don’t trust them yet",
+   "url": "https://www.csoonline.com/article/4262234/security-teams-need-ai-tools-but-dont-trust-them-yet.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SecOps & AI Strategy"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "While attackers increasingly leverage agentic AI to discover flaws and weaponize exploits at speed, enterprise defenders remain cautious about trusting autonomous defensive tools. CSO survey data highlights a persistent trust gap between leadership appetite for AI-driven SecOps and operational confidence in agent reliability."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Deploy defensive AI agents with human-in-the-loop approval gates for high-impact containment actions.; Benchmark vendor AI claims against measurable reductions in triage false positives and mean time to respond."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Agentic AI is making it easier for attackers to search for security holes, attack at pace, and build exploits for new vulnerabilities."
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "13. CISOs on when to trust AI, which flaws need fixing first and where money should go",
+   "url": "https://www.helpnetsecurity.com/2026/12/28/ciso-cybersecurity-insights-interviews/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Leadership"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Cross-industry CISOs shared practical perspectives on balancing expanding executive mandates, AI governance, industrial cybersecurity, and budget allocation. Leaders emphasized risk-based vulnerability prioritization over raw CVE volume as operational complexity grows."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Tie vulnerability remediation SLAs to active exploitability and asset exposure rather than CVSS base scores alone.; Align 2027 security budgets around identity controls, AI governance guardrails, and resilient SOC automation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "They discuss the expanding responsibilities of security leaders, AI governance, vulnerability prioritization, industrial cybersecurity, and the future of security operations."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Vodafone UK Cyberattack Follow-Up — Vodafone notifies affected UK digital business customers via email. (SecurityWeek)",
+   "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/"
+  },
+  {
+   "text": "Rogers Data Breach Warning — Secondary report on Rogers internal system compromise impacting customers. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+  },
+  {
+   "text": "Dutch Court Bans Meta Smart Glasses — Netherlands halts Meta camera-glasses sales over structural privacy concerns. (SecurityWeek)",
+   "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/"
+  },
+  {
+   "text": "Enterprise Data Retention vs. AI Needs — Seagate survey shows premature data deletion hurts future AI initiatives. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/28/storage-data-retention/"
+  },
+  {
+   "text": "Decision Models Explained — Overview of constrained probability-returning AI decision models and limits. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/28/what-is-a-decision-model/"
+  },
+  {
+   "text": "Top 12 Voice AI Technologies of 2026 — Year-end roundup of full-duplex speech models and voice agents. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/"
+  },
+  {
+   "text": "History of Windows Print Spooler Testing — Former Microsoft QA engineer recounts pre-2014 Windows print testing. (The Register)",
+   "url": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834"
+  },
+  {
+   "text": "Nvidia Frontier Model Strategy — Nvidia plans open frontier AI models and hardware rental offerings. (TLDR tech)",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+  },
+  {
+   "text": "Amazon AI Shopping Agent Talks — Amazon negotiates store integration terms with OpenAI and Meta agents. (TLDR tech)",
+   "url": "https://www.thekeyword.co/news/amazon-meta-openai-agent-talks"
+  },
+  {
+   "text": "Why Managers Still Need Human Engineers — Essay arguing LLMs require skilled engineers to avoid unpredictable flaws. (TLDR tech)",
+   "url": "https://www.seangoedecke.com/managers-heres-why-you-should-still-hire-human-engineers"
+  },
+  {
+   "text": "Cognitive-Adaptive UIs — Using browser behavioral signals and AI to adapt web interfaces. (TLDR tech)",
+   "url": "https://blog.mgechev.com/2026/12/23/cognitive-adaptive-ui-system1-system2"
+  },
+  {
+   "text": "AI in Biology Research — Why frontier AI needs better measurement tech to transform biology. (TLDR tech)",
+   "url": "https://centuryofbio.com/p/what-if"
+  },
+  {
+   "text": "Traditional Software Collapse Essay — Opinion on AI scraping competitors and reshaping traditional software markets. (TLDR tech)",
+   "url": "https://www.highcaffeinecontent.com/blog/20261224-end-of-an-era"
+  },
+  {
+   "text": "A Golden Age for the Living — Commentary on directing frontier AI progress toward present human welfare. (TLDR tech)",
+   "url": "https://snscratchpad.com/posts/a-golden-age-for-the-living"
+  },
+  {
+   "text": "Going Slow vs. Going Fast — Career reflection on balancing deliberate curiosity with fast execution. (TLDR tech)",
+   "url": "https://www.il.moi/going-slow-vs-going-fast"
+  },
+  {
+   "text": "From Billionaire, To Broke — Thread reflecting on personal standards versus external financial validation. (TLDR tech)",
+   "url": "https://threadreaderapp.com/thread/2136994379936256395.html"
+  },
+  {
+   "text": "Endings and Beginnings in Software — Reflection on structural shifts within the software engineering profession. (TLDR tech)",
+   "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings"
+  },
+  {
+   "text": "Indie Hacking in the AI Era — Critique of short-term AI trend-chasing in modern indie software. (TLDR tech)",
+   "url": "https://www.coryzue.com/writing/the-end-of-an-era"
+  },
+  {
+   "text": "Fabric Malleable Software Protocol — Protocol enabling collaborative, live-modifiable apps built with AI agents. (TLDR tech)",
+   "url": "https://stevekrouse.com/fabric"
+  },
+  {
+   "text": "25 Things AI Won't Do in 2027 — Skeptical predictions countering near-term artificial general intelligence hype. (TLDR tech)",
+   "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027"
+  },
+  {
+   "text": "Hermes Agent v1.1.2 Stable Release — Patch release rolling up 343 PRs across desktop and CLI. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+  },
+  {
+   "text": "Hermes Agent Canary 065539Z-v1.1.2 — Routine canary build artifact for NousResearch Hermes Desktop agent. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T065539Z-v1.1.2"
+  },
+  {
+   "text": "Hermes Agent Canary 024322Z-v1.1.2 — Earlier daily canary build for NousResearch Hermes Desktop agent. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T024322Z-v1.1.2"
+  },
+  {
+   "text": "Hermes Agent Release Candidate rc.1-v1.1.2 — Pre-release candidate tag metadata for Hermes Agent v1.1.2. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.1-v1.1.2"
+  }
+ ]
+}
