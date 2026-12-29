@@ -1,0 +1,683 @@
+{
+ "date": "2026-12-29",
+ "published_at": "2026-12-29T13:01:58.116Z",
+ "title": "Daily Security Intelligence Briefing — December 29, 2026",
+ "threat_level": "HIGH",
+ "summary": "Supply-chain and identity risks dominate today's landscape following the compromise of the public Ansible Galaxy registry targeting users' GitHub OAuth tokens (The Hacker News, BleepingComputer) alongside a Citrix Endpoint Management cloud breach exposing customer secrets (The Hacker News, SecurityWeek). Defenders also face active in-the-wild exploitation across unpatched HaloPSA, PaperCut, SonicWall, mailcow SOGo, and ByteDance UI-TARS deployments (The Hacker News, BleepingComputer).",
+ "tier1": [
+  {
+   "title": "1. Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+   "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Supply Chain & Identity / CRITICAL (Active Ecosystem Compromise)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Threat actors breached Ansible Galaxy, the central public registry for shared Ansible automation code, and uploaded malicious collections engineered to execute directly on Galaxy's backend servers. According to StepSecurity, the final malicious payload queried the registry's database to harvest users' GitHub OAuth tokens generated during GitHub-linked sign-ins. Because Ansible Galaxy underpins enterprise infrastructure-as-code pipelines globally, stolen GitHub OAuth tokens create immediate lateral movement risk into contributor and enterprise source repositories."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Immediately revoke and rotate all GitHub OAuth tokens associated with Ansible Galaxy, audit GitHub organization logs for anomalous repository access or token usage, and verify the integrity of any recently pulled Ansible collections."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+   "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers compromised the Citrix Endpoint Management (CEM) cloud service on December 24 and exfiltrated sensitive customer data, including stored credentials and API keys. While data theft was confirmed for a subset of tenants, Citrix is advising all CEM customers to rotate every secret configured within the platform."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "All credentials, API keys, and access tokens stored in or managed by Citrix Endpoint Management should be treated as potentially exposed.; Organizations not yet directly notified by Citrix are still advised to perform full credential rotation out of caution."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "rotate every credential configured through the service, even at organizations the company has not contacted."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+   "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Active exploitation of the critical Halo2Shell zero-day vulnerability began within 24 hours of public disclosure, targeting unpatched self-hosted HaloPSA instances used by IT service providers. Halo confirmed all cloud-hosted instances have been patched and show no signs of compromise, while urging self-hosted administrators to patch or take servers offline immediately."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Public exploit availability has triggered rapid opportunistic targeting of internet-exposed, self-hosted PSA deployments.; Managed service providers running on-premises HaloPSA face elevated downstream tenant risk if compromised."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+   "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "PaperCut released emergency updates (versions 26.0.8 and 25.0.15) for its NG and MF print management software to remediate seven vulnerabilities, including two rated critical. The vendor warned that threat actors have chained up to four of these flaws in targeted attacks to achieve unauthenticated remote code execution on internet-facing servers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade PaperCut NG and MF servers immediately to 26.0.8 or 25.0.15 and remove print management interfaces from direct internet exposure.; Multi-bug exploit chains demonstrate sophisticated pre-disclosure research against enterprise print infrastructure."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "PaperCut has released security updates for its NG and MF print management software after attackers chained up to four vulnerabilities to run code remotely on internet-facing servers"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. CISA confirms SonicWall auth bypass now exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Perimeter Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added a recently patched SonicWall authentication bypass vulnerability to its Known Exploited Vulnerabilities catalog following confirmation of active in-the-wild attacks. Federal civilian agencies have been given an accelerated deadline through Thursday to remediate exposed appliances."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize emergency patching for internet-facing SonicWall appliances regardless of sector.; Audit SonicWall authentication logs for anomalous administrative sessions preceding patch installation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks"
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "5. Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors are actively exploiting CVE-2026-81735, a CVSS 10.0 missing-authentication flaw in ByteDance's open-source UI-TARS AI agent that permits arbitrary command execution under the server user's context. Pluto Security warns that three related npm packages remain unpatched, leaving downstream developer and agent deployments exposed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Inventory environments for ByteDance UI-TARS deployments and restrict network access to agent server ports immediately.; Avoid relying solely on npm package updates where upstream fixes remain incomplete across secondary packages."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "missing authentication for a critical function that could allow arbitrary command execution as the user running the server."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "6. mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+   "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Email & Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The open-source mailcow project issued an urgent warning after observing active attacks against a vulnerability in SOGo, its default webmail and calendar component. The unauthenticated arbitrary file-read flaw inside the SOGo container exposes secrets sufficient to compromise every mailbox hosted on an affected server."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply the latest mailcow patched release immediately or disable public access to the SOGo webmail container.; Rotate internal container credentials and audit mail access logs if an unpatched instance was exposed."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+   "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Software Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers pushed nine compromised versions (1.1.5 through 1.1.13) of the `adalflow` Python library to PyPI on December 24 within a two-hour window. StepSecurity discovered the packages deploy a persistent credential stealer targeting AI API keys, cloud credentials, and SSH material that remains active even after package uninstallation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Check dependency lockfiles and CI/CD build logs for `adalflow` versions 1.1.5 through 1.1.13.; Simply uninstalling the poisoned package is insufficient; affected hosts must be reimaged and all local AI, cloud, and SSH secrets rotated."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+   "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers at Lupovis documented two distinct intrusion campaigns compromising LiteLLM gateways via separate initial access vectors—including React2Shell—to pillage centralized database tables holding upstream AI provider credentials. In one incident, attackers extracted a LiteLLM master key and provisioned a virtual key backed by a $1 million spending limit."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "AI inference gateways concentrate high-value billing and data-access tokens and require tier-zero secret management and strict network segmentation.; Enforce hard provider-side spend caps and anomaly alerts on virtual key creation in LiteLLM deployments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "involved two different operators and two different entry points, but targeted the same database table at the end of both routes."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "9. CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+   "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Malware & Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "SafeDep researchers uncovered the CryRaster campaign, which splits a 64 MB Windows installer for the CryBound remote access trojan across three seemingly benign npm packages. By embedding payload chunks inside an SVG logo and splitting execution logic across dependencies, no individual package triggers standalone static or sandbox detonation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Multi-package payload splitting evades single-package malware scanners in open-source registries.; Inspect oversized static assets (such as bloated SVGs) and cross-package install scripts during dependency vetting."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "split across the three packages so that no single package detonates the attack."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "10. Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+   "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Application & Mobile Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Censorship-circumvention provider Lantern exposed its Android and Linux code-signing keys during a December breach, yet continued signing direct-download Android builds—including a Sunday test build—with a compromised certificate. While no malicious updates have been spotted in the wild, possession of the signing key allows adversaries to forge trusted app updates for sideloaded users."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Users installing Lantern via direct APK channels face update-hijacking risk until signing keys are rotated and old certificates revoked.; Incident response playbooks for software vendors must enforce mandatory signing-key revocation prior to resuming release pipelines."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. Microsoft Defender fails to block malicious sites on iPhones",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Endpoint & Mobile Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft confirmed a defect where iPhones upgraded to iOS 27 bypass Microsoft Defender for Endpoint Web Protection policies. As a result, mobile users can navigate to known malicious and IT-blocked domains despite active MDM enforcement."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Do not rely solely on Defender for Endpoint Web Protection for phishing and C2 URL filtering on iOS 27 devices until patched.; Supplement mobile web filtering with DNS-layer controls or network-level SWG policies where feasible."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "iPhone users who updated to iOS 27 can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "12. Coinbase confirms security incident after $84 million stolen on Christmas Day",
+   "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptocurrency & FinTech Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Coinbase confirmed a Christmas Day security incident that resulted in the theft of approximately $84 million in cryptocurrency. Holiday timing once again proved advantageous for threat actors executing high-value financial thefts during reduced staffing windows."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Maintain heightened SOC monitoring and strict multi-party approval thresholds for high-value treasury movements over major holidays.; Monitor follow-on disclosures from Coinbase regarding root cause and whether customer or corporate hot wallets were affected."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Coinbase suffered a security incident on Christmas that involved the theft of more than $80 million worth of cryptocurrency."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "13. Mistral AI discloses breach, asks users to rotate credentials",
+   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Cloud Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "French AI provider Mistral AI notified customers that attackers gained unauthorized access to its Vibe sandbox environments in early November. Affected users are being instructed to rotate any API keys, tokens, or secrets utilized within those sandboxes."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Rotate all external credentials and API keys tested or stored inside Mistral Vibe sandboxes dating back to November.; Avoid placing production credentials inside cloud AI sandbox and prototyping environments."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "notified customers of a security breach after attackers accessed their Vibe sandboxes in early November."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "14. Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+   "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OT & Industrial Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "German industrial automation manufacturer Phoenix Contact shut down internal IT systems after discovering unauthorized network access and data exfiltration. Early indicators suggest threat actors stole corporate data in preparation for a ransomware extortion campaign."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Industrial and OT asset owners relying on Phoenix Contact should monitor vendor advisories for potential supply-chain or support portal impacts.; Proactive IT shutdowns remain a standard containment measure to prevent lateral spread into manufacturing floors."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "taken IT systems offline after hackers stole data in what appears to be preparation for a ransomware attack."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "15. How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Architecture & AI Identity"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Fintech provider WEX detailed an architectural pattern using Amazon Bedrock AgentCore to enforce end-to-end identity propagation across Model Context Protocol (MCP) tool calls. Rather than relying on over-privileged shared service accounts, the gateway cryptographically ties every Jira, drive, or Splunk query executed by an AI agent back to the initiating user or agent identity."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Eliminate shared service accounts for enterprise MCP servers in regulated environments to preserve auditability and least privilege.; Centralized MCP gateways provide a practical choke point for identity assertion, authorization, and tool-invocation logging."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "When an AI agent opens a Jira ticket, searches a shared drive, or runs a Splunk query, a security team needs to know whose identity made that call and how it was proven."
+    },
+    {
+     "label": "Source",
+     "value": "Artificial Intelligence"
+    }
+   ]
+  },
+  {
+   "title": "16. In 2027, the hardest part of remediation will be the fix itself",
+   "url": "https://cyberscoop.com/2027-software-vulnerability-remediation-ai-supply-chain-sonatype-op-ed/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management & Leadership"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "As AI drastically lowers the cost of discovering and validating deep latent bugs in widely deployed software, vulnerability disclosure volume is outstripping enterprise patching capacity. Security leaders entering 2027 face a bottleneck shifting from vulnerability detection to safe testing, dependency regression management, and automated remediation deployment."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prepare vulnerability management programs for sustained AI-driven disclosure surges by investing in automated regression testing and dependency hygiene.; Prioritize exploitability and reachability metrics over raw CVE volume as legacy codebases face mass AI auditing."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "AI is changing the economics of vulnerability research, making it possible to find, test and validate flaws that might otherwise have remained buried in widely used software for years or decades."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Red Hat Ansible Galaxy Outage — Red Hat takes Ansible Galaxy offline while investigating reported breach. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+  },
+  {
+   "text": "Citrix Apache Axis Vector — Attackers exploited known Apache Axis flaw in Citrix CEM breach. (SecurityWeek)",
+   "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+  },
+  {
+   "text": "Citrix Credential Rotation Advisory — Citrix urges CEM cloud customers to rotate API keys. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+  },
+  {
+   "text": "HaloPSA Zero-Day Exploitation — Threat actors target self-hosted HaloPSA deployments one day post-disclosure. (SecurityWeek)",
+   "url": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/"
+  },
+  {
+   "text": "HaloPSA Offline Guidance — HaloPSA advises unpatched self-hosted administrators to take servers offline. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
+  },
+  {
+   "text": "PaperCut Zero-Day Patch — PaperCut fixes seven vulnerabilities chained for remote code execution. (SecurityWeek)",
+   "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/"
+  },
+  {
+   "text": "Blackboard LMS Breach — Blackboard confirms security breach caused global Learning Management System outage. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/"
+  },
+  {
+   "text": "Japan My Number Portal Breach — Japan suspends online services after breach exposes 300,000 citizens' data. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
+  },
+  {
+   "text": "Springer Nature Outage — Cyberattack disrupts access to hundreds of Springer Nature scientific journals. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals"
+  },
+  {
+   "text": "Scientific Publisher Five-Day Downtime — Major scientific publisher remains offline five days after cybersecurity incident. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+  },
+  {
+   "text": "University of Arizona Cyberattack — Campus system shutdown after cyberattack delays University of Arizona classes. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/arizona-cyberattack-university-ai"
+  },
+  {
+   "text": "French Law Firm Ransomware — French law firm representing high-profile clients confirms ransomware attack. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/france-cyberattack-ransomware-anubis"
+  },
+  {
+   "text": "40C3 Phishing Incident — Attackers send fake physical security threat warnings to 40C3 attendees. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference"
+  },
+  {
+   "text": "Anthropic Removes Umber Finch Scanner — Anthropic disables device-fingerprinting module in Claude Desktop after privacy backlash. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+  },
+  {
+   "text": "Anthropic Claude Metadata Collection — Users scrutinize extensive host metadata collected by Claude desktop apps. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502"
+  },
+  {
+   "text": "Starlink Dishy RCE Patched — SpaceX quickly patches full-chain RCE vulnerability in Starlink terminals. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495"
+  },
+  {
+   "text": "Google Gemini Cryptanalysis Guardrails — Google adds safeguards blocking encryption-cracking attempts on latest Gemini models. (CyberScoop)",
+   "url": "https://cyberscoop.com/google-gemini-carbon-neon-cryptography-guardrails-pqc/"
+  },
+  {
+   "text": "Google Prohibited Use Policy Update — Google formally bans using Gemini models to break cryptographic schemes. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html"
+  },
+  {
+   "text": "DeepMind Gemini Carbon and Neon — DeepMind preserves defensive and post-quantum research under new cryptanalysis safeguards. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/"
+  },
+  {
+   "text": "Exchange Online Basic Auth Deprecation — Microsoft disables SMTP basic authentication by default in late January. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/"
+  },
+  {
+   "text": "Microsoft Teams File Extension Blocking — Teams admins can now customize blocked risky file extension lists. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/"
+  },
+  {
+   "text": "Ubuntu USN-9932-1 (CharLS) — Ubuntu patches CharLS JPEG-LS memory corruption and information exposure flaw. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9932-1"
+  },
+  {
+   "text": "Ubuntu USN-9931-1 (libjxl) — Ubuntu addresses arbitrary code execution vulnerability in libjxl decoder. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9931-1"
+  },
+  {
+   "text": "Ubuntu USN-9930-1 (rsyslog) — Ubuntu fixes local file overwrite vulnerability in rsyslog terminal handling. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9930-1"
+  },
+  {
+   "text": "MSRC CVE-2026-50451 Update — Informational acknowledgement update for Windows RRAS elevation of privilege CVE. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50451"
+  },
+  {
+   "text": "MSRC CVE-2026-50485 Update — Informational acknowledgement update for Windows Hyper-V denial of service CVE. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50485"
+  },
+  {
+   "text": "MSRC CVE-2026-54115 Update — Informational acknowledgement update for Windows MSMQ elevation of privilege CVE. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-54115"
+  },
+  {
+   "text": "Wazuh v5.0.1-rc1 Release — Wazuh adds entry and memory limits to agent metadata cache. (Release notes from wazuh)",
+   "url": "https://github.com/wazuh/wazuh/releases/tag/v5.0.1-rc1"
+  },
+  {
+   "text": "Gitea v29.0.0 Release — Gitea adds authentication source filtering and WebAuthn passkey renaming. (Release notes from gitea)",
+   "url": "https://github.com/go-gitea/gitea/releases/tag/v29.0.0"
+  },
+  {
+   "text": "Gitea v30.0.0-dev — Development branch update syncing Crowdin localization translations for Gitea. (Release notes from gitea)",
+   "url": "https://github.com/go-gitea/gitea/releases/tag/v30.0.0-dev"
+  },
+  {
+   "text": "n8n v1.123.113 Release — Maintenance release updating axios, undici, vite, and other dependencies. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113"
+  },
+  {
+   "text": "n8n v2.50.21 Release — Feature update enabling pruning for workflow versions saved over MCP. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.21"
+  },
+  {
+   "text": "Hermes Agent v1.1.2 Canary — Canary desktop release published for macOS and Windows architectures. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261229T064713Z-v1.1.2"
+  },
+  {
+   "text": "Defused CEO on AI Agent Attacks — Decoy telemetry reveals offensive AI agents exhibit predictable behavioral artifacts. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/29/simo-kohonen-defused-ai-agent-attacks/"
+  },
+  {
+   "text": "Goal-Driven vs. Task-Driven Defensive AI — Comparison of autonomous offensive AI loops against task-bound defensive agents. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html"
+  },
+  {
+   "text": "Automated Incident Response Survey — Anomali survey finds 40% of enterprises use human-supervised automated response. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/29/anomali-report-ai-decision-authority-security/"
+  },
+  {
+   "text": "Public Safety Insider Threat Report — Emergency personnel rank insider record snooping above ransomware risks. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/29/public-safety-cybersecurity-report/"
+  },
+  {
+   "text": "AI-Discovered Bugs Exploited in 2026 — Review of twelve AI-discovered vulnerabilities rapidly exploited after disclosure. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4265401/12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026.html"
+  },
+  {
+   "text": "Offensive AI Frameworks in 2026 — Retrospective on ARTEX and autonomous exploit frameworks emerging in 2026. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335"
+  },
+  {
+   "text": "How AI Changed Security in 2026 — Year-end review examining AI vulnerability discovery, attacks, and industry hype. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/"
+  },
+  {
+   "text": "2026 AI Cybersecurity Reports Roundup — Summary of 2026 enterprise studies on AI governance and spending. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/29/ai-cybersecurity-2026-reports/"
+  },
+  {
+   "text": "Evaluating 2026 Cyber Predictions — Dark Reading grades accuracy of its 2026 threat landscape forecasts. (Dark Reading)",
+   "url": "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation"
+  },
+  {
+   "text": "Hacktivism in the United States — Podcast episode exploring US hacktivism definitions and enterprise risk. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states"
+  },
+  {
+   "text": "Weekly Security News Recap — Roundup covering recent iPhone zero-day, W3C breach, and Coinbase theft. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+  },
+  {
+   "text": "Straja Fraud Detection Showcase — Product walkthrough of Straja mobile phishing and link-checking app. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/29/product-showcase-straja/"
+  },
+  {
+   "text": "Open Source Closing Pull Requests — Maintainers adopt issues-only workflows to combat low-value AI pull requests. (TLDR tech)",
+   "url": "https://flaviocopes.com/issues-only"
+  },
+  {
+   "text": "Amazon Bedrock Managed Agents Preview — AWS previews stateful OpenAI model execution on Bedrock Managed Agents. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+  },
+  {
+   "text": "Managing Bedrock Model End-of-Life — Architectural guidance for handling foundation model deprecations on Amazon Bedrock. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
+  },
+  {
+   "text": "Model Context Protocol Guide — Overview of July 2026 sessionless MCP specification and failure modes. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/28/what-is-mcp/"
+  },
+  {
+   "text": "Token Factory Economics — Explainer covering AI inference infrastructure costs, metering, and scaling limits. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/"
+  },
+  {
+   "text": "SourceFS Git Scaling — SourceFS accelerates Git checkouts for high-volume agentic coding workflows. (TLDR tech)",
+   "url": "https://www.source.dev/journal/beyond-the-git-bottleneck"
+  },
+  {
+   "text": "OpenAI Codex Cloud iOS Previews — Codex Cloud adds live browser-based iPhone and iPad app previews. (TLDR tech)",
+   "url": "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud"
+  },
+  {
+   "text": "China Battlefield Robotics Push — Chinese military accelerates humanoid and autonomous battlefield robotics testing. (TLDR tech)",
+   "url": "https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb?st=pQMctF&reflink=desktopwebshare_permalink"
+  },
+  {
+   "text": "Lunar Race National Security — Opinion piece framing US lunar return as national security imperative. (TLDR tech)",
+   "url": "https://www.bloomberg.com/opinion/articles/2026-12-28/the-race-to-the-moon-is-a-national-security-imperative?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODUzMDM3NSwiZXhwIjoxNzk5MTM1MTc1LCJhcnRpY2xlSWQiOiJUUVIzVUhLR0lGUEwwMCIsImJjb25uZWN0SWQiOiI2QjRFOEJDNTlCNEM0MjE1OEEzMzEyN0Y4Njg1Nzk4RCJ9.tSM3HtGRCNlFogSLpzHvEQuuV9TczBJetwTtKtt9i8A?utm_source=tldrnewsletter"
+  },
+  {
+   "text": "Humane AI Pin Postmortem — Retrospective examining product and hardware missteps behind Humane AI Pin. (TLDR tech)",
+   "url": "https://www.yanirnulman.com/humane"
+  },
+  {
+   "text": "Google AI Antitrust Strategy — Analysis of antitrust rulings impacting Google's AI search ad dominance. (TLDR tech)",
+   "url": "https://rickysutton.substack.com/p/googles-rigged-plan-for-rivals-publishers"
+  },
+  {
+   "text": "AI Labor Market Impact — Report notes data center construction currently drives AI labor impact. (TLDR tech)",
+   "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?st=rfec7r&reflink=desktopwebshare_permalink"
+  },
+  {
+   "text": "Early-ASI Perplexity Curves — Blog speculates frontier lab perplexity curves signal recursive AI self-improvement. (TLDR tech)",
+   "url": "https://blog.alexmaccaw.com/the-ai-is-here"
+  }
+ ]
+}
