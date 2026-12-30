@@ -1,0 +1,685 @@
+{
+ "date": "2026-12-30",
+ "published_at": "2026-12-30T13:01:22.987Z",
+ "title": "Daily Security Intelligence Briefing — December 30, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Critical supply-chain and cloud infrastructure compromises lead today's intelligence, highlighted by a three-week production breach of Ansible Galaxy exposing admin and GitHub tokens (SOCRadar, SecurityWeek), a QEMU VM escape flaw forcing host-level power cycles (The Hacker News), and active exploitation across Citrix Endpoint Management Cloud, SonicWall SMA 1000, PaperCut, and ByteDance UI-TARS (CyberScoop, BleepingComputer).",
+ "tier1": [
+  {
+   "title": "1. Ansible Galaxy Breach Exposed Admin Credentials and GitHub Tokens",
+   "url": "https://socradar.io/blog/ansible-galaxy-breach-collections-github-tokens/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "SOCRadar"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Supply Chain / Zero-Day RCE (Ecosystem Compromise)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Ansible Galaxy, the primary public registry for Ansible community roles and collections, has been offline since December 26 following an attacker achieving code execution on production servers on December 7. Exploiting a zero-day during collection imports, the threat actor accessed administrator credentials, API tokens, and GitHub tokens. Because the compromise persisted undetected for nearly three weeks, any roles or collections downloaded between December 7 and December 26 carry significant supply-chain tampering risk across global DevOps pipelines."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Audit all Ansible Galaxy roles and collections pulled since December 7, 2026 for malicious modifications, and immediately revoke and rotate any GitHub tokens or API credentials linked to Ansible Galaxy publishing workflows."
+    }
+   ]
+  },
+  {
+   "title": "2. QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+   "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Hypervisor / High-Severity VM Escape (Infrastructure Impact)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "A high-severity vulnerability in the QEMU virtualization hypervisor allows an attacker with administrative privileges inside a guest virtual machine to escape isolation and execute arbitrary code directly on the underlying host machine. Major hosting providers like netcup are warning multi-tenant cloud customers that standard OS-level reboots from inside the guest do not remediate the running QEMU process. Mitigating the hypervisor exposure requires full virtual server power-off and power-on cycles across affected cloud fleets."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Apply updated QEMU packages on all virtualization hosts immediately and perform full cold power cycles (stop/start, not guest OS reboots) of running virtual machines to load patched hypervisor binaries."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Citrix Endpoint Management Cloud Breach Exposes Customer Secrets",
+   "url": "https://socradar.io/blog/citrix-endpoint-management-cloud-breach/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers breached the production environment of Citrix's Endpoint Management (CEM) cloud service on December 24 by exploiting CVE-2026-90436, a known flaw in the unmaintained Apache Axis 1.4 component. The intruder exfiltrated customer data, including device management passwords, tokens, certificates, and keys used by enterprises to manage employee endpoints."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Exploitation stemmed from an end-of-life third-party dependency (Apache Axis 1.4) dating back to 2006.; Citrix is urging all CEM cloud customers to immediately rotate authentication secrets, certificates, and keys stored in the platform."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The intruder copied customer data from the service, including the passwords, tokens, certificates and keys customers kept there."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "2. Hackers made off with Google’s AI code, company says in SEC disclosure",
+   "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI & Enterprise Breaches"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google disclosed in an SEC filing that threat actors breached a standalone cloud testing environment over December 24–25 by exploiting a vulnerability involving an employee credential. The attackers exfiltrated model code for Gemini 4 Hydrogen and Gemini 4 Carbon, one of which is specifically focused on cybersecurity tasks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "The breach exploited an employee credential vulnerability to access a cloud testing environment.; Stolen intellectual property includes code for Google's cybersecurity-focused Gemini 4 model."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Hackers broke into Google’s systems over the Christmas holiday, stealing code from two of its artificial intelligence models, including one focused on cybersecurity."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "3. CVE-2026-152654: SonicWall SMA 1000 Flaw Exploited for Auth Bypass",
+   "url": "https://socradar.io/blog/sonicwall-sma-1000-cve-2026-152654-exploited/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Perimeter Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added CVE-2026-152654, a critical authentication bypass affecting SonicWall SMA 1000 remote access appliances, to its Known Exploited Vulnerabilities (KEV) catalog on December 28. Unpatched appliances allow remote attackers to bypass login requirements without credentials, escalating threats beyond the suspected attempts initially reported when patches shipped on December 17."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Unauthenticated remote attackers can bypass authentication entirely on unpatched SMA 1000 gateways.; Organizations must apply SonicWall's December 17 firmware patch immediately and audit access logs for unauthorized sessions."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "On an unpatched appliance, no login is needed."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "4. PaperCut patches seven flaws exploited in zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "PaperCut issued emergency security updates for its NG and MF print management servers to remediate seven vulnerabilities. Several of these flaws are already under active zero-day exploitation targeting internet-exposed print management instances."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Internet-exposed PaperCut NG and MF servers are actively being targeted via zero-day exploit chains.; Administrators should apply emergency updates immediately and remove print management consoles from public internet exposure."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "5. Hackers exploit critical RCE flaw in ByteDance AI agent",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Agent Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Attackers are actively exploiting CVE-2026-81735, a maximum-severity unauthenticated remote code execution vulnerability in UI-TARS, ByteDance's open-source AI agent project. Although maintainers fixed the vulnerability in the source repository, the patch was never published to NPM, leaving downstream deployments exposed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Supply-chain gap between source code fixes and package registry (NPM) releases left users vulnerable to unauthenticated RCE.; Teams deploying UI-TARS via NPM must manually build from patched source or isolate/disable affected agent services."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "6. New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+   "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OS & Kernel Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Researchers disclosed 'BunkerBuster,' a 12-year-old Linux kernel vulnerability that allows remote attackers to bypass host-based IPv6 firewall rules. Exploiting the flaw enables adversaries to reach restricted internal network services such as SSH even when host firewall policies explicitly block external traffic."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Host-based IPv6 firewall rules on Linux cannot be relied upon in isolation until kernel patches are deployed.; Enforce perimeter network filtering upstream of Linux hosts and disable IPv6 where unused until patched."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "7. CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+   "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator (including CVE-2020-15175) to its KEV catalog following confirmed active exploitation. Notably, the Nu.Validator flaw was leveraged in a breach affecting the World Wide Web Consortium (W3C)."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Legacy vulnerabilities like CVE-2020-15175 continue to be weaponized against web validation and IT asset management tools.; Federal agencies and enterprises using GLPI, CAREL supervisory systems, or Nu.Validator must prioritize remediation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+   "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity & Infrastructure Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Apache Software Foundation (ASF) disclosed an intrusion identified on December 8 in which an attacker accessed internal systems, backups, and stored credentials. The entry vector was a public demonstration instance of Apache Syncope (ASF's identity management software) that provided visitors with administrator credentials without proper environment isolation."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Public sandbox and demo instances must be strictly air-gapped from internal production infrastructure and backup stores.; ASF rotated exposed credentials following the December 8 discovery."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "9. CVE-2026-19490 Mass Exploitation Hits 94 NetScaler Endpoints",
+   "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Perimeter Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "On December 24, a threat actor scanned 9,337 Citrix NetScaler endpoints across 69 countries for CVE-2026-19490, an authentication bypass patched four months ago. Within four minutes, 94 unpatched endpoints yielded valid authenticated sessions without credentials, exposed after the attacker left their working directory publicly accessible."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Automated mass scanning compromises unpatched perimeter appliances in minutes, even months after patch availability.; Verify all Citrix NetScaler appliances are running firmware patched against CVE-2026-19490 and audit session logs from December 24."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Less than four minutes after the scan began, 94 of those endpoints (92 unique IP addresses) had issued the operator a valid session without a login."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "10. Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+   "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Threat Intelligence"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An active campaign using the 'P7' data stealer has infected thousands of iPhones across over 90 countries in late December 2026. The malware uses steganography in images of well-known brand logos to conceal its C2 infrastructure while harvesting passwords, cryptocurrency wallet data, and WeChat messages."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Steganographic C2 resolution via brand logo images helps mobile malware evade traditional domain and IP blocklists.; High-risk mobile users should enforce iOS lockdown/MDM controls and monitor for anomalous image-fetching traffic patterns."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The stealer, dubbed P7, is equipped to steal passwords, cryptocurrency wallet data, and WeChat messages, and transmit them to those servers."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+   "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector & Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Wyoming declared a statewide cyber emergency following four separate December cyberattacks—two believed to be AI-assisted—that disrupted state services and exposed personal information. Wyoming joins three other U.S. states that declared cyber emergencies during December 2026."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Coordinated, similarly styled attacks against state government infrastructure surged in December, increasingly leveraging AI assistance.; Emergency declarations enable rapid mobilization of federal/National Guard cyber resources and emergency procurement."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Four December cyberattacks, two of them believed to be AI-assisted, disrupted state services and exposed personal information."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "12. HexStrike AI: From Pentest Tool to Attacker Toolkit",
+   "url": "https://socradar.io/blog/hexstrike-ai-attacker-toolkit/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Offensive AI & Threat Tooling"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "HexStrike AI, an open-source Model Context Protocol (MCP) server allowing AI assistants to orchestrate roughly 150 offensive tools (including Nmap, Nuclei, and sqlmap) via natural language, has transitioned from pentesting utility to active threat actor adoption. CISA officially flagged HexStrike AI as an attacker-utilized framework on November 30, 2026."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "MCP-based toolkits dramatically lower the barrier for automated reconnaissance and vulnerability exploitation.; Defenders must tune detection logic for rapid, multi-tool automated scanning patterns driven by agentic frameworks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "HexStrike AI is an open-source Model Context Protocol (MCP) server that lets AI assistants run about 150 security tools, such as Nmap, Nuclei, and sqlmap, from plain-language instructions."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "13. Following outcry, Anthropic removes encrypted ‘fingerprinting’ feature for user devices",
+   "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Privacy & Application Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Anthropic removed an undocumented device-fingerprinting module quietly deployed to roughly 10% of Claude Desktop users (with similar code disabled on iOS and Android) and pledged to delete collected telemetry. Anthropic stated the encrypted check was an anti-fraud test to detect account sharing/reselling, following user backlash labeling the behavior intrusive."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Undisclosed client-side device inspection in enterprise AI desktop apps creates compliance and endpoint trust risks.; Update Claude Desktop and mobile clients to the latest builds removing the fingerprinting module."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Anthropic has removed a 'system fingerprinting' check that was quietly embedded in Anthropic apps and collecting data on users."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "14. Oscar Health Data Breaches Impact 8.1 Million People",
+   "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breaches & Healthcare"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Health insurance provider Oscar Health disclosed three separate data breach incidents affecting a combined 8.1 million individuals. Compromised records include contact details, Social Security numbers, and sensitive health insurance information."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Multiple distinct intrusion vectors contributed to massive healthcare PII/PHI exposure.; Affected individuals face elevated identity theft and medical fraud risk requiring credit freezes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "15. Recent Cyberattacks on Banks: What 232 Incidents Say About 2027",
+   "url": "https://socradar.io/blog/2026-cyberattacks-on-banks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Financial Sector & Third-Party Risk"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Analysis of 232 confirmed cyber incidents impacting banks and credit unions across 52 countries between late October and late December 2026 reveals that 50% originated via third-party suppliers. Furthermore, compromises at just five shared vendors accounted for the majority of those supply-chain banking breaches."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Concentration risk among financial technology suppliers represents the primary breach vector for banking institutions.; Third-party risk management (TPRM) programs must map fourth-party concentration and enforce rapid vendor breach containment."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Half of the cyber incidents we tracked at banks in late 2026 reached them through a supplier, and just five suppliers were behind most of those."
+    },
+    {
+     "label": "Source",
+     "value": "SOCRadar"
+    }
+   ]
+  },
+  {
+   "title": "16. No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud & AI Architecture"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "AWS detailed architectural patterns for governing model access when autonomous coding agents execute unattended inside CI/CD pipelines and remote software factories using Amazon Bedrock AgentCore. The guidance focuses on enforcing identity, least-privilege permissions, and auditable guardrails without interactive human browser flows."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Unattended autonomous agents require non-interactive, short-lived workload identities rather than static API keys.; Centralizing model access governance prevents runaway permissions in agentic CI pipelines."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Coding agents have moved beyond the developer’s laptop. Today they also run unattended in remote environments: inside autonomous agentic software factories, in continuous integration (CI) pipelines."
+    },
+    {
+     "label": "Source",
+     "value": "Artificial Intelligence"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "ezTaxReturn Breach — Tax preparation service breach exposes personal data of 2.6 million users. (SecurityWeek)",
+   "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
+  },
+  {
+   "text": "Coinbase Christmas Incident — Coinbase confirms Christmas Day crypto theft did not impact customer funds. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/"
+  },
+  {
+   "text": "Yale New Haven Health Settlement — Health system pays $7M settlement over disabled VPN MFA causing 2025 breach. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach"
+  },
+  {
+   "text": "Ubuntu USN-9934-1 (cryptsetup) — Ubuntu patches cryptsetup OPAL LUKS2 heap buffer overflow enabling local root execution. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9934-1"
+  },
+  {
+   "text": "Ubuntu USN-9935-1 (UKUI Control Center) — Ubuntu fixes D-Bus parameter validation flaw allowing local root code execution. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9935-1"
+  },
+  {
+   "text": "Starlink Bug Bounty — Vienna students earn $100,000 SpaceX bounty for seizing Starlink terminal OS control. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/starlink-hack-vienna-students"
+  },
+  {
+   "text": "Voided Forum Breach — Threat actor dumps 14,435 accounts and private messages from Voided cracking forum. (SOCRadar)",
+   "url": "https://socradar.io/blog/voided-forum-breach-private-messages/"
+  },
+  {
+   "text": "AI Agent Permission Crawl — Report highlights enterprise struggles tracking and revoking over-privileged AI agent access. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/30/ai-agents-ai-agent-security-controls-reports/"
+  },
+  {
+   "text": "3 AI Adoption Risks — Guidance on remediating insecure MCP servers and over-privileged enterprise AI agents. (Dark Reading)",
+   "url": "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now"
+  },
+  {
+   "text": "PhishEye Hosting Report — Nearly one-third of analyzed phishing indicators leverage free Google and Cloudflare services. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/30/phisheye-phishing-website-hosting-report/"
+  },
+  {
+   "text": "LLMs vs. Human Threat Hunters — Ponemon survey finds 73% of security teams report LLMs missed novel attacks. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/30/llm-threat-detection-new-attacks/"
+  },
+  {
+   "text": "2026 AI Offensive Shift — Year-end analysis on how agentic AI frameworks tilted advantage toward attackers. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4264208/2026-the-year-ai-stacked-the-deck-against-cyber-defenders.html"
+  },
+  {
+   "text": "Post-Quantum Crisis Prevention — Applying Y2K early-preparation lessons to enterprise post-quantum cryptography migration. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention"
+  },
+  {
+   "text": "APAC AI Governance — Why localized data sovereignty and edge AI require tailored APAC governance strategies. (Dark Reading)",
+   "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
+  },
+  {
+   "text": "Sony PlayStation AI Training Policy — Sony notifies PlayStation users personal data may train AI following policy update. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/playstation-privacy-policy-ai"
+  },
+  {
+   "text": "December Open-Source Security Tools — Monthly roundup of open-source security tools including Rust-based Keycloak alternative Issuerd. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/30/hottest-cybersecurity-open-source-tools-of-the-month-december-2026/"
+  },
+  {
+   "text": "MSRC CVE-2018-8256 Update — Informational acknowledgement update for legacy 2018 Microsoft PowerShell RCE advisory. (MSRC Security Update Guide)",
+   "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256"
+  },
+  {
+   "text": "Red Hat Ansible Galaxy Investigation — Secondary coverage of Red Hat investigating zero-day collection import flaw on Galaxy. (SecurityWeek)",
+   "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/"
+  },
+  {
+   "text": "ByteDance UI-TARS Flaw Coverage — Additional reporting on active exploitation of unpatched NPM package for ByteDance UI-TARS. (SecurityWeek)",
+   "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+  },
+  {
+   "text": "Citrix Cloud Breach Coverage (CyberScoop) — Secondary report on Citrix Endpoint Management cloud compromise via Apache Axis 1.4. (CyberScoop)",
+   "url": "https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/"
+  },
+  {
+   "text": "Citrix Credential Reset Warning (CSO) — Follow-up coverage on Citrix urging customer credential rotations after CEM cloud breach. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4265519/citrix-cloud-breach-exposes-customer-data-triggers-widespread-credential-reset-warning.html"
+  },
+  {
+   "text": "Citrix Device Credentials Exposure (The Record) — Additional reporting on Christmas Eve Citrix cloud intrusion exposing device management keys. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/citrix-cyberattack-breach-cloud"
+  },
+  {
+   "text": "Google Gemini Code Theft (THN) — Duplicate coverage of Christmas intrusion stealing Google Gemini 4 Hydrogen and Carbon code. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+  },
+  {
+   "text": "Google Gemini Breach Investigation (SecurityWeek) — Secondary coverage of Google investigating cloud test environment breach and model theft. (SecurityWeek)",
+   "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/"
+  },
+  {
+   "text": "Google AI Testing Environment Breach (The Record) — Additional coverage on employee credential flaw used in Google Gemini 4 theft. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/google-gemini-cyberattack-ai"
+  },
+  {
+   "text": "Google Confirms Gemini Breach (BleepingComputer) — Duplicate report confirming threat actor exfiltration of Gemini 4 model code. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+  },
+  {
+   "text": "Anthropic Fingerprinting Module Removal (THN) — Secondary report on Anthropic removing undocumented fraud-test module from Claude apps. (The Hacker News)",
+   "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+  },
+  {
+   "text": "Claude Desktop Data Collector Removal (BleepingComputer) — Additional reporting on Anthropic deleting device telemetry collected from 10% of users. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/"
+  },
+  {
+   "text": "Wyoming Cyber Emergency (The Record) — Secondary coverage of Wyoming declaring emergency after state website and infrastructure intrusions. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/wyoming-state-government-cyberattacks"
+  },
+  {
+   "text": "Wyoming State of Emergency (BleepingComputer) — Duplicate coverage on Wyoming's cyber emergency declaration following December attacks. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
+  },
+  {
+   "text": "KrebsOnSecurity 17th Anniversary — Brian Krebs marks 17 years of publishing independent cybersecurity journalism. (Krebs on Security)",
+   "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/"
+  },
+  {
+   "text": "CISO Conversations: James Blake — Profile and leadership interview with veteran British cybersecurity executive James Blake. (SecurityWeek)",
+   "url": "https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/"
+  },
+  {
+   "text": "AWS Forward-Deployed AI Reuse Layer — Engineering practices for retaining compounding institutional knowledge during AI engagements. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+  },
+  {
+   "text": "Daniel Miessler: Two Core AI Files — Structuring core AI system behavior around persistent design principles and project goals. (Daniel Miessler)",
+   "url": "https://danielmiessler.com/blog/two-files-run-our-ai"
+  },
+  {
+   "text": "Telegram TinyASR Apache 2.0 Release — Telegram open-sources TinyASR, a 34MB offline speech recognition model covering 75 languages. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/"
+  },
+  {
+   "text": "n8n v3.8.3 Release — Maintenance release fixing AI assistant browser approvals and IME expression typing. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3"
+  },
+  {
+   "text": "n8n v3.7.7 Release — Minor bug-fix release preserving editor expressions during IME text input. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7"
+  },
+  {
+   "text": "n8n v2.50.22 Release — Legacy branch update updating Microsoft SQL tedious package and fixing workflow filtering. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.22"
+  },
+  {
+   "text": "Ollama v0.41.0-rc1 — Release candidate updating desktop development and application connection documentation. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc1"
+  },
+  {
+   "text": "Ollama v0.41.0-rc0 — Release candidate replacing duplicate macOS executable with lightweight Squirrel launcher. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc0"
+  },
+  {
+   "text": "Hermes Agent Canary v1.1.2 — Canary build release for NousResearch Hermes Desktop agent across macOS and Windows. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261230T064714Z-v1.1.2"
+  },
+  {
+   "text": "Google 2026 AI Recap — Promotional timeline recapping 60 Google AI product announcements across 2026. (AI)",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+  },
+  {
+   "text": "Google December 2026 AI Updates — Monthly roundup of Google's commercial AI product announcements from December 2026. (AI)",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+  },
+  {
+   "text": "Interconnects AI 2026 Review — Personal year-in-review blog post covering transition from Ai2 to Trillium Labs. (Interconnects AI)",
+   "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review"
+  },
+  {
+   "text": "Simon Willison: Voice-Controlled 3D Printing — Brief post demonstrating OpenAI Skydive voice control driving Bambu Studio 3D printing. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/30/jarvis/"
+  },
+  {
+   "text": "Simon Willison: Quoting Amos Wenger — Excerpt discussing software engineering agency in the era of AI-assisted coding. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/30/amos-wenger/"
+  },
+  {
+   "text": "Datasette Video Advent Retrospective — Retrospective on producing 25 daily feature videos for the Datasette ecosystem. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
+  },
+  {
+   "text": "Truth Social Early-Access Lawsuit — Federal judge rules selling early access to presidential Truth Social posts likely unconstitutional. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/29/trump-truth-social-lawsuit-intercept/"
+  },
+  {
+   "text": "Guantanamo Bay Troop Conditions Audit — Inspector General report details poor living conditions at Naval Station Guantanamo Bay. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/29/guantanamo-bay-cuba-troops-living-conditions-squalor/"
+  },
+  {
+   "text": "MLB Labor Lockout Coverage — Non-security reporting on Major League Baseball labor negotiations ahead of 2027 season. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/30/mlb-lockout-union-2027-season/"
+  },
+  {
+   "text": "2027 US Public Health Outlook — Non-security health policy review looking ahead to U.S. public health developments in 2027. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/"
+  },
+  {
+   "text": "Partisanship and Antidepressants Study — Non-security science article examining political polarization around antidepressant medical consensus. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/"
+  },
+  {
+   "text": "Tsinghua Hydrogel Impact Research — Non-security materials science report on low-cost shock-absorbing hydrogel sponges. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/"
+  }
+ ]
+}
