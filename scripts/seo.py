@@ -40,7 +40,6 @@ STATIC_PAGES = [
     ("/articles", "weekly", "0.5"),
     ("/about", "monthly", "0.3"),
     ("/privacy", "yearly", "0.1"),
-    ("/tools/dmarc", "monthly", "0.4"),
 ]
 
 
@@ -258,6 +257,11 @@ def build_redirects() -> str:
         "/podcasts / 301\n"
         "/podcasts.html / 301\n"
         "/podcasts/* / 301\n"
+        "# /tools moved to tools.bahansen.us (separate origin, its own Worker).\n"
+        "/tools/dmarc /tools/dmarc/ 301\n"
+        "/tools/dmarc/* https://tools.bahansen.us/dmarc/:splat 301\n"
+        "/tools /tools/ 301\n"
+        "/tools/* https://tools.bahansen.us/:splat 301\n"
     )
 
 
