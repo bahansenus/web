@@ -246,6 +246,21 @@ def build_404() -> str:
 """
 
 
+def build_redirects() -> str:
+    """Cloudflare Pages `_redirects`. The Podcasts section is unpublished on
+    production (it is developed on staging.bahansen.us first). Cloudflare Pages
+    keeps serving a removed asset from its retained edge cache for hours-days
+    after a deploy, so redirect the old URLs explicitly — `_redirects` is
+    honoured before the asset lookup, which makes the removal effective at once.
+    Drop these lines when Podcasts ships to production."""
+    return (
+        "# Podcasts unpublished on prod — developed on staging.bahansen.us first.\n"
+        "/podcasts / 301\n"
+        "/podcasts.html / 301\n"
+        "/podcasts/* / 301\n"
+    )
+
+
 def write_all(out_dir) -> None:
     """Write every artifact into the build output directory."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -253,9 +268,10 @@ def write_all(out_dir) -> None:
     (out_dir / "robots.txt").write_text(build_robots())
     (out_dir / "sitemap.xml").write_text(build_sitemap(sitemap_entries))
     (out_dir / "404.html").write_text(build_404())
+    (out_dir / "_redirects").write_text(build_redirects())
     (out_dir / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
     print(f"  robots.txt, sitemap.xml ({len(sitemap_entries)} briefings), "
-          f"404.html, {INDEXNOW_KEY}.txt")
+          f"404.html, _redirects, {INDEXNOW_KEY}.txt")
 
 
 def _entries_from_content() -> list[dict]:
