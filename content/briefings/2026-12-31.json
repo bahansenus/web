@@ -1,0 +1,727 @@
+{
+ "date": "2026-12-31",
+ "published_at": "2026-12-31T13:01:35.622Z",
+ "title": "Daily Security Intelligence Briefing — December 31, 2026",
+ "threat_level": "CRITICAL",
+ "summary": "Federal agencies (NSA, CISA, NIST) ordered accelerated migration off foundational cryptographic algorithms—deprecating P-256 and Ed25519 eight years early due to AI-driven mathematical breakthroughs (The Hacker News, SecurityWeek)—while at least 18 European banks suspended online services amid a surge in AI-enabled cyberattacks (The Record). Elsewhere, mass exploitation hit Citrix NetScaler endpoints globally (The Hacker News), and CISA added 15 actively exploited vulnerabilities across VMware vCenter, Trellix, and SonicWall to the KEV catalog (SecurityWeek, The Hacker News).",
+ "tier1": [
+  {
+   "title": "1. NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+   "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Hacker News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cryptography / CRITICAL (Global Ecosystem Impact)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Following mathematical breakthroughs by frontier AI labs that weaken foundational public-key encryption years ahead of quantum computing timelines, NSA, CISA, and NIST have mandated urgent cryptographic migrations. Agencies flagged DSA, legacy Diffie-Hellman groups, and pairing-based cryptography for immediate replacement. Furthermore, NIST deprecated elliptic-curve standards P-256 and Ed25519, moving their hard disallowance cutoff for new digital signatures and key establishment forward by eight years to December 31, 2027."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Inventory all external and internal cryptographic dependencies immediately, eliminate DSA and legacy Diffie-Hellman groups, and accelerate transition plans to NIST-approved post-quantum algorithms (such as ML-KEM-768) ahead of the new December 2027 P-256/Ed25519 deadline."
+    }
+   ]
+  },
+  {
+   "title": "2. European banks shut off online services as cyberattacks surge",
+   "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Record from Recorded Future News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Financial Sector / HIGH (Sector-Wide Disruption)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "At least 18 banks across six European countries have restricted or shut down their online banking platforms over the last two weeks. While several institutions acted in response to active security breaches, others preemptively severed customer-facing digital services to contain blast radius risks. Financial regulators and executives cite a sharp escalation in automated, AI-enabled offensive operations threatening widespread sector disruption."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Financial institutions should heighten monitoring on public-facing web APIs and authentication gateways, verify DDoS and bot-mitigation thresholds against autonomous agent traffic, and test graceful degradation protocols for core banking services."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+   "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Perimeter Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors executed a high-speed mass exploitation campaign scanning 9,337 Citrix NetScaler endpoints across 69 countries on December 24 for CVE-2026-19490, a critical (CVSS 9.3) authentication bypass vulnerability. Telemetry from SOCRadar revealed automated tooling acquiring 94 unauthorized sessions within eight seconds against unpatched appliances."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch Citrix NetScaler appliances against CVE-2026-19490 immediately and terminate all active sessions to purge persistent tokens.; Audit authentication logs around December 24 for rapid, anomalous session generation without valid credential challenges."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3)."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+   "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added eight actively exploited vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog impacting Trellix HX Console (including CVSS 9.2 CVE-2026-107101), Broadcom VMware vCenter, and PaperCut NG/MF. The vCenter addition marks the third exploited flaw in the virtualization management platform within two months."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Prioritize emergency patching for Trellix HX Console, VMware vCenter, and PaperCut NG/MF per CISA KEV remediation timelines.; Restrict management interface access for hypervisor and endpoint security consoles strictly to isolated administrative networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+   "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Virtualization Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Broadcom VMware vCenter flaw CVE-2026-149566 is under active exploitation in the wild, representing the third vCenter vulnerability abused by attackers in a two-month window. The high-severity bug involves an authenticated command injection flaw within the sendmail workflow that permits arbitrary OS command execution."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply Broadcom security updates addressing CVE-2026-149566 on all vCenter deployments.; Audit privileged and low-privileged vCenter accounts for unauthorized configuration changes to mail/notification workflows."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "4. CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+   "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "In a separate KEV catalog expansion, CISA mandated remediation for seven actively exploited vulnerabilities affecting GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket Software products. Attackers continue targeting edge appliances and IT service management tools for initial network footholds."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Review asset inventories for SonicWall SMA 1000, GLPI, and Carel boss building management systems and deploy vendor patches.; Inspect perimeter SMA 1000 appliances for indicators of compromise prior to upgrading firmware."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog."
+    },
+    {
+     "label": "Source",
+     "value": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "5. Apache Software Foundation discloses breach, resets credentials",
+   "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Supply Chain & Open Source Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Apache Software Foundation (ASF) disclosed an early December security breach in which threat actors accessed internal infrastructure and backup systems. As a precaution against supply-chain tampering or lateral movement, ASF initiated broad credential resets across affected systems."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify cryptographic signatures and checksums on all Apache project artifacts downloaded since early December 2026.; ASF contributors and maintainers should rotate local SSH keys, tokens, and credentials tied to Apache infrastructure."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "6. Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+   "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SaaS & Identity Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Zoho disclosed that attackers compromised two employee work accounts via social engineering and exfiltrated records from an internal customer database. Zoho stated that no login credentials, tokens, payment details, or customer application data stored within Zoho workspaces were accessed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Alert Zoho administrators and billing contacts to expect highly targeted spear-phishing using leaked customer account metadata.; Enforce phishing-resistant FIDO2/WebAuthn MFA for internal employees with access to CRM and customer record repositories."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records.\""
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "7. Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+   "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence & AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Anthropic detected and blocked a sophisticated intrusion attempt mirroring the recent cyberattack that resulted in Google's Gemini 4 source code theft. According to reporting, Anthropic stopped the breach before any model weights, source code, or customer data were accessed."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Frontier AI labs and enterprises building proprietary models face coordinated espionage campaigns targeting model weights and training code.; Harden developer workstations, source-control repositories, and CI/CD pipelines with strict zero-trust access and hardware-backed authentication."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "8. AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+   "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Offensive AI & RMM Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Forensic analysis revealed that a Russian-speaking operator utilizing 'Numa,' an AI agent harness, exploited anonymous ticket-creation APIs in HaloPSA on December 3—24 days prior to the public disclosure of the Halo2Shell vulnerability chain. The autonomous harness rapidly probed `/api` endpoints over a 32-minute window."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Disable anonymous ticket creation on public-facing HaloPSA instances if not strictly required, and verify Halo2Shell patches are installed.; Monitor API gateways for high-velocity, agentic probing patterns targeting unauthenticated endpoints."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "9. Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+   "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network & Appliance Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ubiquiti released security updates resolving 10 vulnerabilities in UniFi OS across its routers, firewalls, and gateways, offering no workarounds other than patching. The bundle includes three critical flaws, topped by CVE-2026-162355 (CVSS 9.6), a path/filename manipulation bug, alongside an authentication bypass."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Upgrade all UniFi OS routers, gateways, and firewalls immediately, as no configuration workarounds exist.; Ensure UniFi management portals are not exposed directly to the public internet."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "10. Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+   "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cryptography & Mobile Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Google is upgrading Android's network stack on supported Android 12+ devices to default to hybrid post-quantum key exchange X25519MLKEM768 for TLS 1.3 connections. By pairing classical X25519 with NIST's ML-KEM-768, mobile traffic gains immediate resilience against harvest-now, decrypt-later and emerging cryptanalytic attacks."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Verify that enterprise TLS terminators, load balancers, and middleboxes cleanly handle larger ClientHello packets from X25519MLKEM768 handshakes.; Enable hybrid ML-KEM-768 key exchange on server-side TLS 1.3 endpoints to complete end-to-end post-quantum negotiation with Android clients."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Google said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 [and newer devices]."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "11. New Vim flaw allows Linux, macOS command execution when opening files",
+   "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Endpoint & Developer Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A newly patched vulnerability in the Vim terminal text editor allows attackers to achieve arbitrary OS command execution on Linux, macOS, and Unix-like systems simply by tricking a user into opening a specially crafted text file."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Update Vim packages across developer workstations, build servers, and Linux production hosts.; Disable modelines (`set nomodeline`) in global and user `.vimrc` configurations if dynamic file settings are unnecessary."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "12. Chicane: Open-source deception proxy for AI attackers",
+   "url": "https://www.helpnetsecurity.com/2026/12/31/chicane-open-source-deception-proxy-ai-attackers/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Defensive Engineering & Deception"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Manifold Security open-sourced Chicane, a reverse proxy designed to derail autonomous AI attack agents while routing legitimate users normally. Instead of returning HTTP 403 errors—which prompt agentic frameworks to pivot tools or endpoints—Chicane returns HTTP 200 OK responses populated with decoy APIs, fake credentials, and false exploit confirmations."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Evaluate deception proxies to waste token budgets and stall autonomous offensive frameworks probing web applications.; Wire canary credentials dispensed by deception layers directly into high-priority SIEM alerts."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "A 403 response tells an agent its approach failed, so it changes headers or tools and moves to another endpoint. Chicane answers with a 200 OK."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "13. Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SecOps & AI Defense"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft published operational guidance detailing how Agentic Offensive Frameworks (AOFs) compress attack timelines and costs, mapping recent threat intelligence to defensive controls in Microsoft Defender and Perception. The guidance focuses on detecting high-tempo reconnaissance, automated lateral movement, and privilege abuse."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Tune EDR and XDR correlation rules for machine-speed post-exploitation chains rather than human keyboard dwell times.; Review Microsoft's December 2026 agentic defense baselines to harden identity and endpoint telemetry."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Agentic offensive frameworks (AOFs) are influencing the speed and cost of cyberattacks."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "14. Your AI agent just went rogue, and there’s probably no incident plan",
+   "url": "https://www.helpnetsecurity.com/2026/12/31/ai-incident-response-plan/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Security Leadership & Governance"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "An HPE survey of 2,450 IT leaders highlights a severe preparedness gap for enterprise AI deployments: while 93% believe they could detect and recover from a misbehaving AI agent, only 38% actually maintain formal incident-response procedures for rogue or hijacked autonomous systems."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Establish dedicated incident response playbooks with kill-switches, token revocation, and action-rollback steps for enterprise AI agents.; Enforce least-privilege IAM scopes and human-in-the-loop gates for destructive or external actions performed by agents."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "93% were confident they could catch a misbehaving AI and recover, but just 38% have incident-response procedures in place."
+    },
+    {
+     "label": "Source",
+     "value": "Help Net Security"
+    }
+   ]
+  },
+  {
+   "title": "15. Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+   "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Incident Response & Social Engineering"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Threat actors impersonating internal IT support deployed variants of the SynkLoader malware to compromise an organization and exfiltrate over 43 GB of corporate data to cloud storage within 80 minutes. The incident underscores the rapid exfiltration velocity of modern helpdesk social engineering intrusions."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Establish out-of-band verification protocols so employees can validate outbound IT support calls before granting remote access or running binaries.; Implement egress volume alerting and restrict unapproved cloud storage destinations at the proxy/CASB layer."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "16. Slovakia confirms cyberattack on government systems",
+   "url": "https://therecord.media/slovakia-cyberattack-government-office",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector & Geopolitics"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Slovakia's Government Office, which provides administrative and technical support to the Prime Minister and cabinet, took multiple digital services offline following a cyberattack. Officials characterized the shutdowns as precautionary containment while incident responders assess the intrusion."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "European public-sector networks remain under sustained cyber pressure during the year-end holiday window.; Ensure holiday SOC staffing maintains authority to execute rapid network isolation when anomalous activity appears in core government networks."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  },
+  {
+   "title": "17. Rhode Island cancels New Year court dates after cyberattack",
+   "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Public Sector Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "A cyberattack discovered on December 27 disrupted the Rhode Island Judiciary, forcing the state's Chief Justice to issue an executive order suspending all scheduled court dates through January 6 while systems undergo recovery."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Municipal and state judicial systems remain high-impact targets during low-staffing holiday periods.; Maintain offline continuity procedures for critical judicial filings and emergency hearings."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The Rhode Island Judiciary said the incident began on Sunday, December 27 and forced the court’s Chief Justice to issue an executive order suspending court dates until January 6."
+    },
+    {
+     "label": "Source",
+     "value": "The Record from Recorded Future News"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "US Government Crypto Risk Coverage (SecurityWeek) — Additional coverage on federal warnings regarding DSA, DH, P-256, and Ed25519. (SecurityWeek)",
+   "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+  },
+  {
+   "text": "NSA Confirms ECC, DSA, and DH Weaknesses — Follow-up report detailing AI-discovered mathematical risks to public-key cryptography. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+  },
+  {
+   "text": "Agencies Specify Four Cryptologic Algorithms for Upgrade — Secondary reporting on NSA, CISA, DNI, and NIST post-quantum guidance. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"
+  },
+  {
+   "text": "Federal Agencies Warn to Mitigate Encryption Immediately — Administration officials urge accelerated post-quantum migration after AI lab discoveries. (CyberScoop)",
+   "url": "https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/"
+  },
+  {
+   "text": "The Velocity Gap: AI's Cybersecurity Risk Op-Ed — Cisco op-ed arguing AI pulls post-quantum cryptographic risks forward for critical infrastructure. (CyberScoop)",
+   "url": "https://cyberscoop.com/ai-velocity-gap-legacy-tech-post-quantum-cryptography-cisco-op-ed/"
+  },
+  {
+   "text": "Zoho Data Exfiltration Coverage (SecurityWeek) — Duplicate coverage of Zoho's social engineering breach affecting two employee accounts. (SecurityWeek)",
+   "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/"
+  },
+  {
+   "text": "Ubiquiti UniFi Patch Coverage (CSO Online) — Secondary report on Ubiquiti patching 10 flaws including critical CVE-2026-162355. (CSO Online)",
+   "url": "https://www.csoonline.com/article/4265761/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways.html"
+  },
+  {
+   "text": "SecurityWeek News Roundup — Roundup covering Anthropic attack block, $100K Starlink hack, and ZeroTier zero-day. (SecurityWeek)",
+   "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/"
+  },
+  {
+   "text": "Fake Video Conference CEO Phishing Tale — Elaborate phishing lure tricked marketing CEO into installing malware via fake meeting. (The Register)",
+   "url": "https://www.theregister.com/security/2026/12/31/phishers-created-fake-video-conference-to-fool-ceo-into-giving-up-his-password/5318643"
+  },
+  {
+   "text": "Princess Cruises Booking Data Phishing — Phishing emails leverage real Princess Cruises reservation details to steal payment cards. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
+  },
+  {
+   "text": "Singapore Cyberattack Wave Hits HIV Nonprofit — Singapore HIV treatment provider receives ransom demand after testing registration breach. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/singapore-cyberattacks-hiv-ai"
+  },
+  {
+   "text": "Snap $350M Child Safety Settlement — Snap agrees to $350M settlement and youth safety reforms with state AGs. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement"
+  },
+  {
+   "text": "Identity Security Blind Spots 2026 Recap — Annual roundup of fake job candidates, over-privileged AI agents, and stolen credentials. (Help Net Security)",
+   "url": "https://www.helpnetsecurity.com/2026/12/31/identity-security-trends-2026-reports/"
+  },
+  {
+   "text": "Africa and Latin America Cyber Risk Trends — Organizations in Africa and Latin America averaged over 3,400 weekly cyberattacks. (Dark Reading)",
+   "url": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation"
+  },
+  {
+   "text": "Ubuntu Linux Real-Time Kernel Updates (USN-9939-1) — Ubuntu patches multiple privilege escalation and memory flaws in real-time Linux kernel. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9939-1"
+  },
+  {
+   "text": "Ubuntu Linux Real-Time Kernel Updates (USN-9940-1) — Additional Ubuntu real-time kernel security update addressing OverlayFS and Ublk flaws. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9940-1"
+  },
+  {
+   "text": "Ubuntu Linux Real-Time Kernel Updates (USN-9897-2) — Follow-up Ubuntu real-time kernel patch covering RxRPC, Ublk, and filesystem subsystems. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9897-2"
+  },
+  {
+   "text": "Ubuntu SoX Memory Vulnerabilities (USN-9942-1) — Patches SoX memory management flaws (CVE-2026-111157) allowing potential code execution via WAVs. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9942-1"
+  },
+  {
+   "text": "Ubuntu libtirpc DoS Vulnerabilities (USN-9941-1) — Fixes portmapper and RPC memory allocation denial-of-service bugs (CVE-2026-85977) in libtirpc. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9941-1"
+  },
+  {
+   "text": "Ubuntu Cry and Liquidsoap TLS Bypass (USN-9938-1) — Fixes missing TLS server identity verification in ocaml-cry and Liquidsoap HTTPS connections. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9938-1"
+  },
+  {
+   "text": "Ubuntu libbluray Crash Flaw (USN-9943-1) — Resolves denial-of-service crash when parsing malformed Blu-ray Disc clip files. (Ubuntu security notices)",
+   "url": "https://ubuntu.com/security/notices/USN-9943-1"
+  },
+  {
+   "text": "The State of LLMs 2026 — Sebastian Raschka's annual technical review of major LLM architectures and 2027 trends. (Ahead of AI)",
+   "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"
+  },
+  {
+   "text": "AI in 2027 Forecast — Overview of autonomous coding horizons growing to 40 human-hours and 2027 projections. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/31/ai-in-2027/"
+  },
+  {
+   "text": "15 Best AI Agent Harnesses Compared — Benchmark finds Codex CLI cheapest per solved task with default sandboxing enabled. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/"
+  },
+  {
+   "text": "Google Cloud Open-Sources SpannerCG — Code graph tool helps AI coding agents reduce file-search token usage. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/"
+  },
+  {
+   "text": "Alibaba Qwen-Audio-4 Voice Models — Alibaba launches hosted real-time conversation, transcription, and text-to-speech API models. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/"
+  },
+  {
+   "text": "SpaceX Restores Anthropic Access After Dispute — SpaceX and Anthropic resolve dispute over engineers allegedly training competing models. (TLDR tech)",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODY5NjA1MywiZXhwIjoxNzk5MzAwODUzLCJhcnRpY2xlSWQiOiJUUVY3QzNLSkg2VjQwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.fH6tfbPMb1ZgA4rIv13lINM6hkI7bqrVQ5br3GytqFE"
+  },
+  {
+   "text": "OpenAI Considers Full Vertical Chip Integration — OpenAI expands custom Jalapeño inference chips and optical data center networking. (TLDR tech)",
+   "url": "https://www.semafor.com/article/12/30/2026/openais-chip-guru-considers-going-full-vertical"
+  },
+  {
+   "text": "Amazon SageMaker HyperPod Inference Recommendations — Automated LLM serving optimization and load testing arrives on SageMaker HyperPod clusters. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+  },
+  {
+   "text": "Senpex Logistics MCP Server on Bedrock AgentCore — Case study on building a plain-language logistics dispatcher agent on AWS. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  {
+   "text": "AWS Ops Agent Well-Architected Optimization (Part 1) — Guide to setting up continuous AWS account analysis with Well-Architected optimization. (AWS Architecture Blog)",
+   "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-1/"
+  },
+  {
+   "text": "AWS Ops Agent Well-Architected Optimization (Part 2) — Tuning AWS Ops Agent profiles to prioritize security and cost recommendations. (AWS Architecture Blog)",
+   "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-2/"
+  },
+  {
+   "text": "AWS Ops Agent Well-Architected Optimization (Part 3) — Operationalizing prioritized AWS Well-Architected recommendations across engineering teams. (AWS Architecture Blog)",
+   "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/"
+  },
+  {
+   "text": "Dropbox Product Launch Process with AWS Quick — Customer story detailing how Dropbox consolidated release documentation across 20 systems. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+  },
+  {
+   "text": "AWS Quick User Group Bengaluru Recap — Community recap from the inaugural AWS Quick user meetup in India. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+  },
+  {
+   "text": "n8n v3.8.5 Release — Bug fixes for Assistant browser task reports and missing execution data. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.5"
+  },
+  {
+   "text": "n8n v3.8.4 Release — Adds background task cancellation for Assistant and fixes agent test execution. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.4"
+  },
+  {
+   "text": "n8n v3.7.9 Release — Maintenance release handling executions when stored data is missing. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9"
+  },
+  {
+   "text": "n8n v3.7.8 Release — Patch enabling Assistant agent tests when safe testing mode is disabled. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8"
+  },
+  {
+   "text": "n8n v2.50.23 Release — Legacy branch fix limiting queue-mode error message sizes and missing data handling. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.23"
+  },
+  {
+   "text": "Hermes Agent v1.1.2 Canary Release — Canary desktop build for NousResearch Hermes Agent across macOS and Windows. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2"
+  },
+  {
+   "text": "Sponsored Webinar: Browser-Based Account Attacks — Promotional webinar from BleepingComputer and Nord Security on post-password browser threats. (BleepingComputer)",
+   "url": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/"
+  },
+  {
+   "text": "Smart Gadget Growing Pains in 2026 — Retrospective on consumer IoT bugs, poor support, and cybersecurity missteps in 2026. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/"
+  },
+  {
+   "text": "Ladybird Browser Alpha for Windows — Independent Ladybird browser launches native Windows alpha build. (TLDR tech)",
+   "url": "https://ladybird.org/posts/windows-alpha"
+  },
+  {
+   "text": "Europe DMA Boosts Firefox by 8M Users — Browser choice screens under EU rules helped Firefox reach 5% European share. (TLDR tech)",
+   "url": "https://9to5mac.com/2026/12/30/mozilla-says-europes-dma-helped-firefox-gain-8-million-users"
+  },
+  {
+   "text": "SANS ISC Farewell Note — Brief farewell diary post from SANS Internet Storm Center handler. (SANS Internet Storm Center, InfoCON: green)",
+   "url": "https://isc.sans.edu/diary/rss/33662"
+  },
+  {
+   "text": "Nate Silver: Nobody Asked for This AI Future — Commentary on public backlash against Meta AI chief Alexandr Wang's disempowerment remarks. (TLDR tech)",
+   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future"
+  },
+  {
+   "text": "The Intercept on Meta AI Executive Remarks — Critique of tech industry leadership messaging following leaked Meta AI remarks. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/30/ai-alexandr-wang-slurp-marrow-humanity/"
+  },
+  {
+   "text": "Michael's Python and Tech Predictions for 2027 — Developer predictions on Python adoption, AI coding agents, and declining CVE counts. (TLDR tech)",
+   "url": "https://mkennedy.codes/posts/michaels-python-and-tech-predictions-for-2027"
+  },
+  {
+   "text": "Language Ecosystems: Break or Die — Essay arguing programming languages must evolve rapidly alongside AI contributions. (TLDR tech)",
+   "url": "https://fzakaria.com/2026/12/30/break-or-die"
+  },
+  {
+   "text": "The Faster I Build, the Slower I Write — Reflection on handwriting and deliberate thinking amid rapid AI software generation. (TLDR tech)",
+   "url": "https://olshansky.info/tix/2026-12-23-we-are-entering-the-software-singularity"
+  },
+  {
+   "text": "Why RSS Remains the Best Protocol — Opinion piece praising RSS simplicity, opt-in notifications, and decentralized hosting. (TLDR tech)",
+   "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html"
+  },
+  {
+   "text": "Do We Still Need Academic Preprints? — Speculation on formalized research replacing traditional preprints by 2030. (TLDR tech)",
+   "url": "https://moritz.so/thoughts/future-information-exchange"
+  },
+  {
+   "text": "AI Is Taking Away My Vacation — Blog post on developer burnout and fear of falling behind AI progress. (TLDR tech)",
+   "url": "https://mikolajbiernat.com/blog/ai-is-taking-away-my-vacation"
+  },
+  {
+   "text": "US Administration Science Policy Analysis — Analysis of four competing science policy factions within the current US administration. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/"
+  },
+  {
+   "text": "Senate Foreign Relations Committee Appointment — Political reporting on Sen. John Fetterman's appointment to the Foreign Relations Committee. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/30/fetterman-schumer-senate-foreign-relations-israel-iran-war/"
+  },
+  {
+   "text": "Statistical Analysis of the Spinal Tap Drummer Curse — Lighthearted statistical look at mortality rates among rock band drummers. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/"
+  }
+ ]
+}
