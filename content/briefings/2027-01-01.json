@@ -1,0 +1,523 @@
+{
+ "date": "2027-01-01",
+ "published_at": "2027-01-01T13:01:42.639Z",
+ "title": "Daily Security Intelligence Briefing — January 01, 2027",
+ "threat_level": "HIGH",
+ "summary": "Federal agencies led by the NSA and NIST warned that AI advancements have weakened four categories of cryptographic algorithms (The Register), while escalating cyberattacks disrupted national public infrastructure in France and triggered a state of emergency in Virginia (The Record, BleepingComputer). Simultaneously, a wave of SaaS and third-party compromises hit HaloPSA, Foxit, ZeroTier, Zapier, Zoho, and the Apache Software Foundation, putting enterprise secrets, Entra integrations, and virtual networks at immediate risk (The Hacker News, CSO Online, BleepingComputer).",
+ "tier1": [
+  {
+   "title": "1. NSA names the crypto algos AI has weakened, ruins NYE plans everywhere",
+   "url": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Register"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Cryptography / CRITICAL (Ecosystem-Wide Advisory)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "A joint December 30 advisory from the NSA, CISA, NIST, ODNI, and ONCD formally identified four categories of cryptographic algorithms whose security margins have been degraded by advancements in artificial intelligence. Unlike theoretical post-quantum timelines, this guidance signals immediate structural weakness in deployed cryptographic primitives across enterprise and government systems. Because cryptographic dependencies underpin TLS, identity federation, and data-at-rest protection globally, this announcement forces an industry-wide cryptographic inventory and migration response."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Review the joint NSA/CISA/NIST December 30 cryptographic advisory immediately, run an automated cryptographic bill of materials (CBOM) scan to locate affected algorithm categories, and prioritize deprecation roadmaps across external-facing and high-value workloads."
+    }
+   ]
+  },
+  {
+   "title": "2. France pulls the plug on state websites amid ‘unprecedented’ hacks",
+   "url": "https://therecord.media/france-cyberattacks-website-offline",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "The Record from Recorded Future News"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Critical Infrastructure / HIGH (Active National Disruption)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "The French government took its national tax portal offline and suspended driver's license application processing following a confirmed cyber intrusion into state systems. Prime Minister Sébastien Lecornu warned that an unprecedented wave of cyberattacks is actively disrupting public services across the country. Taking core sovereign revenue and citizen-identity platforms offline indicates potential lateral movement or data integrity threats rather than routine DDoS activity."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Organizations operating in France or interfacing with French government APIs and tax/identity portals should sever automated integrations temporarily, monitor partner traffic for anomalous payloads, and validate contingency workflows for offline regulatory filings."
+    }
+   ]
+  },
+  {
+   "title": "3. Virginia declares state of emergency over escalating AI cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+   "fields": [
+    {
+     "label": "Source & Article Link",
+     "value": "BleepingComputer"
+    },
+    {
+     "label": "Technical Severity / Domain",
+     "value": "Government Infrastructure / HIGH (State of Emergency)"
+    },
+    {
+     "label": "Why You Must Read This",
+     "value": "Virginia Governor Abigail Spanberger declared a formal state of emergency in response to ongoing, AI-fueled cyberattacks targeting state government agencies. The declaration unlocks emergency funding, cross-agency incident response authorities, and National Guard or federal defensive support to contain active intrusions. Together with parallel public-sector disruptions in Europe, this underscores a rapid operational shift in high-tempo, AI-augmented campaigns against government infrastructure."
+    },
+    {
+     "label": "Recommended Immediate Action",
+     "value": "Public-sector entities, municipal partners, and state contractors in Virginia should heighten SOC monitoring on interconnected networks, enforce phishing-resistant MFA on all intergovernmental accounts, and review state emergency cyber advisories for indicators of compromise."
+    }
+   ]
+  }
+ ],
+ "tier2": [
+  {
+   "title": "1. CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+   "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management / RMM & PSA"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "CISA added CVE-2026-160777 (CVSS v4: 9.3), dubbed Halo2Shell, to its Known Exploited Vulnerabilities catalog with an accelerated three-day remediation deadline of January 3, 2027. Threat actors are actively exploiting the flaw in the HaloPSA platform, presenting high downstream supply-chain risk for managed service providers and enterprise IT teams."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Patch HaloPSA instances immediately against CVE-2026-160777 before the January 3 CISA KEV deadline.; Audit HaloPSA logs for unauthorized shell execution, rogue administrative accounts, and downstream tenant access."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "2. Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Cloud Identity / SaaS Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Foxit disclosed a coordinated attack exploiting a cross-tenant authorization vulnerability in the Foxit Admin Console following reports of mass malicious sign-ins to Foxit PDF SSO applications. Attackers accessed customer integration settings and credentials, prompting urgent warnings for Microsoft Entra customers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Immediately revoke and rotate client secrets and certificates associated with Foxit SSO enterprise applications in Microsoft Entra ID.; Inspect Entra sign-in and audit logs for anomalous OAuth consent grants or cross-tenant authentications linked to Foxit."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials"
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "3. ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+   "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Network Security / Incident Response"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Virtual networking provider ZeroTier suffered a breach between December 18 and 22, 2026, after attackers exploited a suspected zero-day vulnerability in its Legacy Central platform. The intrusion exposed ZeroTier's internal network, databases, limited billing data, and potentially source code repositories."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Migrate off ZeroTier Legacy Central immediately, recreate virtual networks, and rotate all node identities and API tokens.; Verify binary integrity of ZeroTier client deployments given potential unauthorized access to code repositories."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "4. Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SaaS Security / Supply Chain"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Zapier disclosed that an unauthorized actor compromised an employee account to access its internal Looker analytics platform between March 30 and July 27, 2026. The attacker abused existing permissions to query customer records and Zap configuration data, potentially exposing connected third-party API keys and access tokens."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Rotate all API keys, webhooks, and OAuth tokens stored within Zapier workflows that existed between March and July 2026.; Restrict internal BI and analytics tools like Looker from indexing raw secrets or sensitive integration payloads."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026."
+    },
+    {
+     "label": "Source",
+     "value": "The Hacker News"
+    }
+   ]
+  },
+  {
+   "title": "5. Apache Software Foundation data breach exposed backups and credentials",
+   "url": "https://www.csoonline.com/article/4265857/apache-software-foundation-data-breach-exposed-backups-and-credentials.html",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Open Source Supply Chain / Identity"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Apache Software Foundation revealed that an attacker compromised its internal systems, backups, and credentials via a default connector in its Apache Syncope enterprise identity management project. The default Syncope component allowed administrative server-side command execution that enabled deeper lateral access."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Organizations running Apache Syncope should audit and disable default connectors permitting OS command execution.; Verify PGP signatures and checksums on recent Apache project artifacts while monitoring ASF advisories for any downstream repository impact."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The security notification explained that the breach was made possible because a component included in Syncope by default allows an administrator to execute commands on the server"
+    },
+    {
+     "label": "Source",
+     "value": "CSO Online"
+    }
+   ]
+  },
+  {
+   "title": "6. First-known exploit chain against Apple’s iOS 27 has some unusual features",
+   "url": "https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Mobile Security / Exploit Kits"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Mobile security firm iVerify detected the first active in-the-wild exploit chain targeting Apple's iOS 27, dubbed d0wnp0ur, infecting visitors via malicious websites in Safari. Threat actors weaponized and deployed the exploit kit on live websites roughly 14 hours after a researcher published proof-of-concept Safari exploit code."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Enable Apple Lockdown Mode on high-risk executive and journalist iOS 27 devices until an emergency WebKit patch is released.; Note the sub-14-hour PoC-to-exploitation window as further evidence that manual mobile patch cycles cannot outpace modern exploit kit operators."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "On Sunday, a researcher published an exploit code for a Safari flaw in iOS 27, and around 14 hours later, the attacker began using it on live websites against visitors."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "7. Zoho confirms data breach after hackers compromise employee accounts",
+   "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "SaaS Security / Social Engineering"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Enterprise SaaS provider Zoho disclosed a security breach stemming from a social engineering attack that compromised two employee work accounts. Because Zoho hosts CRM, email, and IT management tools for thousands of businesses, compromised internal accounts carry heightened third-party exposure risk."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Zoho customers should review official tenant notifications and audit administrative activity logs for unexpected access.; Enforce hardware-backed FIDO2 credentials on internal support and engineering staff to neutralize social-engineering credential theft."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "8. Anthropic confirms failed cyberattacks amid Google AI breach",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Threat Intelligence / AI Security"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Anthropic confirmed it fended off cyberattacks timed concurrently with a recently disclosed intrusion at Google in which hackers stole code from two Gemini AI models. The synchronized targeting points to a coordinated espionage campaign aimed at stealing proprietary frontier model weights and training codebases."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "AI labs and enterprises developing proprietary models must treat model weights and training pipelines as Tier-0 crown-jewel assets.; Implement strict air-gapping, egress volume monitoring, and insider-threat controls around ML research repositories."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "9. Vail Resorts data breach exposed personal info of 8.9 million guests",
+   "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Data Breach / Extortion"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "The Inception extortion gang leaked nearly 8.9 million guest email addresses and personal records stolen from Vail Resorts' systems. The dump creates widespread targeted phishing and credential-stuffing exposure for hospitality and travel customers."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Monitor corporate email gateways for travel-themed phishing lures leveraging leaked Vail Resorts customer data.; Ensure customer-facing loyalty portals enforce breach-password screening and multi-factor authentication."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data."
+    },
+    {
+     "label": "Source",
+     "value": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "10. Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "AI Defense / Security Economics"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Microsoft introduced MAI Cyber 2 Flash while examining CyberWarBench research on the growing economic asymmetry between low-cost agentic attacks and expensive enterprise defense. The architecture focuses on lowering inference costs so defenders can run continuous autonomous triage and posture validation at estate scale."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Evaluate defensive AI agents not just on benchmark accuracy, but on per-token cost efficiency across high-volume telemetry.; Pair lightweight, fast-inference models for continuous triage with frontier reasoning models reserved for complex incident escalation."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "For defenders, the challenge is not only keeping pace with these attacks but doing so economically across their entire digital estate."
+    },
+    {
+     "label": "Source",
+     "value": "Microsoft Security Blog"
+    }
+   ]
+  },
+  {
+   "title": "11. How to decide what to patch in a same-day exploitation era",
+   "url": "https://cyberscoop.com/how-to-prioritize-vulnerability-patching-same-day-exploitation-2027/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Vulnerability Management / Strategy"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Following mass attacks driven by the NemesIIS flaw, security leaders are rethinking legacy monthly patch cadences as AI compresses the window between patch release and active exploitation to hours. Effective defense now requires automated reachability analysis, virtual patching at the edge, and ruthless asset exposure prioritization."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Replace calendar-driven monthly patching for internet-facing assets with automated hotfix pipelines and WAF virtual patching.; Prioritize vulnerabilities based on runtime reachability and external attack surface rather than raw CVSS scores alone."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "The phrase is a succinct way to describe how AI has upended the way organizations guard their IT systems: exploitation now starts way before the patch cycles defenders organized their work around."
+    },
+    {
+     "label": "Source",
+     "value": "CyberScoop"
+    }
+   ]
+  },
+  {
+   "title": "12. USN-9940-2: Linux kernel (Raspberry Pi) vulnerabilities",
+   "url": "https://ubuntu.com/security/notices/USN-9940-2",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OS Security / Patch Notice"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ubuntu published USN-9940-2 addressing multiple Linux kernel security flaws affecting Raspberry Pi deployments across ARM64, OverlayFS, Ublk userspace block drivers, RxRPC session sockets, and file systems infrastructure. Successful exploitation could enable local privilege escalation or full system compromise."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Apply the USN-9940-2 kernel update and reboot affected Ubuntu Raspberry Pi edge and IoT nodes.; Audit edge devices using OverlayFS or unprivileged user namespaces where kernel flaws frequently chain into container escapes."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system."
+    },
+    {
+     "label": "Source",
+     "value": "Ubuntu security notices"
+    }
+   ]
+  },
+  {
+   "title": "13. USN-9944-1: Linux kernel (Raspberry Pi) vulnerabilities",
+   "url": "https://ubuntu.com/security/notices/USN-9944-1",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "OS Security / Patch Notice"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Ubuntu released USN-9944-1 fixing kernel flaws on Raspberry Pi builds, including a use-after-free in the Chelsio T4/T5/T6 Ethernet driver during device removal (CVE-2023-4133) and improper ACPI subsystem locking. Local privileged attackers could leverage these defects to trigger system crashes or memory corruption."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Roll out USN-9944-1 alongside USN-9940-2 during scheduled Linux edge maintenance windows.; Restrict physical peripheral and local administrative access on unattended Raspberry Pi appliances."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Duoming Zhou discovered that the Chelsio T4/T5/T6 Ethernet driver in the Linux kernel did not properly handle device removal, leading to a use- after-free vulnerability."
+    },
+    {
+     "label": "Source",
+     "value": "Ubuntu security notices"
+    }
+   ]
+  },
+  {
+   "title": "14. Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+   "fields": [
+    {
+     "label": "Domain",
+     "value": "Identity Architecture / SRE Automation"
+    },
+    {
+     "label": "Subject / Topic Summary",
+     "value": "Samsung's SRE team detailed how it built a multi-agent AIOps platform on Amazon Bedrock AgentCore to protect availability and operations for Samsung Account, its unified authentication service serving 2.1 billion users. The architecture demonstrates bounded agentic automation for high-scale identity infrastructure."
+    },
+    {
+     "label": "Key Technical & Strategic Takeaways",
+     "value": "Use domain-specialized multi-agent orchestrations with strict deterministic guardrails when automating Tier-0 authentication operations.; Keep human-in-the-loop approval gates for destructive remediation actions on global identity platforms."
+    },
+    {
+     "label": "Essential Direct Quote",
+     "value": "Samsung Account is the unified authentication system that connects approximately 2.1 billion users worldwide to Samsung devices and services."
+    },
+    {
+     "label": "Source",
+     "value": "Artificial Intelligence"
+    }
+   ]
+  }
+ ],
+ "tier3": [
+  {
+   "text": "Brunello Cucinelli — Italian luxury brand confirms data theft and December 30 ransom demand. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom"
+  },
+  {
+   "text": "Spanish Soccer Federation (RFEF) — Cyberattack disrupts digital player registration platform ahead of transfer window. (The Record from Recorded Future News)",
+   "url": "https://therecord.media/spain-football-rfef-cyberattack"
+  },
+  {
+   "text": "ThreatsDay Weekly Roundup — Recap covering FBI breach, OpenSSH fixes, and AI-run ransomware stories. (The Hacker News)",
+   "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+  },
+  {
+   "text": "2026 Cybersecurity Bright Spots — Retrospective highlighting AI-driven patching gains and industry collaboration in 2026. (Dark Reading)",
+   "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026"
+  },
+  {
+   "text": "Meta Smart Glasses — Dutch court bans Meta smart glasses nationwide over privacy violations. (Schneier on Security)",
+   "url": "https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html"
+  },
+  {
+   "text": "Nuclear Weapons Ban Treaty & AI — Disarmament activists address AI autonomous risks under nuclear prohibition treaty. (The Intercept)",
+   "url": "https://theintercept.com/2027/01/01/nuclear-weapons-ban-treaty-ican/"
+  },
+  {
+   "text": "Samsung Account AIOps Use Cases — Companion AWS post detailing practical SRE autonomy use cases at Samsung. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "text": "Amazon EBS Adaptive Volumes — AWS announces dynamic block storage right-sizing to cut cloud migration costs. (Artificial Intelligence)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
+  },
+  {
+   "text": "unkernel — Open-source project compiles a real Linux kernel directly to WebAssembly. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/31/unkernel/"
+  },
+  {
+   "text": "Grok 5 and River-1-Base — SpaceX Super Intelligence and rival lab announce year-end frontier models. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+  },
+  {
+   "text": "CMU Latent Space Programming — Method edits frozen LLM internal states mid-generation to boost reasoning scores. (MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/"
+  },
+  {
+   "text": "Terminal AI Session Hotkeys — Workflow guide mapping macOS hotkeys and shell aliases to AI terminals. (Daniel Miessler)",
+   "url": "https://danielmiessler.com/blog/two-hotkeys-ai-session"
+  },
+  {
+   "text": "n8n v2.50.24 — Routine maintenance release for the n8n workflow automation platform. (Release notes from n8n)",
+   "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.24"
+  },
+  {
+   "text": "Hermes Agent v1.1.2 Canary — New canary desktop build released for macOS and Windows architectures. (Release notes from hermes-agent)",
+   "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270101T064715Z-v1.1.2"
+  },
+  {
+   "text": "Ollama v0.41.0-rc2 — Release candidate fixes UTF-8 multi-byte character deletion in TUI filter. (Release notes from ollama)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc2"
+  },
+  {
+   "text": "Quoting Ben Collins — Brief reflection on thanking creators as a New Year's resolution. (Simon Willison's Weblog)",
+   "url": "https://simonwillison.net/2027/Jan/1/ben-collins/"
+  },
+  {
+   "text": "2028 Democratic Presidential Rankings — Off-topic political commentary ranking prospective 2028 US Democratic candidates. (The Intercept)",
+   "url": "https://theintercept.com/2027/01/01/ranking-democrats-running-president-2028/"
+  },
+  {
+   "text": "Burns, Oregon Police Shooting — Off-topic investigative report on fatal police shooting in rural Oregon. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/31/katie-timmerman-shooting-burns-oregon-police/"
+  },
+  {
+   "text": "US Foreign Policy Commentary — Off-topic geopolitical opinion piece covering US military actions in Cuba. (The Intercept)",
+   "url": "https://theintercept.com/2026/12/31/trump-cuba-attack-popularity-lame-duck/"
+  },
+  {
+   "text": "Amazonian Indigenous Breads — Off-topic science report revealing mysterious Amazon soil lumps are ancient bread. (Ars Technica - All content)",
+   "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/"
+  }
+ ]
+}
